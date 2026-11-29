@@ -432,7 +432,7 @@ const Tag: React.FC<{bg: string; children: any; size?: number; color?: string; s
 
 // miniaturas de los vídeos de guerra (inglés): 0 = duelo A vs B · 1 = país protagonista + número gigante
 const WT: Record<string, any> = {
-  tkt: {t0: '¿DÓNDE ESTÁ PROHIBIDO TIKTOK?', a: ['BR', 'happy', 'D', 'SE USA'], b: ['IN', 'sad', 'A', 'PROHIBIDO'], c: ['IN', 'sad', 'A'], big: 'PROHIBIDO', l1: 'TIKTOK', l2: 'EN LA INDIA', ask: '¿Y EN TU PAÍS?'},
+  tkt: {t0: '¿TIKTOK PROHIBIDO?', a: ['BR', 'happy', 'D', 'SE USA'], b: ['IN', 'sad', 'A', 'PROHIBIDO'], c: ['IN', 'sad', 'A'], big: 'PROHIBIDO', l1: 'TIKTOK', l2: 'EN LA INDIA', ask: '¿Y EN TU PAÍS?'},
   iai: {t0: '¿DÓNDE ESTÁ PROHIBIDA LA IA?', a: ['US', 'happy', 'D', 'CHATGPT'], b: ['CN', 'angry', 'A', 'BLOQUEADA'], c: ['CN', 'angry', 'A'], big: 'BLOQUEADA', l1: 'CHATGPT', l2: 'EN CHINA', ask: '¿Y EN TU PAÍS?'},
   nav: {t0: '¿DÓNDE ESTÁ PROHIBIDA?', a: ['VA', 'happy', 'D', 'FESTIVO'], b: ['KP', 'angry', 'A', 'PROHIBIDA'], c: ['SO', 'sad', 'A'], big: 'PROHIBIDA', l1: 'LA NAVIDAD', l2: 'EN SOMALIA', ask: '¿Y EN TU PAÍS?'},
   rbx: {t0: '¿DÓNDE ESTÁ BLOQUEADO?', a: ['US', 'happy', 'D', 'SE JUEGA'], b: ['TR', 'sad', 'A', 'BLOQUEADO'], c: ['TR', 'sad', 'A'], big: 'BLOQUEADO', l1: 'ROBLOX', l2: 'EN TURQUÍA', ask: '¿Y EN TU PAÍS?'},

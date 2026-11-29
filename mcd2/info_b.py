@@ -33,7 +33,26 @@ V = {
    hs='#tacobell #mapas #paises #curiosidades #tacos #AtlasLoco',
    tags='dónde no hay taco bell, países sin taco bell, taco bell en el mundo, taco bell en cada país, taco bell méxico, taco bell españa, taco bell fracasó en méxico, tacos, mapa del mundo, mapas curiosos, curiosidades del mundo, 197 países, countryballs, datos curiosos, Atlas Loco'),
 }
-for k, v in V.items():
+
+V2 = {
+ 'tkt': dict(ch='Atlas Loco', folder='Donde esta prohibido TikTok', name='¿DÓNDE ESTÁ PROHIBIDO TIKTOK?', hook='¿Dónde está prohibido?',
+   t=['¿Dónde está PROHIBIDO TikTok? Los 197 países del mundo', 'Estos países han PROHIBIDO TikTok (la India, de un día para otro)', 'TikTok en cada país del mundo: dónde se puede usar y dónde no'],
+   th=['miniatura-1 (Brasil vs India)', 'miniatura-2 (PROHIBIDO en la India)', 'miniatura-3 (Volvió / -16 años / Prohibido)'],
+   d='La India, uno de los países con más usuarios de TikTok, lo prohibió de un día para otro… y Estados Unidos estuvo a punto de hacer lo mismo. Recorremos los 197 países, uno por uno: dónde se puede usar, dónde está prohibido en los móviles del gobierno, quién lo prohibió y volvió… y dónde está prohibido del todo.\n\nIndia, Afganistán, Irán, Uzbekistán, Jordania, Somalia y Kirguistán lo bloquean. China tiene su propio TikTok: Douyin. Y en Australia, los menores de 16 ya no pueden usarlo.\n\n¿Cuántas horas al día usas TikTok? ¡Comenta!',
+   src='Prohibiciones y restricciones publicadas en prensa y seguimientos por país (situación a noviembre de 2026). EE. UU.: TikTok USDS Joint Venture desde enero de 2026.',
+   hs='#tiktok #mapas #paises #curiosidades #prohibido #AtlasLoco',
+   tags='dónde está prohibido tiktok, países donde tiktok está prohibido, tiktok prohibido, tiktok india, tiktok estados unidos, tiktok prohibición, douyin, tiktok en el mundo, tiktok en cada país, redes sociales prohibidas, mapa del mundo, mapas curiosos, curiosidades del mundo, 197 países, countryballs, datos curiosos, Atlas Loco'),
+ 'iai': dict(ch='El Mapa Curioso', folder='Donde esta prohibida la IA', name='¿DÓNDE ESTÁ PROHIBIDA LA IA?', hook='¿Dónde está prohibida la IA?',
+   t=['¿Dónde está PROHIBIDA la IA? Los 197 países del mundo', 'En estos países NO puedes usar ChatGPT', 'La inteligencia artificial en cada país del mundo (China la bloquea… y tiene la suya)'],
+   th=['miniatura-1 (Estados Unidos vs China)', 'miniatura-2 (ChatGPT BLOQUEADA en China)', 'miniatura-3 (ChatGPT / No llega / Bloqueada)'],
+   d='En China, ChatGPT está bloqueado… y aun así crearon una inteligencia artificial que asustó a medio Silicon Valley. Recorremos los 197 países, uno por uno: dónde puedes usar ChatGPT, Gemini o Claude, dónde se prohíbe alguna IA en el gobierno, dónde las empresas no la ofrecen… y dónde está bloqueada.\n\nRusia tiene su propia IA, Italia fue el primer país en bloquear ChatGPT y Albania tiene una ministra creada con IA.\n\n¿Y tú, qué IA usas? ¡Comenta!',
+   src='Listas de países admitidos de OpenAI y Anthropic (noviembre de 2026) y restricciones a DeepSeek publicadas en prensa (2025–2026).',
+   hs='#inteligenciaartificial #chatgpt #mapas #paises #curiosidades #ElMapaCurioso',
+   tags='dónde está prohibida la ia, países donde chatgpt está prohibido, chatgpt prohibido, inteligencia artificial prohibida, deepseek prohibido, chatgpt china, chatgpt rusia, ia en el mundo, ia en cada país, mapa del mundo, mapas curiosos, curiosidades del mundo, 197 países, countryballs, datos curiosos, El Mapa Curioso'),
+}
+import sys
+VV = V2 if 'c' in sys.argv else V
+for k, v in VV.items():
     T = json.load(open(R + f'src/num/{k}.json')); C = {c['c']: c for c in T['C']}
     S = json.load(open(R + f'mcd2/{k}_script.json'))
     talk = [c['n'] for c in T['C'] if c['kind'] == 's']
