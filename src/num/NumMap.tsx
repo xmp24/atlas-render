@@ -13,10 +13,12 @@ import B1 from './nav.json';
 import B2 from './rbx.json';
 import B3 from './sbx.json';
 import B4 from './tbl.json';
+import B5 from './tkt.json';
+import B6 from './iai.json';
 import G0 from '../mcd/geo.json';
 import {drawFace} from '../mcd/McMap';
 
-const REG: Record<string, any> = {alt: A0, sue: S0, sol: W1, los: W2, mil: W3, last: W4, riv: W5, ally: W6, nav: B1, rbx: B2, sbx: B3, tbl: B4};
+const REG: Record<string, any> = {alt: A0, sue: S0, sol: W1, los: W2, mil: W3, last: W4, riv: W5, ally: W6, nav: B1, rbx: B2, sbx: B3, tbl: B4, tkt: B5, iai: B6};
 export const numFrames = (v: string) => Math.max(30, Math.round(REG[v].dur * 30));
 const G = G0 as Record<string, {d: string; dm: string; bb: number[]; bm: number[]; c: number[]; r: number}>;
 const W = 1920, H = 1080;
@@ -185,6 +187,8 @@ const Flag: React.FC<{c: string; w: number; round?: boolean; style?: React.CSSPr
   <img src={staticFile(`wflags/${c.toLowerCase()}.svg`)} style={{width: w, height: round ? w : w * 0.75, objectFit: 'cover', borderRadius: round ? '50%' : 6, border: `3px solid ${INK}`, flexShrink: 0, ...style}} />
 );
 const ICONS: Record<string, React.ReactNode> = {
+  phone: <g><rect x="26" y="6" width="48" height="88" rx="10" fill="#111" stroke={INK} strokeWidth="6" /><path d="M54 30 v26 a9 9 0 1 1 -8 -9" fill="none" stroke="#25f4ee" strokeWidth="7" strokeLinecap="round" transform="translate(-2 2)" /><path d="M54 30 v26 a9 9 0 1 1 -8 -9" fill="none" stroke="#fe2c55" strokeWidth="7" strokeLinecap="round" transform="translate(2 -1)" /><path d="M54 30 v26 a9 9 0 1 1 -8 -9 M54 30 q2 10 12 11" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" /></g>,
+  robot: <g><rect x="18" y="30" width="64" height="52" rx="12" fill="#7ad7ff" stroke={INK} strokeWidth="6" /><circle cx="38" cy="54" r="8" fill="#fff" stroke={INK} strokeWidth="4" /><circle cx="62" cy="54" r="8" fill="#fff" stroke={INK} strokeWidth="4" /><rect x="38" y="68" width="24" height="6" rx="3" fill={INK} /><line x1="50" y1="30" x2="50" y2="14" stroke={INK} strokeWidth="6" /><circle cx="50" cy="12" r="7" fill="#ee4646" stroke={INK} strokeWidth="4" /><rect x="8" y="46" width="10" height="18" rx="4" fill="#7ad7ff" stroke={INK} strokeWidth="4" /><rect x="82" y="46" width="10" height="18" rx="4" fill="#7ad7ff" stroke={INK} strokeWidth="4" /></g>,
   tree: <g><path d="M50 6 L80 44 H64 L86 72 H14 L36 44 H20 Z" fill="#2fbf63" stroke={INK} strokeWidth="6" strokeLinejoin="round" /><rect x="42" y="72" width="16" height="20" fill="#8a5a2b" stroke={INK} strokeWidth="5" /><circle cx="50" cy="8" r="8" fill="#ffd23f" stroke={INK} strokeWidth="4" /><circle cx="40" cy="56" r="5" fill="#ee4646" /><circle cx="60" cy="38" r="5" fill="#ffd23f" /><circle cx="62" cy="62" r="5" fill="#5b5bf0" /></g>,
   pad: <g><path d="M18 34 Q50 26 82 34 Q96 38 94 62 Q92 82 78 80 Q70 78 64 68 H36 Q30 78 22 80 Q8 82 6 62 Q4 38 18 34 Z" fill="#e8322f" stroke={INK} strokeWidth="6" strokeLinejoin="round" /><rect x="22" y="46" width="18" height="6" rx="3" fill="#fff" /><rect x="28" y="40" width="6" height="18" rx="3" fill="#fff" /><circle cx="68" cy="44" r="5" fill="#fff" /><circle cx="76" cy="54" r="5" fill="#fff" /></g>,
   cup: <g><path d="M22 30 H74 L68 90 H28 Z" fill="#fff" stroke={INK} strokeWidth="6" strokeLinejoin="round" /><rect x="18" y="20" width="60" height="12" rx="5" fill="#1e7a46" stroke={INK} strokeWidth="5" /><path d="M24 48 H72 L70 72 H26 Z" fill="#1e7a46" /><circle cx="48" cy="60" r="8" fill="#fff" /><path d="M74 44 Q92 46 88 62 Q84 72 70 70" fill="none" stroke={INK} strokeWidth="6" /></g>,
@@ -428,6 +432,8 @@ const Tag: React.FC<{bg: string; children: any; size?: number; color?: string; s
 
 // miniaturas de los vídeos de guerra (inglés): 0 = duelo A vs B · 1 = país protagonista + número gigante
 const WT: Record<string, any> = {
+  tkt: {t0: '¿DÓNDE ESTÁ PROHIBIDO TIKTOK?', a: ['BR', 'happy', 'D', 'SE USA'], b: ['IN', 'sad', 'A', 'PROHIBIDO'], c: ['IN', 'sad', 'A'], big: 'PROHIBIDO', l1: 'TIKTOK', l2: 'EN LA INDIA', ask: '¿Y EN TU PAÍS?'},
+  iai: {t0: '¿DÓNDE ESTÁ PROHIBIDA LA IA?', a: ['US', 'happy', 'D', 'CHATGPT'], b: ['CN', 'angry', 'A', 'BLOQUEADA'], c: ['CN', 'angry', 'A'], big: 'BLOQUEADA', l1: 'CHATGPT', l2: 'EN CHINA', ask: '¿Y EN TU PAÍS?'},
   nav: {t0: '¿DÓNDE ESTÁ PROHIBIDA?', a: ['VA', 'happy', 'D', 'FESTIVO'], b: ['KP', 'angry', 'A', 'PROHIBIDA'], c: ['SO', 'sad', 'A'], big: 'PROHIBIDA', l1: 'LA NAVIDAD', l2: 'EN SOMALIA', ask: '¿Y EN TU PAÍS?'},
   rbx: {t0: '¿DÓNDE ESTÁ BLOQUEADO?', a: ['US', 'happy', 'D', 'SE JUEGA'], b: ['TR', 'sad', 'A', 'BLOQUEADO'], c: ['TR', 'sad', 'A'], big: 'BLOQUEADO', l1: 'ROBLOX', l2: 'EN TURQUÍA', ask: '¿Y EN TU PAÍS?'},
   sbx: {t0: '¿DÓNDE NO HAY STARBUCKS?', a: ['US', 'happy', 'D', '16.900'], b: ['ET', 'sad', 'A', 'CERO'], c: ['IT', 'angry', 'D'], big: '2018', l1: 'LLEGÓ POR FIN', l2: 'A ITALIA', ask: '¿Y A TU PAÍS?'},
@@ -442,6 +448,8 @@ const WT: Record<string, any> = {
 // 2 = estilo "IS ROBLOX BANNED?" (3 países con estado) · 3 = estilo México con el tema exacto del vídeo
 const OK = '#2fbf63', WARN = '#ffd23f', BAD = '#ee4646';
 const WT2: Record<string, any> = {
+  tkt: {q: ['¿TIKTOK', 'PROHIBIDO?'], bot: '¿EN TU PAÍS?', it: [['US', 'happy', 'VOLVIÓ', OK, 'ok'], ['AU', 'angry', '-16 AÑOS', WARN, 'warn'], ['IN', 'sad', 'PROHIBIDO', BAD, 'x']]},
+  iai: {q: ['¿LA IA', 'PROHIBIDA?'], bot: '¿EN TU PAÍS?', it: [['US', 'happy', 'CHATGPT', OK, 'ok'], ['RU', 'angry', 'NO LLEGA', WARN, 'warn'], ['CN', 'sad', 'BLOQUEADA', BAD, 'lock']]},
   nav: {q: ['¿NAVIDAD', 'PROHIBIDA?'], bot: '¿EN TU PAÍS?', it: [['MX', 'happy', 'FESTIVO', OK, 'ok'], ['JP', 'happy', 'SE TRABAJA', WARN, 'warn'], ['KP', 'angry', 'PROHIBIDA', BAD, 'x']]},
   rbx: {q: ['¿ROBLOX', 'PROHIBIDO?'], bot: '¿EN TU PAÍS?', it: [['US', 'happy', 'SE JUEGA', OK, 'ok'], ['RU', 'angry', 'LIMITADO', WARN, 'warn'], ['CN', 'sad', 'PROHIBIDO', BAD, 'lock']]},
   sbx: {q: ['¿HAY', 'STARBUCKS?'], bot: '¿EN TU PAÍS?', it: [['US', 'happy', '16.900', OK, 'ok'], ['RU', 'angry', 'SE FUE', WARN, 'warn'], ['ET', 'sad', 'NI UNO', BAD, 'x']]},
@@ -454,6 +462,8 @@ const WT2: Record<string, any> = {
   ally: {q: ['WHO WOULD', 'DEFEND'], bot: 'YOUR COUNTRY?', it: [['PL', 'happy', 'NATO', OK, 'ok'], ['JP', 'happy', 'USA', OK, 'ok'], ['UA', 'sad', 'ALONE', BAD, 'lock']]},
 };
 const WT3: Record<string, any> = {
+  tkt: {c: ['AF', 'sad', 'A'], big: 'TIKTOK', l1: '¿DÓNDE ESTÁ', l2: 'PROHIBIDO?', ask: '¿Y TU PAÍS?'},
+  iai: {c: ['KP', 'angry', 'A'], big: 'LA IA', l1: '¿DÓNDE ESTÁ', l2: 'PROHIBIDA?', ask: '¿Y TU PAÍS?'},
   nav: {c: ['BN', 'sad', 'A'], big: 'NAVIDAD', l1: '¿DÓNDE ESTÁ', l2: 'PROHIBIDA?', ask: '¿Y TU PAÍS?'},
   rbx: {c: ['EG', 'sad', 'A'], big: 'ROBLOX', l1: '¿DÓNDE ESTÁ', l2: 'PROHIBIDO?', ask: '¿Y TU PAÍS?'},
   sbx: {c: ['NG', 'sad', 'A'], big: 'STARBUCKS', l1: '¿DÓNDE NO', l2: 'HAY NI UNO?', ask: '¿Y TU PAÍS?'},

@@ -2109,5 +2109,700 @@
 ],
 "text": "¡Más de cien locales! Y aquí los pedimos a cualquier hora... ¡hasta con nieve!"
 }
+],
+"tkt": [
+{
+"id": "tkt_intro",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"I0",
+"I1",
+"I2",
+"I3",
+"I4",
+"I5",
+"O0"
+],
+"text": "India, el país con más usuarios de TikTok del mundo, lo prohibió de un día para otro... y Estados Unidos estuvo a punto de hacer lo mismo. Hoy revisamos los ciento noventa y siete países, uno por uno. [pause] Verde: se puede usar. [pause] Naranja: prohibido en los móviles del gobierno. [pause] Amarillo: lo prohibió... y volvió. [pause] Morado: tiene su propio TikTok. [pause] Y rojo... ¡prohibido! ¡Vamos! [pause] ¿Cuántas horas al día usas TikTok? ¡Comenta!"
+},
+{
+"id": "tkt_n0",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_US",
+"N_CA",
+"N_MX",
+"N_GB",
+"N_IE",
+"N_FR",
+"N_ES",
+"N_PT",
+"N_AD",
+"N_IT",
+"N_SM",
+"N_MT",
+"N_MC",
+"N_CH",
+"N_LI",
+"N_AT",
+"N_DE",
+"N_LU",
+"N_BE",
+"N_NL",
+"N_DK",
+"N_NO",
+"N_SE",
+"N_FI",
+"N_IS"
+],
+"text": "Estados Unidos: lo prohibió... ¡y volvió! En enero de 2025 se apagó unas horas. Ahora lo controla una empresa americana. [pause] Canadá: prohibido en los móviles del gobierno. [pause] México: se puede usar. [pause] Reino Unido: fuera de los móviles del gobierno. [pause] Irlanda: sí. [pause] Francia: prohibido en los móviles del gobierno. [pause] España: sin problema. [pause] Portugal: adelante. [pause] Andorra: se puede usar. [pause] Italia: sí. [pause] San Marino: sin problema. [pause] Malta: adelante. [pause] Mónaco: se puede usar. [pause] Suiza: sí. [pause] Liechtenstein: sin problema. [pause] Austria: adelante. [pause] Alemania: se puede usar. [pause] Luxemburgo: sí. [pause] Bélgica: fuera de los móviles del gobierno. Desde 2023. [pause] Países Bajos: prohibido en los móviles del gobierno. Los funcionarios, sin TikTok. [pause] Dinamarca: fuera de los móviles del gobierno. Y quiere prohibir las redes a los menores de quince. [pause] Noruega: prohibido en los móviles del gobierno. Y quiere subir la edad mínima para las redes a quince. [pause] Suecia: sin problema. [pause] Finlandia: adelante. [pause] Islandia: se puede usar."
+},
+{
+"id": "tkt_n1",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_PL",
+"N_CZ",
+"N_SK",
+"N_HU",
+"N_SI",
+"N_HR",
+"N_BA",
+"N_RS",
+"N_ME",
+"N_XK",
+"N_AL",
+"N_MK",
+"N_GR",
+"N_BG",
+"N_RO",
+"N_MD",
+"N_UA",
+"N_BY",
+"N_LT",
+"N_LV",
+"N_EE",
+"N_RU",
+"N_CY",
+"N_TR",
+"N_CO",
+"N_VE",
+"N_EC",
+"N_PE",
+"N_BO",
+"N_CL",
+"N_AR",
+"N_UY",
+"N_PY",
+"N_BR",
+"N_GY",
+"N_SR",
+"N_PA",
+"N_CR",
+"N_NI",
+"N_HN",
+"N_SV"
+],
+"text": "Polonia: sí. [pause] Chequia: sin problema. [pause] Eslovaquia: adelante. [pause] Hungría: se puede usar. [pause] Eslovenia: sí. [pause] Croacia: sin problema. [pause] Bosnia: adelante. [pause] Serbia: se puede usar. [pause] Montenegro: sí. [pause] Kosovo: sin problema. [pause] Albania: lo prohibió... y volvió. Un año entero sin TikTok, hasta 2026. [pause] Macedonia del Norte: adelante. [pause] Grecia: se puede usar. [pause] Bulgaria: sí. [pause] Rumanía: sin problema. [pause] Moldavia: adelante. [pause] Ucrania: se puede usar. [pause] Bielorrusia: sí. Aunque con mucha censura. [pause] Lituania: sin problema. [pause] Letonia: adelante. [pause] Estonia: se puede usar. [pause] Rusia: sí. [pause] Chipre: sin problema. [pause] Turquía: adelante. [pause] Colombia: se puede usar. [pause] Venezuela: sí. [pause] Ecuador: sin problema. [pause] Perú: adelante. [pause] Bolivia: se puede usar. [pause] Chile: sí. [pause] Argentina: sin problema. [pause] Uruguay: adelante. [pause] Paraguay: se puede usar. [pause] Brasil: sí. Uno de los países que más lo usa del mundo. [pause] Guyana: sin problema. [pause] Surinam: adelante. [pause] Panamá: se puede usar. [pause] Costa Rica: sí. [pause] Nicaragua: sin problema. [pause] Honduras: adelante. [pause] El Salvador: se puede usar."
+},
+{
+"id": "tkt_n2",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_GT",
+"N_BZ",
+"N_CU",
+"N_JM",
+"N_HT",
+"N_DO",
+"N_BS",
+"N_BB",
+"N_TT",
+"N_GD",
+"N_VC",
+"N_LC",
+"N_DM",
+"N_AG",
+"N_KN",
+"N_GE",
+"N_AM",
+"N_AZ",
+"N_KZ",
+"N_UZ",
+"N_TM",
+"N_KG",
+"N_TJ",
+"N_AF",
+"N_IR",
+"N_IQ",
+"N_SY",
+"N_LB",
+"N_IL",
+"N_PS",
+"N_JO"
+],
+"text": "Guatemala: sí. [pause] Belice: sin problema. [pause] Cuba: adelante. [pause] Jamaica: se puede usar. [pause] Haití: sí. [pause] República Dominicana: sin problema. [pause] Bahamas: adelante. [pause] Barbados: se puede usar. [pause] Trinidad y Tobago: sí. [pause] Granada: sin problema. [pause] San Vicente: adelante. [pause] Santa Lucía: se puede usar. [pause] Dominica: sí. [pause] Antigua y Barbuda: sin problema. [pause] San Cristóbal y Nieves: adelante. [pause] Georgia: se puede usar. [pause] Armenia: sí. [pause] Azerbaiyán: sin problema. [pause] Kazajistán: adelante. [pause] Uzbekistán: ¡prohibido! Desde 2021, por su ley de datos personales. [pause] Turkmenistán: se puede usar. Aunque aquí internet está muy vigilado. [pause] Kirguistán: ¡prohibido! Desde 2024: dicen que es malo para los niños. [pause] Tayikistán: sí. [pause] Afganistán: ¡prohibido! Desde 2022: los talibanes dicen que corrompe a los jóvenes. [pause] Irán: ¡prohibido! Bloqueado, como casi todas las redes sociales. [pause] Irak: sin problema. [pause] Siria: adelante. [pause] Líbano: se puede usar. [pause] Israel: sí. [pause] Palestina: sin problema. [pause] Jordania: ¡prohibido! Desde 2022, tras unas protestas."
+},
+{
+"id": "tkt_n3",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_SA",
+"N_YE",
+"N_OM",
+"N_AE",
+"N_QA",
+"N_BH",
+"N_KW",
+"N_IN",
+"N_PK",
+"N_NP",
+"N_BT",
+"N_BD",
+"N_LK",
+"N_MV",
+"N_MM",
+"N_TH",
+"N_LA",
+"N_KH",
+"N_VN",
+"N_MY",
+"N_SG",
+"N_ID",
+"N_BN",
+"N_PH",
+"N_TL",
+"N_CN",
+"N_MN",
+"N_KP"
+],
+"text": "Arabia Saudí: adelante. [pause] Yemen: se puede usar. [pause] Omán: sí. [pause] Emiratos Árabes: sin problema. [pause] Catar: adelante. [pause] Baréin: se puede usar. [pause] Kuwait: sí. [pause] India: ¡prohibido! Desde 2020. Tenía más de doscientos millones de usuarios... y se quedaron sin él de un día para otro. [pause] Pakistán: lo prohibió... y volvió. ¡Y no una vez... varias! [pause] Nepal: lo prohibió... y volvió. Nueve meses sin TikTok, hasta 2024. [pause] Bután: sin problema. [pause] Bangladés: adelante. Aunque ha tenido cortes de internet. [pause] Sri Lanka: se puede usar. [pause] Maldivas: sí. [pause] Myanmar: sin problema. Aunque con internet muy controlado. [pause] Tailandia: adelante. [pause] Laos: se puede usar. [pause] Camboya: sí. [pause] Vietnam: sin problema. [pause] Malasia: adelante. [pause] Singapur: se puede usar. [pause] Indonesia: lo prohibió... y volvió. Una semana, en 2018. [pause] Brunéi: sí. [pause] Filipinas: sin problema. [pause] Timor Oriental: adelante. [pause] China: tiene su propio TikTok: Douyin. Del mismo dueño... pero con otras normas. [pause] Mongolia: se puede usar. [pause] Corea del Norte: sin internet. Aquí ni TikTok ni nada."
+},
+{
+"id": "tkt_n4",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_KR",
+"N_JP",
+"N_TW",
+"N_AU",
+"N_NZ",
+"N_PG",
+"N_SB",
+"N_VU",
+"N_FJ",
+"N_WS",
+"N_TO",
+"N_TV",
+"N_NR",
+"N_MH",
+"N_FM",
+"N_PW",
+"N_MA",
+"N_DZ",
+"N_TN",
+"N_LY",
+"N_EG",
+"N_SD",
+"N_SS",
+"N_ET",
+"N_ER",
+"N_DJ",
+"N_SO",
+"N_KE",
+"N_UG",
+"N_RW",
+"N_BI",
+"N_TZ",
+"N_MZ",
+"N_MW",
+"N_ZM",
+"N_ZW"
+],
+"text": "Corea del Sur: sí. [pause] Japón: sin problema. [pause] Taiwán: fuera de los móviles del gobierno. Y en todo el sector público. [pause] Australia: prohibido en los móviles del gobierno. [pause] Nueva Zelanda: prohibido en los móviles del Parlamento. [pause] Papúa Nueva Guinea: adelante. [pause] Islas Salomón: se puede usar. [pause] Vanuatu: sí. [pause] Fiyi: sin problema. [pause] Samoa: adelante. [pause] Tonga: se puede usar. [pause] Tuvalu: sin problema. [pause] Nauru: adelante. [pause] Islas Marshall: se puede usar. [pause] Micronesia: sí. [pause] Palaos: sin problema. [pause] Marruecos: adelante. [pause] Argelia: se puede usar. [pause] Túnez: sí. [pause] Libia: sin problema. [pause] Egipto: adelante. [pause] Sudán: se puede usar. [pause] Sudán del Sur: sí. [pause] Etiopía: sin problema. Aunque con cortes de internet en algunas regiones. [pause] Eritrea: adelante. [pause] Yibuti: se puede usar. [pause] Somalia: ¡prohibido! Desde 2023. [pause] Kenia: sí. [pause] Uganda: sin problema. [pause] Ruanda: adelante. [pause] Burundi: se puede usar. [pause] Tanzania: sí. [pause] Mozambique: sin problema. [pause] Malaui: adelante. [pause] Zambia: se puede usar. [pause] Zimbabue: sí."
+},
+{
+"id": "tkt_n5",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_BW",
+"N_NA",
+"N_ZA",
+"N_LS",
+"N_SZ",
+"N_MG",
+"N_MU",
+"N_KM",
+"N_SC",
+"N_AO",
+"N_CD",
+"N_CG",
+"N_GA",
+"N_GQ",
+"N_CM",
+"N_CF",
+"N_TD",
+"N_NE",
+"N_NG",
+"N_BJ",
+"N_TG",
+"N_GH",
+"N_CI",
+"N_BF",
+"N_ML",
+"N_MR",
+"N_SN",
+"N_GM",
+"N_GW",
+"N_GN",
+"N_SL",
+"N_LR",
+"N_CV",
+"N_ST",
+"N_VA"
+],
+"text": "Botsuana: sin problema. [pause] Namibia: adelante. [pause] Sudáfrica: se puede usar. [pause] Lesoto: sí. [pause] Esuatini: sin problema. [pause] Madagascar: adelante. [pause] Mauricio: se puede usar. [pause] Comoras: sí. [pause] Seychelles: sin problema. [pause] Angola: adelante. [pause] República Democrática del Congo: se puede usar. [pause] Congo: sí. [pause] Gabón: lo prohibió... y volvió. Ocho meses sin redes sociales, en 2026. [pause] Guinea Ecuatorial: sin problema. [pause] Camerún: adelante. [pause] República Centroafricana: se puede usar. [pause] Chad: sí. [pause] Níger: sin problema. [pause] Nigeria: adelante. [pause] Benín: se puede usar. [pause] Togo: sí. [pause] Ghana: sin problema. [pause] Costa de Marfil: adelante. [pause] Burkina Faso: se puede usar. [pause] Malí: sí. [pause] Mauritania: sin problema. [pause] Senegal: lo prohibió... y volvió. En 2023, en plenas protestas. [pause] Gambia: adelante. [pause] Guinea-Bisáu: se puede usar. [pause] Guinea: sí. [pause] Sierra Leona: sin problema. [pause] Liberia: adelante. [pause] Cabo Verde: se puede usar. [pause] Santo Tomé: sí. [pause] Vaticano: sin problema."
+},
+{
+"id": "tkt_fix",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_KI"
+],
+"text": "Kiribati: se puede usar."
+}
+],
+"iai": [
+{
+"id": "iai_intro",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"I0",
+"I1",
+"I2",
+"I3",
+"I4",
+"O0"
+],
+"text": "En China, ChatGPT está bloqueado... y aun así crearon una inteligencia artificial que asustó a medio Silicon Valley. Hoy revisamos los ciento noventa y siete países: dónde se puede usar la IA, y dónde no. [pause] Verde: disponible. [pause] Amarillo: prohíbe alguna IA. [pause] Gris: las empresas no la ofrecen. [pause] Y rojo... ¡bloqueada! ¡Vamos! [pause] ¿Y tú, qué IA usas? ¡Comenta!"
+},
+{
+"id": "iai_n0",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_US",
+"N_CA",
+"N_MX",
+"N_GB",
+"N_IE",
+"N_FR",
+"N_ES",
+"N_PT",
+"N_AD",
+"N_IT",
+"N_SM",
+"N_MT",
+"N_MC",
+"N_CH",
+"N_LI",
+"N_AT",
+"N_DE",
+"N_LU",
+"N_BE",
+"N_NL",
+"N_DK",
+"N_NO",
+"N_SE",
+"N_FI"
+],
+"text": "Estados Unidos: con restricciones. Aquí nacieron ChatGPT, Gemini y Claude... pero DeepSeek, prohibido en el gobierno. [pause] Canadá: con restricciones. DeepSeek, bloqueado en los móviles del gobierno. [pause] México: disponible. [pause] Reino Unido: sí. Aquí nació DeepMind, la de Google. [pause] Irlanda: sin problema. Aquí tienen sus sedes europeas medio Silicon Valley. [pause] Francia: adelante. Y tiene su propia IA: Mistral. [pause] España: disponible. Y con la ley de IA europea, la primera del mundo. [pause] Portugal: sí. [pause] Andorra: sin problema. [pause] Italia: con restricciones. Bloqueó ChatGPT un mes en 2023... y luego, DeepSeek. [pause] San Marino: adelante. [pause] Malta: disponible. [pause] Mónaco: sí. [pause] Suiza: sin problema. [pause] Liechtenstein: adelante. [pause] Austria: disponible. [pause] Alemania: sí. [pause] Luxemburgo: sin problema. [pause] Bélgica: con restricciones. DeepSeek, fuera de los móviles del gobierno. [pause] Países Bajos: con restricciones. Los funcionarios, sin DeepSeek. [pause] Dinamarca: adelante. [pause] Noruega: disponible. [pause] Suecia: sí. [pause] Finlandia: sin problema."
+},
+{
+"id": "iai_n1",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_IS",
+"N_PL",
+"N_CZ",
+"N_SK",
+"N_HU",
+"N_SI",
+"N_HR",
+"N_BA",
+"N_RS",
+"N_ME",
+"N_XK",
+"N_AL",
+"N_MK",
+"N_GR",
+"N_BG",
+"N_RO",
+"N_MD",
+"N_UA",
+"N_BY",
+"N_LT",
+"N_LV",
+"N_EE",
+"N_RU",
+"N_CY",
+"N_TR",
+"N_CO",
+"N_VE",
+"N_EC",
+"N_PE",
+"N_BO",
+"N_CL",
+"N_AR",
+"N_UY",
+"N_PY",
+"N_BR",
+"N_GY"
+],
+"text": "Islandia: adelante. [pause] Polonia: disponible. [pause] Chequia: con restricciones. DeepSeek, fuera de la administración. [pause] Eslovaquia: sí. [pause] Hungría: sin problema. [pause] Eslovenia: adelante. [pause] Croacia: disponible. [pause] Bosnia: sí. [pause] Serbia: sin problema. [pause] Montenegro: adelante. [pause] Kosovo: disponible. [pause] Albania: sí. ¡Y tiene una ministra hecha con IA: Diella! [pause] Macedonia del Norte: sin problema. [pause] Grecia: adelante. [pause] Bulgaria: disponible. [pause] Rumanía: sí. [pause] Moldavia: sin problema. [pause] Ucrania: adelante. [pause] Bielorrusia: no disponible. Igual que Rusia. [pause] Lituania: disponible. [pause] Letonia: sí. [pause] Estonia: sin problema. Uno de los países más digitales del mundo. [pause] Rusia: no disponible. Las empresas no la ofrecen... y tiene su propia IA: GigaChat. [pause] Chipre: adelante. [pause] Turquía: disponible. [pause] Colombia: sí. [pause] Venezuela: no disponible. Ni ChatGPT ni Claude. [pause] Ecuador: sin problema. [pause] Perú: adelante. [pause] Bolivia: disponible. [pause] Chile: sí. [pause] Argentina: sin problema. [pause] Uruguay: adelante. [pause] Paraguay: disponible. [pause] Brasil: sí. [pause] Guyana: sin problema."
+},
+{
+"id": "iai_n2",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_SR",
+"N_PA",
+"N_CR",
+"N_NI",
+"N_HN",
+"N_SV",
+"N_GT",
+"N_BZ",
+"N_CU",
+"N_JM",
+"N_HT",
+"N_DO",
+"N_BS",
+"N_BB",
+"N_TT",
+"N_GD",
+"N_VC",
+"N_LC",
+"N_DM",
+"N_AG",
+"N_KN",
+"N_GE",
+"N_AM",
+"N_AZ",
+"N_KZ",
+"N_UZ",
+"N_TM",
+"N_KG",
+"N_TJ",
+"N_AF",
+"N_IR",
+"N_IQ",
+"N_SY",
+"N_LB",
+"N_IL",
+"N_PS",
+"N_JO"
+],
+"text": "Surinam: adelante. [pause] Panamá: disponible. [pause] Costa Rica: sí. [pause] Nicaragua: sin problema. [pause] Honduras: adelante. [pause] El Salvador: disponible. [pause] Guatemala: sí. [pause] Belice: sin problema. [pause] Cuba: no disponible. Por las sanciones. [pause] Jamaica: adelante. [pause] Haití: disponible. [pause] República Dominicana: sí. [pause] Bahamas: sin problema. [pause] Barbados: adelante. [pause] Trinidad y Tobago: disponible. [pause] Granada: sí. [pause] San Vicente: sin problema. [pause] Santa Lucía: adelante. [pause] Dominica: disponible. [pause] Antigua y Barbuda: sí. [pause] San Cristóbal y Nieves: sin problema. [pause] Georgia: adelante. [pause] Armenia: disponible. [pause] Azerbaiyán: sí. [pause] Kazajistán: sin problema. [pause] Uzbekistán: adelante. [pause] Turkmenistán: disponible. [pause] Kirguistán: sí. [pause] Tayikistán: sin problema. [pause] Afganistán: adelante. [pause] Irán: no disponible. Por las sanciones. [pause] Irak: disponible. [pause] Siria: no disponible. Las sanciones se levantaron en 2025... pero la IA todavía no ha llegado. [pause] Líbano: sí. [pause] Israel: sin problema. Uno de los países con más empresas de IA. [pause] Palestina: adelante. [pause] Jordania: disponible."
+},
+{
+"id": "iai_n3",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_SA",
+"N_YE",
+"N_OM",
+"N_AE",
+"N_QA",
+"N_BH",
+"N_KW",
+"N_IN",
+"N_PK",
+"N_NP",
+"N_BT",
+"N_BD",
+"N_LK",
+"N_MV",
+"N_MM",
+"N_TH",
+"N_LA",
+"N_KH",
+"N_VN",
+"N_MY",
+"N_SG",
+"N_ID",
+"N_BN",
+"N_PH",
+"N_TL",
+"N_CN",
+"N_MN",
+"N_KP",
+"N_KR",
+"N_JP",
+"N_TW"
+],
+"text": "Arabia Saudí: sí. Invirtiendo miles de millones en IA. [pause] Yemen: sin problema. [pause] Omán: adelante. [pause] Emiratos Árabes: disponible. ¡Tiene hasta un ministro de inteligencia artificial! [pause] Catar: sí. [pause] Baréin: sin problema. [pause] Kuwait: adelante. [pause] India: con restricciones. Hacienda prohibió ChatGPT y DeepSeek en sus ordenadores. [pause] Pakistán: disponible. [pause] Nepal: sí. [pause] Bután: sin problema. [pause] Bangladés: adelante. [pause] Sri Lanka: disponible. [pause] Maldivas: sí. [pause] Myanmar: sin problema. [pause] Tailandia: adelante. [pause] Laos: disponible. [pause] Camboya: sí. [pause] Vietnam: sin problema. [pause] Malasia: adelante. [pause] Singapur: disponible. Y con su propio plan nacional de IA. [pause] Indonesia: sí. [pause] Brunéi: sin problema. [pause] Filipinas: adelante. [pause] Timor Oriental: disponible. [pause] China: ¡bloqueada! ChatGPT, Gemini y Claude, fuera. Pero tiene sus propias IA, como DeepSeek. [pause] Mongolia: sí. [pause] Corea del Norte: ¡bloqueada! Aquí casi no hay internet. [pause] Corea del Sur: con restricciones. DeepSeek, bloqueado en el ejército. [pause] Japón: sin problema. [pause] Taiwán: con restricciones. DeepSeek, fuera de todo el sector público."
+},
+{
+"id": "iai_n4",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_AU",
+"N_NZ",
+"N_PG",
+"N_SB",
+"N_VU",
+"N_FJ",
+"N_WS",
+"N_TO",
+"N_KI",
+"N_TV",
+"N_NR",
+"N_MH",
+"N_FM",
+"N_PW",
+"N_MA",
+"N_DZ",
+"N_TN",
+"N_LY",
+"N_EG",
+"N_SD",
+"N_SS",
+"N_ET",
+"N_ER",
+"N_DJ",
+"N_SO",
+"N_KE",
+"N_UG",
+"N_RW",
+"N_BI",
+"N_TZ",
+"N_MZ",
+"N_MW",
+"N_ZM",
+"N_ZW",
+"N_BW",
+"N_NA",
+"N_ZA",
+"N_LS",
+"N_SZ",
+"N_MG",
+"N_MU",
+"N_KM",
+"N_SC",
+"N_AO",
+"N_CD"
+],
+"text": "Australia: con restricciones. DeepSeek, prohibido en el gobierno desde 2025. [pause] Nueva Zelanda: adelante. [pause] Papúa Nueva Guinea: disponible. [pause] Islas Salomón: sí. [pause] Vanuatu: sin problema. [pause] Fiyi: adelante. [pause] Samoa: disponible. [pause] Tonga: sí. [pause] Kiribati: sin problema. [pause] Tuvalu: adelante. [pause] Nauru: disponible. [pause] Islas Marshall: sí. [pause] Micronesia: sin problema. [pause] Palaos: adelante. [pause] Marruecos: disponible. [pause] Argelia: sí. [pause] Túnez: sin problema. [pause] Libia: adelante. [pause] Egipto: disponible. [pause] Sudán: sí. [pause] Sudán del Sur: sin problema. [pause] Etiopía: adelante. [pause] Eritrea: disponible. [pause] Yibuti: sí. [pause] Somalia: sin problema. [pause] Kenia: adelante. [pause] Uganda: disponible. [pause] Ruanda: sí. [pause] Burundi: sin problema. [pause] Tanzania: adelante. [pause] Mozambique: disponible. [pause] Malaui: sí. [pause] Zambia: sin problema. [pause] Zimbabue: adelante. [pause] Botsuana: disponible. [pause] Namibia: sí. [pause] Sudáfrica: sin problema. [pause] Lesoto: adelante. [pause] Esuatini: disponible. [pause] Madagascar: sí. [pause] Mauricio: sin problema. [pause] Comoras: adelante. [pause] Seychelles: disponible. [pause] Angola: sí. [pause] República Democrática del Congo: sin problema."
+},
+{
+"id": "iai_n5",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_CG",
+"N_GA",
+"N_GQ",
+"N_CM",
+"N_CF",
+"N_TD",
+"N_NE",
+"N_NG",
+"N_BJ",
+"N_TG",
+"N_GH",
+"N_CI",
+"N_BF",
+"N_ML",
+"N_MR",
+"N_SN",
+"N_GM",
+"N_GW",
+"N_GN",
+"N_SL",
+"N_LR",
+"N_CV",
+"N_ST",
+"N_VA"
+],
+"text": "Congo: adelante. [pause] Gabón: disponible. [pause] Guinea Ecuatorial: sí. [pause] Camerún: sin problema. [pause] República Centroafricana: adelante. [pause] Chad: disponible. [pause] Níger: sí. [pause] Nigeria: sin problema. [pause] Benín: adelante. [pause] Togo: disponible. [pause] Ghana: sí. [pause] Costa de Marfil: sin problema. [pause] Burkina Faso: adelante. [pause] Malí: disponible. [pause] Mauritania: sí. [pause] Senegal: sin problema. [pause] Gambia: adelante. [pause] Guinea-Bisáu: disponible. [pause] Guinea: sí. [pause] Sierra Leona: sin problema. [pause] Liberia: adelante. [pause] Cabo Verde: disponible. [pause] Santo Tomé: sí. [pause] Vaticano: sin problema."
+}
+],
+"talk3": [
+{
+"id": "tk3_0",
+"voice": "PbdeBaBBJTgZkIRcTU1J",
+"ids": [
+"tkt:S_US",
+"iai:S_US"
+],
+"text": "¡Estuvimos a punto de quedarnos sin TikTok! Ahora lo controlan empresas americanas... y aquí seguimos bailando. [pause] ¡Aquí nacieron ChatGPT, Gemini y Claude! Pero DeepSeek, en el gobierno... ¡ni hablar!"
+},
+{
+"id": "tk3_1",
+"voice": "qKiF0EEU7wtRm1G2mLMh",
+"ids": [
+"tkt:S_MX",
+"iai:S_MX"
+],
+"text": "¡Aquí TikTok es religión, güey! Hasta las recetas de la abuela salen de ahí. [pause] ¡Aquí la IA hace hasta los deberes, güey! Bueno... que no se entere la maestra."
+},
+{
+"id": "tk3_2",
+"voice": "d5UAjYhvzEX3wkRfxPTM",
+"ids": [
+"tkt:S_ES",
+"iai:S_ES"
+],
+"text": "¡Se puede usar, tío! Pero el gobierno quiere quitárselo a los menores de dieciséis. [pause] ¡Disponible, tío! Y ojo: Europa tiene la primera ley de inteligencia artificial del mundo."
+},
+{
+"id": "tk3_3",
+"voice": "pnoafjwb2T2zx4YYE60H",
+"ids": [
+"tkt:S_IN",
+"iai:S_IN"
+],
+"text": "¡Teníamos más de doscientos millones de usuarios... y nos lo quitaron en una noche! Ahora estamos todos en Reels y Shorts. [pause] ¡Somos de los países que más usan ChatGPT del mundo! Pero en Hacienda, prohibido."
+},
+{
+"id": "tk3_4",
+"voice": "XAV9ErNepIMDFPmlJ3pQ",
+"ids": [
+"tkt:S_CN",
+"iai:S_CN"
+],
+"text": "Aquí no hay TikTok... ¡tenemos Douyin! Y los niños, máximo cuarenta minutos al día. [pause] ChatGPT aquí está bloqueado... ¡pero tenemos DeepSeek, que asustó a medio Silicon Valley!"
+},
+{
+"id": "tk3_5",
+"voice": "DXmaqevHBKl3Emj5cBp1",
+"ids": [
+"tkt:S_KP",
+"iai:S_KP"
+],
+"text": "¿TikTok? Aquí el único vídeo que se ve es el del líder. Siguiente. [pause] ¿Inteligencia artificial? Aquí la única inteligencia es la del líder. Siguiente."
+},
+{
+"id": "tk3_6",
+"voice": "BECjFqjKpX1jVslC0trK",
+"ids": [
+"tkt:S_BR"
+],
+"text": "¡Aquí se baila todo el día! Brasil es de los países que más TikTok usa del mundo."
+},
+{
+"id": "tk3_7",
+"voice": "dSX8MUEljgxrFygPwhF5",
+"ids": [
+"tkt:S_AU",
+"iai:S_AU"
+],
+"text": "Los mayores podemos usarlo, mate... ¡pero desde 2025 los menores de dieciséis no! [pause] Disponible, mate... pero DeepSeek, fuera de los ordenadores del gobierno."
+},
+{
+"id": "tk3_8",
+"voice": "Pu9MMuPx0BqjFaVxHf8W",
+"ids": [
+"tkt:S_FR",
+"iai:S_FR"
+],
+"text": "Aquí se puede usar... pero Francia quiere prohibir las redes a los menores de quince. [pause] Disponible... ¡y aquí tenemos nuestra propia IA: Mistral!"
+},
+{
+"id": "tk3_9",
+"voice": "erjfZbWOeOlXoejyglLN",
+"ids": [
+"tkt:S_GB",
+"iai:S_GB"
+],
+"text": "Se puede usar... pero en los móviles del gobierno, prohibido desde 2023. [pause] Disponible... y en Londres nació DeepMind, la inteligencia artificial de Google."
+},
+{
+"id": "tk3_10",
+"voice": "D09EpJbk4um1HKSpeTSc",
+"ids": [
+"tkt:S_AR",
+"iai:S_AR"
+],
+"text": "¡Se puede usar, che! Y acá los que más bailan son los abuelos. [pause] ¡Disponible, che! Le pregunto hasta cómo hacer el asado."
+},
+{
+"id": "tk3_11",
+"voice": "XCV7OOxwKwPMAdSwpD4R",
+"ids": [
+"tkt:S_RU",
+"iai:S_RU"
+],
+"text": "Se puede usar... pero desde 2022 solo vemos vídeos viejos de fuera. [pause] ChatGPT aquí no funciona... ¡así que tenemos nuestra propia IA, GigaChat!"
+},
+{
+"id": "tk3_12",
+"voice": "EUB39iBkSWvtMTIGWmNE",
+"ids": [
+"tkt:S_IT",
+"iai:S_IT"
+],
+"text": "¡Se puede usar! Pero si tu nonna se entera de cuántas horas lo usas... [pause] ¡Fuimos el primer país en bloquear ChatGPT, en 2023! Un mes... y volvió."
+},
+{
+"id": "tk3_13",
+"voice": "COD96vfwrPlMeaUXwauW",
+"ids": [
+"tkt:S_DE",
+"iai:S_DE"
+],
+"text": "Se puede usar. Pero aquí lo vigilan con lupa. Todo muy alemán. [pause] Disponible, pero con la ley de IA europea. Todo muy regulado."
+},
+{
+"id": "tk3_14",
+"voice": "3W7TIElBzp1JQ8BxQuXK",
+"ids": [
+"tkt:S_NG",
+"iai:S_NG"
+],
+"text": "¡Aquí TikTok va a tope! Y nuestros bailes se hacen virales en todo el mundo. [pause] ¡Disponible! Y aquí los jóvenes ya montan negocios con la IA."
+},
+{
+"id": "tk3_15",
+"voice": "TXoBVQ9S1J8PyUCOfL3s",
+"ids": [
+"tkt:S_IR",
+"iai:S_IR"
+],
+"text": "Aquí está bloqueado... pero media juventud lo usa con VPN. [pause] Las empresas no nos ofrecen sus IA, por las sanciones... pero los estudiantes se las arreglan."
+},
+{
+"id": "tk3_16",
+"voice": "1naQcvaoaQTXNd36WqlD",
+"ids": [
+"tkt:S_JP",
+"iai:S_JP"
+],
+"text": "Se puede usar... ¡y aquí los bailes de TikTok salen hasta en la tele! [pause] Disponible... ¡y aquí los robots ya trabajan hasta en los hoteles!"
+},
+{
+"id": "tk3_17",
+"voice": "N2lVS1w4EtoT3dr4eOWO",
+"ids": [
+"tkt:S_CA"
+],
+"text": "Se puede usar... pero en los móviles del gobierno, ¡nada de bailes!"
+},
+{
+"id": "tk3_18",
+"voice": "G0q9AYE8QsarSbMtaIEu",
+"ids": [
+"tkt:S_VA",
+"iai:S_VA"
+],
+"text": "¿TikTok en el Vaticano? Se puede... ¡pero aquí el baile más movido es el del incienso! [pause] En el Vaticano la IA está permitida... pero el Papa pide usarla con ética."
+},
+{
+"id": "tk3_19",
+"voice": "P5oKQC0uccAVbhCpX8GX",
+"ids": [
+"iai:S_CU"
+],
+"text": "Aquí ni ChatGPT ni nada, asere... ¡por las sanciones!"
+}
 ]
 }
