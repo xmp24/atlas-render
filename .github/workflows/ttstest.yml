@@ -1,0 +1,52 @@
+name: ttstest
+on:
+  push:
+    branches: [tts-test]
+permissions:
+  contents: write
+jobs:
+  kokoro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get -qq install -y espeak-ng >/dev/null; pip install -q kokoro soundfile 'misaki[en]'
+      - run: python gen.py kokoro
+      - uses: actions/upload-artifact@v4
+        with: {name: kokoro, path: out}
+  chatterbox:
+    needs: kokoro
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q chatterbox-tts soundfile
+      - uses: actions/download-artifact@v4
+        with: {name: kokoro, path: refs}
+      - run: python gen.py chatterbox
+      - uses: actions/upload-artifact@v4
+        with: {name: chatterbox, path: out}
+  qwen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q qwen-tts soundfile
+      - run: python gen.py qwen
+      - uses: actions/upload-artifact@v4
+        with: {name: qwen, path: out}
+  collect:
+    needs: [kokoro, chatterbox, qwen]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: all}
+      - run: |
+          mkdir o && find all -name '*.wav' -exec cp {} o/ \; ; cd o && ls
+          for f in *.wav; do ffmpeg -v error -i "$f" -b:a 96k "${f%.wav}.mp3" && rm "$f"; done
+          git init -q -b out && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm tts
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/out-tts-test
