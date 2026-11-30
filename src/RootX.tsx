@@ -11,8 +11,9 @@ import FIFA from './x-fifa.json';
 import ASIA from './x-asia.json';
 import R4 from './x-r4.json';
 import R8 from './x-r8.json';
+import NSA from './x-nsa.json';
 
-const V: [string, any][] = [['XBR', BR], ['XEMP', EMP], ['XR1', R1], ['XR2', R2], ['XR3', R3], ['XFIFA', FIFA], ['XASIA', ASIA], ['XR4', R4], ['XR8', R8]];
+const V: [string, any][] = [['XBR', BR], ['XEMP', EMP], ['XR1', R1], ['XR2', R2], ['XR3', R3], ['XFIFA', FIFA], ['XASIA', ASIA], ['XR4', R4], ['XR8', R8], ['XNSA', NSA]];
 const BUILT = V.map(([id, tl]) => [id, makeWarX(tl, GEO)] as const);
 export const XComps: React.FC = () => (
   <>
