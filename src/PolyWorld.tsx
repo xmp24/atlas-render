@@ -4,7 +4,7 @@ import {geoNaturalEarth1, geoPath} from 'd3-geo';
 import {mesh} from 'topojson-client';
 import WJ from './world.json';
 import TOPO from './worldtopo.json';
-import {IMG, MAINCOL, DARKCOL, KOF, NK, MAPW, MAPH, flagBmp, Cam, RIVERS, LAKES, CITIES} from './HexWorld';
+import {IMG, MAINCOL, DARKCOL, KOF, NK, MAPW, MAPH, flagBmp, Cam, RIVERS, LAKES, CITIES, FIC, FICK, FICHIDE, FICSETS, ficShow, ficHide} from './HexWorld';
 import {drawOcc, drawUnits} from './WarLayer';
 
 const W4 = 4; // world.json está a 1920x1080; nuestro mapa es 4x
@@ -26,7 +26,7 @@ GEOMS.forEach((g, i) => { g.__k = GEOK[i]; });
 
 // ---------------- estado por país ----------------
 export type CEv = [number, number, number, number, number, number, number, number, any?]; // tv, tm, país, nuevo, viejo, ox, oy, dur, extras{or:[[x,y,[[t,p]..]]], sq}
-export type Wipe = {i: number; p: number; from: number; to: number; circles: [number, number, number][]; sq: boolean};
+export type Wipe = {i: number; p: number; from: number; to: number; circles: [number, number, number][]; sq: boolean; vel?: number; el?: number};
 export type PolyState = {owner: Int16Array; wipe: Wipe[]};
 const kf = (pk: number[][], t: number) => {
   if (t <= pk[0][0]) return pk[0][1];
@@ -59,7 +59,7 @@ export const polyState = (cev: CEv[], t: number, tm: number, byTm: boolean): Pol
     }
     if (last && t < last[0] + last[7] && !(last[8] && last[8].or)) {
       const p = (t - last[0]) / last[7];
-      wipe.push({i: k, p, from: last[4], to: last[3], circles: [[last[5], last[6], p]], sq: !(last[8] && last[8].sq === 0)}); evc[k] = last;
+      wipe.push({i: k, p, from: last[4], to: last[3], circles: [[last[5], last[6], p]], sq: !(last[8] && last[8].sq === 0), vel: last[8] && last[8].v, el: t - last[0]}); evc[k] = last;
     }
   }
   return {owner, wipe, ev: evc};
@@ -76,6 +76,13 @@ export const ownerStats = (owner: Int16Array) => {
 };
 const RIVER_P = typeof Path2D !== 'undefined' ? RIVERS.map(([sr, d]) => [sr, new Path2D(d)] as const) : [];
 const LAKE_P = typeof Path2D !== 'undefined' ? LAKES.map((d) => new Path2D(d)) : [];
+const FRIV_P = typeof Path2D !== 'undefined' && FIC ? FIC.rivers.map(([sr, d]) => [sr, new Path2D(d)] as const) : [];
+const FLAKE_P = typeof Path2D !== 'undefined' && FIC ? FIC.lakes.map((d) => new Path2D(d)) : [];
+const FBOX = FIC ? FIC.box.map((v) => v / 4) : [0, 0, 0, 0];
+const inFbox = (b: number[]) => b[0] >= FBOX[0] && b[2] <= FBOX[2] && b[1] >= FBOX[1] && b[3] <= FBOX[3];
+const ficSkip = (p: {k: number; bbox: number[]}, fic: any) => (FICK.has(p.k) ? !ficShow(p.k, fic) : !!fic && (inFbox(p.bbox) || ficHide(p.k, fic)));
+const FSET_P: Record<string, {riv: (readonly [number, Path2D])[]; lake: Path2D[]}> = typeof Path2D !== 'undefined' ? Object.fromEntries(Object.entries(FICSETS).map(([n, v]: any) => [n, {riv: v.rivers.map(([sr, d]: any) => [sr, new Path2D(d)] as const), lake: v.lakes.map((d: string) => new Path2D(d))}])) : {};
+const ficPatch = (fic: any): [any, any, number[]] | null => !fic || !FIC ? null : typeof fic === 'string' ? (FICSETS[fic] ? [IMG['ficbase_' + fic], IMG['ficshade_' + fic], FICSETS[fic].patch] : null) : [IMG.ficbase, IMG.ficshade, FIC.patch];
 const patCache = new Map<number, CanvasPattern>();
 let WAVE: CanvasPattern | null = null;
 let BASE_SOFT: HTMLCanvasElement | null = null;
@@ -95,19 +102,22 @@ const soldier = (ctx: CanvasRenderingContext2D, x: number, y: number, sz: number
 };
 
 export type PolyOpts = {W: number; H: number; night?: number | null; squads?: boolean; focus?: number[] | null; t: number; markers?: any[] | null; capitalsOff?: boolean; hl?: number | null; war?: any; empire?: number | null; lit?: number[] | null; empireCol?: string | null; waves?: boolean; ghost?: Map<number, number> | null; extra?: any; empireFlag?: boolean};
+const CWMESH = new Map<string, (Path2D | null)[]>();
 export const drawPoly = (ctx: CanvasRenderingContext2D, st: ReturnType<typeof polyState>, cam: Cam, o: PolyOpts) => {
   const {W, H} = o; const s = cam.s;
   const os = ownerStats(st.owner);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = '#1a4f8f'; ctx.fillRect(0, 0, W, H);
+  const CB = !!(o as any).cb;
+  ctx.fillStyle = CB ? '#1c8fe6' : '#1a4f8f'; ctx.fillRect(0, 0, W, H);
   ctx.setTransform(s, 0, 0, s, W / 2 - cam.cx * s, H / 2 - cam.cy * s);
-  if (IMG.base) {
+  if (IMG.base && !CB) {
     // a mucho zoom la textura base (3840 px) se pixela: se suaviza
     // a mucho zoom la textura base (3840 px) se pixela: versión suavizada precalculada
     if (s > 1.6 && !BASE_SOFT) { const c = document.createElement('canvas'); c.width = 1920; c.height = 1080; const g = c.getContext('2d')!; g.filter = 'blur(2px)'; g.drawImage(IMG.base, 0, 0, 1920, 1080); BASE_SOFT = c; }
     ctx.drawImage(s > 1.6 && BASE_SOFT ? BASE_SOFT : IMG.base, 0, 0, MAPW, MAPH);
   }
-  if (o.waves && s > 0.9) {
+  { const fp = ficPatch((o as any).fic); if (fp && fp[0]) ctx.drawImage(fp[0], fp[2][0], fp[2][1], fp[2][2], fp[2][3]); }
+  if (o.waves && s > 0.9 && !CB) {
     if (!WAVE) { const c = document.createElement('canvas'); c.width = 140; c.height = 70; const g = c.getContext('2d')!; g.strokeStyle = 'rgba(255,255,255,0.13)'; g.lineWidth = 3; g.lineCap = 'round';
       for (const [oy, ox] of [[18, 0], [53, 70]]) { g.beginPath(); for (let x = -10; x <= 150; x += 4) { const y = oy + Math.sin(((x + ox) / 140) * Math.PI * 2) * 5; if (x === -10) g.moveTo(x, y); else g.lineTo(x, y); } g.stroke(); }
       WAVE = ctx.createPattern(c, 'repeat'); }
@@ -146,14 +156,17 @@ export const drawPoly = (ctx: CanvasRenderingContext2D, st: ReturnType<typeof po
   const pats = new Map<number, CanvasPattern | string>();
   const P = (k: number) => { let v = pats.get(k); if (!v) { v = patOf(k); pats.set(k, v); } return v; };
   ctx.save(); ctx.scale(W4, W4);
+  const FICO = (o as any).fic || false;
+  if (CB) { ctx.lineJoin = 'round'; for (const [lw, col] of [[34, '#3aa6f0'], [16, '#62c4f8']] as [number, string][]) { ctx.strokeStyle = col; ctx.lineWidth = lw / (s * W4); for (const p of PIECES) { if (p.k === undefined || !p.path || !vis(p.bbox) || ficSkip(p, FICO)) continue; ctx.stroke(p.path); } } }
   for (const p of PIECES) {
-    if (p.k === undefined || !p.path || !vis(p.bbox)) continue;
+    if (p.k === undefined || !p.path || !vis(p.bbox) || ficSkip(p, FICO)) continue;
     const w = wipeOf.get(p.k); const o2 = w ? w.to : st.owner[p.k];
     const base = w ? w.from : o2;
-    ctx.fillStyle = base === o.empire && o.empireCol ? o.empireCol : MAINCOL[base]; ctx.fill(p.path);
+    const CO = (o as any).colOver as Record<number, string> | undefined;
+    ctx.fillStyle = CO && CO[base] ? CO[base] : base === o.empire && o.empireCol ? o.empireCol : MAINCOL[base]; ctx.fill(p.path);
     // patrones en espacio 1920: deshacer la escala dentro del patrón
-    const pb = (base === o.empire && !(o as any).empireFlag) || ((o as any).solid && !((o as any).flagSet || []).includes(base)) ? (o.empireCol && base === o.empire ? o.empireCol : (o as any).pal ? `hsl(${(base * 137.508) % 360},78%,${56 + (base % 3) * 6}%)` : MAINCOL[base]) : P(base);
-    if (typeof pb !== 'string') { ctx.globalAlpha = 0.8; ctx.fillStyle = pb; ctx.fill(p.path); ctx.globalAlpha = 1; } else if ((o as any).pal) { ctx.fillStyle = pb; ctx.fill(p.path); }
+    const pb = CO && CO[base] ? CO[base] : base === o.empire && !(o as any).empireFlag ? (o.empireCol || MAINCOL[base]) : P(base);
+    if (typeof pb !== 'string') { ctx.globalAlpha = 0.8; ctx.fillStyle = pb; ctx.fill(p.path); ctx.globalAlpha = 1; }
     if (o.ghost && o.ghost.has(base)) { ctx.globalAlpha = Math.min(1, Math.max(0, (o.t - o.ghost.get(base)!) / 0.9)); ctx.fillStyle = 'rgba(58,62,74,0.9)'; ctx.fill(p.path); ctx.globalAlpha = 1; }
     if (w) {
       ctx.save(); ctx.clip(p.path);
@@ -164,31 +177,50 @@ export const drawPoly = (ctx: CanvasRenderingContext2D, st: ReturnType<typeof po
         const ox = cx0 / W4, oy = cy0 / W4;
         const rmax = Math.hypot(Math.max(Math.abs(p.bbox[0] / W4 - ox), Math.abs(p.bbox[2] / W4 - ox)), Math.max(Math.abs(p.bbox[1] / W4 - oy), Math.abs(p.bbox[3] / W4 - oy))) * 1.05;
         const e = pp < 0.5 ? 2 * pp * pp : 1 - Math.pow(-2 * pp + 2, 2) / 2;
-        ctx.moveTo(ox + Math.max(0.5, rmax * e), oy); ctx.arc(ox, oy, Math.max(0.5, rmax * e), 0, Math.PI * 2); any = true;
+        const rr = w.vel ? Math.min(rmax, (w.vel * (w.el || 0)) / W4) : rmax * e;
+        ctx.moveTo(ox + Math.max(0.5, rr), oy); ctx.arc(ox, oy, Math.max(0.5, rr), 0, Math.PI * 2); any = true;
       }
       if (any) {
-        ctx.fillStyle = o2 === o.empire && o.empireCol ? o.empireCol : MAINCOL[o2]; ctx.fill();
-        const pn = o2 === o.empire && !(o as any).empireFlag ? (o.empireCol || MAINCOL[o2]) : P(o2); if (typeof pn !== 'string') { ctx.globalAlpha = 0.8; ctx.fillStyle = pn; ctx.fill(); ctx.globalAlpha = 1; }
+        ctx.fillStyle = CO && CO[o2] ? CO[o2] : o2 === o.empire && o.empireCol ? o.empireCol : MAINCOL[o2]; ctx.fill();
+        const pn = CO && CO[o2] ? CO[o2] : o2 === o.empire && !(o as any).empireFlag ? (o.empireCol || MAINCOL[o2]) : P(o2); if (typeof pn !== 'string') { ctx.globalAlpha = 0.8; ctx.fillStyle = pn; ctx.fill(); ctx.globalAlpha = 1; }
         ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 2.2 / (s * W4); ctx.stroke();
       }
       ctx.restore();
     }
   }
+  const CWo = (o as any).cw;
+  if (CWo) {
+    for (const p of PIECES) {
+      if (p.k === undefined || !p.path || !vis(p.bbox) || CWo.dead[p.k] || CWo.team[p.k] < 0) continue;
+      ctx.globalAlpha = 0.3; ctx.fillStyle = CWo.cols[CWo.team[p.k]]; ctx.fill(p.path); ctx.globalAlpha = 1;
+    }
+    for (const p of PIECES) {
+      if (p.k === undefined || !p.path || !vis(p.bbox) || !CWo.dead[p.k]) continue;
+      ctx.fillStyle = 'rgba(14,14,20,0.78)'; ctx.fill(p.path);
+      ctx.globalAlpha = 0.34; ctx.fillStyle = CWo.cols[CWo.team[p.k]] || '#000'; ctx.fill(p.path); ctx.globalAlpha = 1;
+    }
+  }
   if (o.lit && o.lit.length) {
     ctx.fillStyle = 'rgba(4,8,26,0.34)';
-    for (const p of PIECES) { if (p.k === undefined || !p.path || !vis(p.bbox) || o.lit.includes(st.owner[p.k])) continue; ctx.fill(p.path); }
+    for (const p of PIECES) { if (p.k === undefined || !p.path || !vis(p.bbox) || ficSkip(p, FICO) || o.lit.includes(st.owner[p.k])) continue; ctx.fill(p.path); }
   }
   if (o.war) drawOcc(ctx, o.war, o.t, s, vis, PIECES);
   if ((o as any).extra) (o as any).extra(ctx, o.t, s, vis);
   ctx.restore();
   // relieve
-  if (IMG.shade) { ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.9 * Math.max(0.25, Math.min(1, (3.2 - s) / 1.8)); ctx.drawImage(IMG.shade, 0, 0, MAPW, MAPH); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
+  if (IMG.shade && !CB) { ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.9 * Math.max(0.25, Math.min(1, (3.2 - s) / 1.8)); ctx.drawImage(IMG.shade, 0, 0, MAPW, MAPH); { const fp = ficPatch(FICO); if (fp && fp[1]) ctx.drawImage(fp[1], fp[2][0], fp[2][1], fp[2][2], fp[2][3]); } ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
   // ríos y lagos
-  if (s > 0.38) {
+  if (s > 0.38 && !CB) {
     const a = Math.min(1, (s - 0.38) / 0.3);
     ctx.globalAlpha = 0.5 * a; ctx.strokeStyle = '#7fc3ee'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     for (const [sr, p] of RIVER_P) { if (sr > 3 + s * 3) continue; ctx.lineWidth = Math.max(1.2 / s, (7 - sr) * 0.55); ctx.stroke(p); }
     ctx.globalAlpha = 0.9 * a; ctx.fillStyle = '#5aa7dd'; for (const p of LAKE_P) ctx.fill(p);
+    ctx.globalAlpha = 1;
+  }
+  if (FICO) {
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const [sr, p] of (typeof FICO === 'string' ? (FSET_P[FICO]?.riv ?? []) : FRIV_P)) { ctx.globalAlpha = sr === 1 ? 0.95 : 0.75; ctx.strokeStyle = sr === 1 ? '#bfe6ff' : '#7fc3ee'; ctx.lineWidth = sr === 1 ? Math.max(3.2 / s, 5.5) : Math.max(1.4 / s, (6 - sr) * 0.9); ctx.stroke(p); if (sr === 1) { ctx.strokeStyle = '#4aa3e0'; ctx.lineWidth = Math.max(1.8 / s, 3.2); ctx.stroke(p); } }
+    ctx.globalAlpha = 0.95; for (const p of (typeof FICO === 'string' ? (FSET_P[FICO]?.lake ?? []) : FLAKE_P)) { ctx.fillStyle = '#4aa3e0'; ctx.fill(p); ctx.strokeStyle = '#bfe6ff'; ctx.lineWidth = Math.max(1 / s, 1.5); ctx.stroke(p); }
     ctx.globalAlpha = 1;
   }
   // fronteras: finas entre países, gruesas entre imperios
@@ -197,7 +229,27 @@ export const drawPoly = (ctx: CanvasRenderingContext2D, st: ReturnType<typeof po
   ctx.beginPath(); ctxPath(mesh(TOPO as any, (TOPO as any).objects.countries, (a: any, b: any) => a !== b && st.owner[a.__k] === st.owner[b.__k]) as any);
   ctx.strokeStyle = 'rgba(255,255,255,0.32)'; ctx.lineWidth = 1.1 / s; ctx.stroke();
   ctx.beginPath(); ctxPath(mesh(TOPO as any, (TOPO as any).objects.countries, (a: any, b: any) => a === b || st.owner[a.__k] !== st.owner[b.__k]) as any);
-  ctx.strokeStyle = '#151515'; ctx.lineWidth = Math.max(2.2 / s, 4); ctx.stroke();
+  ctx.strokeStyle = '#151515'; ctx.lineWidth = Math.min(Math.max(2.2 / s, 4), 13 / s); ctx.stroke();
+  if (FICO) {
+    ctx.save(); ctx.scale(W4, W4);
+    for (const p of PIECES) { if (p.k === undefined || !p.path || !ficShow(p.k, FICO) || !vis(p.bbox)) continue; ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = Math.max(5 / s, 9) / W4; ctx.stroke(p.path); }
+    for (const p of PIECES) { if (p.k === undefined || !p.path || !ficShow(p.k, FICO) || !vis(p.bbox)) continue; ctx.strokeStyle = '#151515'; ctx.lineWidth = Math.max(2.2 / s, 4) / W4; ctx.stroke(p.path); }
+    ctx.restore();
+  }
+  if (CWo) {
+    let ms = CWMESH.get(CWo.key);
+    if (!ms) {
+      const gp = geoPath(proj);
+      ms = (CWo.cols as string[]).map((_: string, T: number) => (CWo.has[T] ? new Path2D(gp(mesh(TOPO as any, (TOPO as any).objects.countries, (a: any, b: any) => (a === b ? CWo.team[a.__k] === T : (CWo.team[a.__k] === T) !== (CWo.team[b.__k] === T))) as any) || '') : null));
+      CWMESH.set(CWo.key, ms); if (CWMESH.size > 60) CWMESH.delete(CWMESH.keys().next().value as string);
+    }
+    ms.forEach((m: Path2D | null, T: number) => {
+      if (!m) return;
+      ctx.strokeStyle = 'rgba(0,0,0,0.8)'; ctx.lineWidth = 15 / s; ctx.stroke(m);
+      ctx.strokeStyle = CWo.cols[T]; ctx.lineWidth = 9 / s; ctx.stroke(m);
+      ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 1.6 / s; ctx.stroke(m);
+    });
+  }
   if (o.hl != null) {
     const pul = 0.7 + 0.3 * Math.sin(o.t * 6);
     const hm = mesh(TOPO as any, (TOPO as any).objects.countries, (a: any, b: any) => (a === b ? st.owner[a.__k] === o.hl : (st.owner[a.__k] === o.hl) !== (st.owner[b.__k] === o.hl)));

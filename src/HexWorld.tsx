@@ -12,6 +12,16 @@ export const COUNTRIES = (ST as any).countries as {c: string; n: string; cont: s
 export const NK = COUNTRIES.length;
 export const CODE = COUNTRIES.map((c) => c.c);
 export const KOF: Record<string, number> = Object.fromEntries(CODE.map((c, i) => [c, i]));
+export const FIC = ((ST as any).fic || null) as null | {patch: number[]; codes: string[]; rivers: [number, string][]; lakes: string[]; box: number[]; border: number[][]};
+export const FICSETS: Record<string, any> = (FIC && (FIC as any).sets) || {};
+export const FICROOTK = new Set<number>((FIC ? FIC.codes : []).map((c) => KOF[c]));
+export const FICK = new Set<number>([...(FIC ? FIC.codes : []), ...Object.values(FICSETS).flatMap((v: any) => v.codes)].map((c: string) => KOF[c]));
+export const FICSETK: Record<string, Set<number>> = Object.fromEntries(Object.entries(FICSETS).map(([n, v]: any) => [n, new Set<number>(v.codes.map((c: string) => KOF[c]))]));
+export const FICSETH: Record<string, Set<number>> = Object.fromEntries(Object.entries(FICSETS).map(([n, v]: any) => [n, new Set<number>((v.hide || []).map((c: string) => KOF[c]))]));
+export const FICHIDE = new Set<number>((FIC && (FIC as any).hide ? (FIC as any).hide : []).map((c: string) => KOF[c]));
+// visibilidad por vídeo: fic = true (conjunto raíz) o el nombre de un conjunto ('azur')
+export const ficShow = (k: number, fic: any) => !!fic && (typeof fic === 'string' ? !!FICSETK[fic]?.has(k) : FICROOTK.has(k));
+export const ficHide = (k: number, fic: any) => !!fic && (typeof fic === 'string' ? !!FICSETH[fic]?.has(k) : FICHIDE.has(k));
 export const RIVERS = (ST as any).rivers as [number, string][];
 export const LAKES = (ST as any).lakes as string[];
 export const CITIES = (ST as any).cities as [string, number, number, number][];
@@ -45,7 +55,10 @@ if (typeof window !== 'undefined' && !loaded) {
   const h = delayRender('hexworld-assets', {timeoutInMilliseconds: 120000});
   const jobs: Promise<void>[] = [];
   for (const c of CODE) jobs.push(loadImg('f-' + c, staticFile(`wflags/${c.toLowerCase()}.svg`)));
+  for (const c of ['EU', 'SU']) jobs.push(loadImg('f-' + c, staticFile(`wflags/${c.toLowerCase()}.svg`)));
   for (const n of ICONS) jobs.push(loadImg('i-' + n, staticFile(`hw/icons/${n}.svg`)));
+  if ((ST as any).fic) jobs.push(loadImg('ficbase', staticFile('hw/fic_base.png')), loadImg('ficshade', staticFile('hw/fic_shade.png')));
+  for (const n of Object.keys(FICSETS)) jobs.push(loadImg('ficbase_' + n, staticFile(`hw/fic_base_${n}.png`)), loadImg('ficshade_' + n, staticFile(`hw/fic_shade_${n}.png`)));
   jobs.push(loadImg('base', staticFile('hw/base.jpg')), loadImg('shade', staticFile('hw/shade.png')), loadImg('marble', staticFile('hw/marble2k.jpg')), loadImg('stars', staticFile('hw/stars.jpg')));
   Promise.all(jobs).then(() => {
     // color principal de cada bandera
@@ -126,10 +139,12 @@ export type DrawOpts = {
 };
 // banderas rasterizadas una vez (dibujar SVG grandes en cada fotograma es muy lento)
 const FLAGBMP = new Map<number, HTMLCanvasElement>();
+// sustitución de bandera por vídeo (p. ej. Francia -> UE): {k: 'EU'}
+export const FLAG_OVR: Record<number, string> = {};
 export const flagBmp = (k: number): CanvasImageSource | null => {
   let c = FLAGBMP.get(k);
   if (c) return c;
-  const im = IMG['f-' + CODE[k]]; if (!im) return null;
+  const im = IMG['f-' + (FLAG_OVR[k] || CODE[k])]; if (!im) return null;
   c = document.createElement('canvas'); c.width = 640; c.height = 480;
   c.getContext('2d')!.drawImage(im, 0, 0, 640, 480);
   FLAGBMP.set(k, c);
@@ -149,7 +164,7 @@ export const drawMap = (ctx: CanvasRenderingContext2D, d: HWD, t: number, cam: C
   if (IMG.base) ctx.drawImage(IMG.base, 0, 0, MAPW, MAPH);
   const x0 = cam.cx - W / 2 / s - HR * 2, x1 = cam.cx + W / 2 / s + HR * 2, y0 = cam.cy - H / 2 / s - HR * 2, y1 = cam.cy + H / 2 / s + HR * 2;
   const vis: number[] = [];
-  for (let i = 0; i < NCELL; i++) if (CX[i] > x0 && CX[i] < x1 && CY[i] > y0 && CY[i] < y1) vis.push(i);
+  for (let i = 0; i < NCELL; i++) if (CX[i] > x0 && CX[i] < x1 && CY[i] > y0 && CY[i] < y1 && !FICK.has(O0[i])) vis.push(i);
   const r = HR * 1.02;
   // trozos de <=900 celdas por dueño: un Path2D con miles de subtrayectos es lentísimo de rellenar
   const pathsA = new Map<number, Path2D[]>(); const pcount = new Map<number, number>();
@@ -362,7 +377,7 @@ export const MiniMap: React.FC<{d: HWD; t: number; cam: Cam; w: number; h: numbe
 
 // ---------------- cámara ----------------
 export type CamKey = [number, number, number, number, number?]; // t, cx, cy, s, duración de la transición
-export const makeCam = (keys: CamKey[], drift = 0.018) => {
+export const makeCam = (keys: CamKey[], drift = 0.018, ov = 0) => {
   const ks = [...keys].sort((a, b) => a[0] - b[0]);
   const e = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   const mix = (a: Cam, b: Cam, x: number): Cam => {
@@ -378,6 +393,8 @@ export const makeCam = (keys: CamKey[], drift = 0.018) => {
     }
     const c = mix(from, to, (t - t0) / d);
     const held = Math.max(0, t - t0 - d);
+    // inercia: al llegar, un pequeño balanceo amortiguado en la dirección del movimiento
+    if (ov > 0 && held > 0 && held < 1.2 && d > 0.35) { const w = ov * Math.sin(held * Math.PI * 1.6) * Math.exp(-held * 4.5); c.cx += (to.cx - from.cx) * w; c.cy += (to.cy - from.cy) * w; }
     return {...c, s: c.s * (1 + drift * Math.min(held, 12) / 10)};
   };
 };

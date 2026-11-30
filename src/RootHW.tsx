@@ -1,51 +1,61 @@
-import {Short, shFrames, SH} from './sh/Short';
-import {BrandLogo, BrandBanner} from './mcd/Brand';
-import {McMap, MC_FRAMES, McThumb} from './mcd/McMap';
-import {NumMap, NumThumb, numFrames} from './num/NumMap';
-import {Miya8, V8_FRAMES} from './Miya8/Video8';
-import {Tort3, TORT3_FRAMES} from './Tort/Video3';
-import {Tort7, TORT7_FRAMES} from './Tort/Video7';
-import {Tort6, TORT6_FRAMES} from './Tort/Video6';
-import {Tort5, TORT5_FRAMES} from './Tort/Video5';
-import {Tort4, TORT4_FRAMES} from './Tort/Video4';
-import {Tort, TORT_FRAMES} from './Tort/Video';
-import {Gota7} from './Gota/Video7';
-import {Gota6} from './Gota/Video6';
-import {Gota5} from './Gota/Video5';
-import {Gota4, GOTA4_FRAMES} from './Gota/Video4';
-import {Gota3, GOTA3_FRAMES} from './Gota/Video3';
-import {Gota2, GOTA2_FRAMES} from './Gota/Video2';
-import {Gota, GOTA_FRAMES} from './Gota/Video';
-import {Miya14, V14_FRAMES} from './Miya8/Video14';
-import {Miya13, V13_FRAMES} from './Miya8/Video13';
-import {Miya12, V12_FRAMES} from './Miya8/Video12';
-import {Miya11, V11_FRAMES} from './Miya8/Video11';
-import {Miya10, V10_FRAMES} from './Miya8/Video10';
-import {Miya9, V9_FRAMES} from './Miya8/Video9';
-import {Miya7, V7_FRAMES} from './Miya7/Video7';
-import {Miya3D, Q3_FRAMES} from './Miya3/Video3';
-import {MiyaQuiet, Q_FRAMES} from './Miya2/ShortQ';
-import {MiyaPicto} from './Miya2/ShortP';
-import {ThumbStyle, STYLES} from './ThumbsStyles';
-import {ThumbA, ThumbB, ThumbC, W3_KEYS, ThumbFin13} from './ThumbsWorld3';
-import {ThumbW2, CFG2} from './ThumbsWorld2';
-import {Thumb4, V4_KEYS} from './ThumbsWorld4';
-import {Thumb5, V5_KEYS} from './ThumbsWorld5';
-import {Thumb6, V6_KEYS} from './ThumbsWorld6';
 import React from 'react';
+import {SatShort, satFrames} from './sat/Sat';
+import {Indo720} from './Indo720';
 import {Composition} from 'remotion';
-import {Miyazawa, MIYA_FRAMES} from './Miya/Video';
-import {MiyaShort, SHORT_FRAMES} from './Miya2/Short';
+import {XComps} from './RootX';
 import {HWTest} from './HWTest';
 import {SameArmy, SA_FRAMES} from './SameArmy';
 import {Indo, INDO_FRAMES} from './Indo';
 import {Indo2, indoFrames} from './Indo2';
+import {WarCont as WarLang} from './War8';
+import {ThumbLang} from './ThumbsLang';
+import LANGTL from './lang-tl.json';
+import {WarCont as WarSp8} from './War9';
+import {ThumbSp8} from './ThumbsSp8';
+import SP8TL from './sp8-tl.json';
+import {WarCont as WarWC} from './War10';
+import {ThumbWC} from './ThumbsWC';
+import WCTL from './wc-tl.json';
+import {WarBRA, ThumbBRA} from './War11';
+import BRATL from './bra-tl.json';
+import {ThumbInid} from './ThumbsInid';
+import {ThumbDbr4} from './ThumbsDbr4';
+import {ThumbD9, ThumbD9A, D9_IDS} from './ThumbsDay7';
+import {ThumbMarco, MARCO_THUMBS} from './ThumbsMarco';
+import {ThumbMil, MIL_THUMBS} from './ThumbsMil';
+import {ThumbRich, RICH_THUMBS} from './ThumbsRich';
+import {ThumbRich2, RICH2} from './ThumbsRich2';
+import {ThumbNarEC, NAREC_IDS} from './ThumbsNarEC';
+import {ThumbAmAs, AMAS_IDS} from './ThumbsAmAs';
+import {ThumbZomb, ZOMB_THUMBS} from './ThumbsZomb';
+import {WarCont as WarAsia1} from './War12';
+import {ThumbAsia1} from './ThumbsAsia1';
+import A1TL from './asia1-tl.json';
+import {WarAS2, ThumbAS2, ThumbIID, ThumbIID2, ThumbIID3, ThumbIID4} from './War13';
+import A2TL from './asia2-tl.json';
+import {WarCont as WarAsia4} from './War14';
+import {ThumbAsia4} from './ThumbsAsia4';
+import A4TL from './asia4-tl.json';
+import {WarAS3, ThumbAS3} from './War15';
+import A3TL from './asia3-tl.json';
+import {WarCont as WarCur} from './War17';
+import {ThumbCur} from './ThumbsCur';
+import TLCur from './cur-tl.json';
+import {WarCont as WarBig6} from './War16';
+import {ThumbBig6} from './ThumbsBig6';
+import TLBig6 from './big6-tl.json';
+import {StatesBR, BRUS_FRAMES} from './StatesBR';
+import {ThumbD5, D5_IDS} from './ThumbsD5';
+import {ThumbD6, D6_IDS} from './ThumbsD6';
+import {ThumbD7, D7_IDS} from './ThumbsD7';
+import {ThumbD8, D8_IDS} from './ThumbsD8';
 import {Cup, CUP_FRAMES} from './Cup';
 import {IndoThumb, IndoShortOverlay} from './IndoExtras';
 import {ThumbPro, THUMB_IDS} from './ThumbsPro';
 import {ThumbMap, MAP_IDS} from './ThumbsMap';
 import {ThumbMap2, MAP2_IDS} from './ThumbsMap2';
 import {ThumbCB, CB_IDS} from './ThumbsCB';
+import {ThumbSH, SH_THUMBS} from './ThumbsSH';
 import {ThumbCombo, COMBO_IDS} from './ThumbsCombo';
 import {ThumbFinal, FINAL_IDS} from './ThumbsFinal';
 import {ThumbMad, MAD_IDS} from './ThumbsMad';
@@ -53,84 +63,60 @@ import {ThumbD4, D4_IDS} from './ThumbsD4';
 import {Maduro, MADURO_FRAMES} from './Maduro';
 import {Maduro2, MADURO2_FRAMES} from './Maduro/index2';
 import {Maduro3, MADURO3_FRAMES} from './Maduro/index3';
-import {Burn, BURN_FRAMES, TAIL_OFF} from './Burn';
-import {WorldVid, framesOf} from './World';
-import {ThumbW, CFG as TWCFG} from './ThumbsWorld';
-import {VIDS} from './World/vids';
-import {ThumbBurn, BURN_THUMBS} from './ThumbsBurn';
-import {ThumbBurn2, BURN_THUMBS2} from './ThumbsBurn2';
-import {ThumbBurn3, ThumbZombie} from './ThumbsBurn3';
 import {Civil, CIVIL_FRAMES} from './Civil';
 import {Logo, LOGO_IDS} from './Logos';
 import {Banner, BANNER_IDS} from './Banners';
 import {ShortHW, SHW_IDS, shwFrames} from './ShortHW';
 import {ThumbHW} from './ThumbHW';
+import {Z3DTest} from './Z3DTest';
+import {WarRel} from './WarRel';
+import RELTL from './rel-tl.json';
+import {WarRel2} from './WarRel2';
+import {WarRel3} from './WarRel3';
+import {WarXmas} from './WarXmas';
+import XMASTL from './xmas-tl.json';
+import TIKTL from './tik-tl.json';
+import USCTL from './usc-tl.json';
+import {WarUsc} from './WarUsc';
+import {WarTik} from './WarTik';
+import {WarEsp} from './WarEsp';
+import ESPTL from './esp-tl.json';
+import {WarWW3} from './WarWW3';
+import {WarID50} from './WarID50';
+import {WarArmy, armyFrames, ThumbArmy} from './WarArmy';
+import {Sim1000, s1kFrames} from './Sim1000';
+import ID50TL from './id50-tl.json';
+import WW3TL from './ww3-tl.json';
+import {WarGov} from './WarGov';
+import {ThumbGov} from './ThumbGov';
+import GOVTL from './gov-tl.json';
+import {GtaWar} from './gta/Gta';
+import GTATL from './gta/tl.json';
+import {ThumbRel} from './ThumbsRel';
+import {ThumbTeams} from './ThumbsTeams';
+import REL3TL from './rel3-tl.json';
+import REL2TL from './rel2-tl.json';
 export const RootHW: React.FC = () => (
   <>
-    {[0,1,2,3].map((v) => <Composition key={v} id={`McThumb${v}`} component={McThumb as any} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{v}} />)}
-    <Composition id="BrandLogo" component={BrandLogo} durationInFrames={1} fps={30} width={800} height={800} />
-    <Composition id="BrandBanner" component={BrandBanner} durationInFrames={1} fps={30} width={2560} height={1440} />
-    {['alt', 'sue', 'sol', 'los', 'mil', 'last', 'riv', 'ally', 'nav', 'rbx', 'sbx', 'tbl', 'tkt', 'iai'].map((v) => <Composition key={v} id={`Num-${v}`} component={NumMap as any} durationInFrames={numFrames(v)} fps={30} width={1920} height={1080} defaultProps={{v}} />)}
-    {['alt', 'sue', 'sol', 'los', 'mil', 'last', 'riv', 'ally', 'nav', 'rbx', 'sbx', 'tbl', 'tkt', 'iai'].flatMap((v) => (v.length > 3 || ['sol','los','mil','riv','nav','rbx','sbx','tbl','tkt','iai'].includes(v) ? [0, 1, 2, 3] : [0, 1, 2]).map((n) => <Composition key={v + n} id={`NumThumb-${v}${n}`} component={NumThumb as any} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{v, n}} />))}
-    <Composition id="McMapN" component={McMap} durationInFrames={MC_FRAMES} fps={30} width={1920} height={1080} />
-    <Composition id="MiyaPictoN" component={MiyaPicto} durationInFrames={SHORT_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false}} />
-    <Composition id="MiyaQuietN" component={MiyaQuiet} durationInFrames={Q_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false}} />
-    <Composition id="Miya3DN" component={Miya3D} durationInFrames={Q3_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false}} />
-    <Composition id="Miya7N" component={Miya7} durationInFrames={V7_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false}} />
-    <Composition id="Miya14N" component={Miya14} durationInFrames={V14_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false, subs: true}} />
-    <Composition id="GotaN" component={Gota} durationInFrames={GOTA_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false, subs: true}} />
-    <Composition id="Gota2N" component={Gota2} durationInFrames={GOTA2_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false, subs: true}} />
-    <Composition id="Gota3N" component={Gota3} durationInFrames={GOTA3_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false, subs: true}} />
-    <Composition id="Gota4N" component={Gota4} durationInFrames={GOTA4_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false, subs: true}} />
-    <Composition id="Gota5N" component={Gota5} durationInFrames={GOTA4_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false, subs: true}} />
-    <Composition id="Gota6N" component={Gota6} durationInFrames={1190} fps={30} width={1080} height={1920} defaultProps={{audio: false, subs: true}} />
-    <Composition id="Gota7N" component={Gota7} durationInFrames={1092} fps={30} width={1080} height={1920} defaultProps={{audio: false, subs: true}} />
-    <Composition id="TortN" component={Tort} durationInFrames={TORT_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: false}} />
-    <Composition id="Tort3N" component={Tort3} durationInFrames={TORT3_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: false}} />
-    <Composition id="Tort4N" component={Tort4} durationInFrames={TORT4_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: false, clean: false}} />
-    <Composition id="Tort5N" component={Tort5} durationInFrames={TORT5_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: false, clean: false}} />
-    <Composition id="Tort6N" component={Tort6} durationInFrames={TORT6_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: false, clean: false}} />
-    <Composition id="Tort7N" component={Tort7} durationInFrames={TORT7_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: false, clean: false}} />
-    <Composition id="Miya13N" component={Miya13} durationInFrames={V13_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false, subs: true}} />
-    <Composition id="Miya13NS" component={Miya13} durationInFrames={V13_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false, subs: false}} />
-    <Composition id="Miya12N" component={Miya12} durationInFrames={V12_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false, subs: true}} />
-    <Composition id="Miya12NS" component={Miya12} durationInFrames={V12_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false, subs: false}} />
-    <Composition id="Miya11N" component={Miya11} durationInFrames={V11_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false, subs: true}} />
-    <Composition id="Miya11NS" component={Miya11} durationInFrames={V11_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false, subs: false}} />
-    <Composition id="Miya10N" component={Miya10} durationInFrames={V10_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false}} />
-    <Composition id="Miya9N" component={Miya9} durationInFrames={V9_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false}} />
-    <Composition id="Miya8N" component={Miya8} durationInFrames={V8_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false}} />
-    <Composition id="MiyaShortN" component={MiyaShort} durationInFrames={SHORT_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false}} />
-    <Composition id="MiyaN" component={Miyazawa} durationInFrames={MIYA_FRAMES} fps={30} width={1080} height={1920} defaultProps={{audio: false}} />
     <Composition id="HWTest" component={HWTest} durationInFrames={1800} fps={30} width={1920} height={1080} />
     <Composition id="SameArmy" component={SameArmy} durationInFrames={SA_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: true}} />
     <Composition id="SameArmyN" component={SameArmy} durationInFrames={SA_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: false}} />
     <Composition id="Indo" component={Indo} durationInFrames={INDO_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: true}} />
-    {Object.keys(TWCFG).map((k) => <Composition key={"tw" + k} id={`TW-${k}`} component={ThumbW as any} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{k}} />)}
-    {Object.keys(CFG2).map((k) => <Composition key={"tw2" + k} id={`TW2-${k}`} component={ThumbW2 as any} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{k}} />)}
-    {W3_KEYS.map((k) => <React.Fragment key={"w3" + k}><Composition id={`TA-${k}`} component={ThumbA as any} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{k}} /><Composition id={`TB-${k}`} component={ThumbB as any} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{k}} /><Composition id={`TC-${k}`} component={ThumbC as any} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{k}} /></React.Fragment>)}
-    {Object.keys(STYLES).map((id) => <Composition key={"st" + id} id={`TS-${id}`} component={ThumbStyle as any} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
-    {V6_KEYS.map((k) => <Composition key={"w6" + k} id={`W6-${k}`} component={Thumb6 as any} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{k}} />)}
-    {V5_KEYS.map((k) => <Composition key={"w5" + k} id={`W5-${k}`} component={Thumb5 as any} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{k}} />)}
-    {V4_KEYS.map((k) => <Composition key={"wx" + k} id={`WX-${k}`} component={Thumb4 as any} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{k, nt: false}} />)}
-    {V4_KEYS.map((k) => <Composition key={"wxn" + k} id={`WXN-${k}`} component={Thumb4 as any} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{k, nt: true}} />)}
-    {W3_KEYS.map((k) => <Composition key={"tfin" + k} id={`TFIN-${k}`} component={ThumbFin13 as any} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{k}} />)}
-    <Composition id="TZOMBIE" component={ThumbZombie} durationInFrames={1} fps={30} width={1280} height={720} />
-    <Composition id="TBURN3" component={ThumbBurn3} durationInFrames={1} fps={30} width={1280} height={720} />
-    {BURN_THUMBS2.map((id) => <Composition key={id} id={`TBURN2-${id}`} component={ThumbBurn2} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
-    {BURN_THUMBS.map((id) => <Composition key={id} id={`TBURN-${id}`} component={ThumbBurn} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
-    {Object.keys(VIDS).map((v) => <Composition key={v} id={`W-${v}`} component={WorldVid} durationInFrames={framesOf(v)} fps={30} width={1920} height={1080} defaultProps={{v, audio: false}} />)}
-    <Composition id="BurnTailN" component={Burn} durationInFrames={BURN_FRAMES - TAIL_OFF} fps={30} width={1920} height={1080} defaultProps={{audio: false, off: TAIL_OFF}} />
-    <Composition id="BurnN" component={Burn} durationInFrames={BURN_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: false}} />
     <Composition id="Maduro3N" component={Maduro3} durationInFrames={MADURO3_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: false}} />
     <Composition id="Maduro2N" component={Maduro2} durationInFrames={MADURO2_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: false}} />
     <Composition id="Maduro2" component={Maduro2} durationInFrames={MADURO2_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: true}} />
     <Composition id="Maduro" component={Maduro} durationInFrames={MADURO_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: true}} />
     <Composition id="MaduroN" component={Maduro} durationInFrames={MADURO_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: false}} />
+    {D8_IDS.map((id) => <Composition key={id} id={`T8-${id}`} component={ThumbD8} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
+    {D7_IDS.map((id) => <Composition key={id} id={`T7-${id}`} component={ThumbD7} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
+    {D6_IDS.map((id) => <Composition key={id} id={`T6-${id}`} component={ThumbD6} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
+    {D5_IDS.map((id) => <Composition key={id} id={`T5-${id}`} component={ThumbD5} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
     {D4_IDS.map((id) => <Composition key={id} id={`T4-${id}`} component={ThumbD4} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
     {MAD_IDS.map((id) => <Composition key={id} id={`TMD-${id}`} component={ThumbMad} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{id}} />)}
     {FINAL_IDS.map((id) => <Composition key={id} id={`TF-${id}`} component={ThumbFinal} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
     {COMBO_IDS.map((id) => <Composition key={id} id={`TX-${id}`} component={ThumbCombo} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
+    {SH_THUMBS.map((id) => <Composition key={'h'+id} id={`TSH-${id}`} component={ThumbSH} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
+    {SH_THUMBS.map((id) => <Composition key={'v'+id} id={`TSHV-${id}`} component={ThumbSH} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{id, v: true}} />)}
     {CB_IDS.map((id) => <Composition key={id} id={`TC-${id}`} component={ThumbCB} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
     {MAP2_IDS.map((id) => <Composition key={id} id={`TN-${id}`} component={ThumbMap2} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
     {MAP_IDS.map((id) => <Composition key={id} id={`TM-${id}`} component={ThumbMap} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
@@ -143,6 +129,148 @@ export const RootHW: React.FC = () => (
     <Composition id="CpS2" component={Cup} durationInFrames={480} fps={30} width={1080} height={1920} defaultProps={{audio: false, W: 1080, H: 1920, zf: 0.8, segs: [[155.6, 10.0], [166.8, 6.0]], hook: ["JAPAN WAS", "WINNING..."], cta: ["128 COUNTRIES", "ONE TROPHY"]}} />
     <Composition id="CpS3" component={Cup} durationInFrames={408} fps={30} width={1080} height={1920} defaultProps={{audio: false, W: 1080, H: 1920, zf: 0.8, segs: [[90.6, 3.0], [93.6, 5.6], [99.6, 5.0]], hook: ["THE UK PUSHED THEM", "INTO THE SEA..."], cta: ["WHO WINS", "THE WORLD WAR CUP?"]}} />
     <Composition id="CpS4" component={Cup} durationInFrames={480} fps={30} width={1080} height={1920} defaultProps={{audio: false, W: 1080, H: 1920, zf: 0.8, segs: [[315.2, 4.4], [341.6, 3.8], [347.5, 3.2], [358.5, 4.6]], hook: ["MISSILES", "VS FIGHTER JETS"], cta: ["THE FINAL:", "USA VS CHINA"]}} />
+    <Composition id="V-brus" component={StatesBR} durationInFrames={BRUS_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: false}} />
+    <Composition id="S-wbsa" component={Indo2} durationInFrames={indoFrames('wbsa')} fps={30} width={1080} height={1920} defaultProps={{audio: false, v: 'wbsa', W: 1080, H: 1920, zf: 0.85, sdur: 81.3, hook: ['12 COUNTRIES', 'ONE WHEEL DECIDES'], cta: ['DID YOU GUESS', 'THE WINNER? 👇']}} />
+    <Composition id="S-wbca" component={Indo2} durationInFrames={900} fps={30} width={1080} height={1920} defaultProps={{audio: false, v: 'wbram', W: 1080, H: 1920, zf: 0.8, segs: [[190.0, 3.6], [463.4, 2.6], [468.9, 3.6], [473.7, 3.0], [476.8, 8.2], [485.6, 9.0]], hook: ['CANADA VS THE USA', 'THE WHEEL DECIDES...'], cta: ['WHO WINS THE AMERICAS?', 'FULL BATTLE ON THE CHANNEL']}} />
+    <Composition id="S-dsf1" component={Indo2} durationInFrames={936} fps={30} width={1080} height={1920} defaultProps={{audio: false, v: 'dbras2', W: 1080, H: 1920, zf: 0.95, segs: [[1051.0, 2.6], [1059.4, 2.2], [1063.97, 2.5], [1067.1, 2.1], [1071.67, 2.5], [1074.8, 2.1], [1079.37, 2.5], [1082.5, 2.1], [1087.07, 2.5], [1090.2, 2.1], [1094.77, 2.4], [1098.0, 3.4], [1105.84, 2.2]], hook: ["INDIA VS PAKISTAN", "BEST OF 5 WHEELS"], cta: ["WHO WINS ASIA?", "FULL BATTLE ON THE CHANNEL"]}} />
+    <Composition id="S-dsf2" component={Indo2} durationInFrames={936} fps={30} width={1080} height={1920} defaultProps={{audio: false, v: 'dbras2', W: 1080, H: 1920, zf: 0.95, segs: [[1109.34, 2.6], [1117.74, 2.2], [1122.31, 2.5], [1125.44, 2.1], [1130.01, 2.5], [1133.14, 2.1], [1137.71, 2.5], [1140.84, 2.1], [1145.41, 2.5], [1148.54, 2.1], [1153.11, 2.4], [1156.34, 3.4], [1163.34, 2.2]], hook: ["CHINA IS LOSING 0-2...", "THEN THIS HAPPENED"], cta: ["WHO WINS ASIA?", "FULL BATTLE ON THE CHANNEL"]}} />
+    <Composition id="S-dfin" component={Indo2} durationInFrames={778} fps={30} width={1080} height={1920} defaultProps={{audio: false, v: 'dbras2', W: 1080, H: 1920, zf: 0.95, segs: [[1166.84, 2.6], [1175.24, 2.2], [1179.81, 2.5], [1182.94, 2.1], [1187.51, 2.5], [1190.64, 2.1], [1195.21, 2.5], [1198.34, 2.1], [1202.91, 2.5], [1206.04, 2.1], [1209.51, 2.75]], hook: ["THE FINAL", "CHINA VS INDIA"], cta: ["WHO WON? \ud83d\ude31", "FULL VIDEO ON THE CHANNEL"]}} />
+    <Composition id="S-tlua" component={Indo2} durationInFrames={1195} fps={30} width={1080} height={1920} defaultProps={{audio: false, v: 'tlua', W: 1080, H: 1920, zf: 1.0, sdur: 39.84, hook: ["RUSSIA vs UKRAINE", "EVERY MONTH IN 40s"], cta: ["WHAT HAPPENS NEXT?", "COMMENT \ud83d\udc47"]}} />
+    <Composition id="S-tlde" component={Indo2} durationInFrames={1309} fps={30} width={1080} height={1920} defaultProps={{audio: false, v: 'tlde', W: 1080, H: 1920, zf: 1.0, sdur: 43.64, hook: ["GERMANY'S EMPIRE", "RISE AND FALL"], cta: ["WHICH MONTH SHOCKED YOU?", "COMMENT \ud83d\udc47"]}} />
+    {MARCO_THUMBS.map((id) => <Composition key={'tm' + id} id={`TM-${id}`} component={ThumbMarco} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
+    {MIL_THUMBS.map((id) => <Composition key={'tx' + id} id={`TX-${id}`} component={ThumbMil} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
+    {RICH_THUMBS.map((id) => <Composition key={'tr' + id} id={`TR-${id}`} component={ThumbRich} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
+    {AMAS_IDS.map((id) => <Composition key={'aa' + id} id={`TA-${id}`} component={ThumbAmAs} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
+    {ZOMB_THUMBS.map((id) => <Composition key={'tz' + id} id={`TZ-${id}`} component={ThumbZomb} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
+    {NAREC_IDS.map((id) => <Composition key={'tne' + id} id={`TNE-${id}`} component={ThumbNarEC} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
+    {RICH2.map((id) => <Composition key={'ts' + id} id={`TS-${id}`} component={ThumbRich2} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
+    {D9_IDS.map((id) => <Composition key={id} id={`T9-${id}`} component={ThumbD9} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{id}} />)}
+    <Composition id="T9A-am" component={ThumbD9A} durationInFrames={indoFrames('dbram')} fps={30} width={1920} height={1080} defaultProps={{id: 'am'}} />
+    <Composition id="T9A-in" component={ThumbD9A} durationInFrames={indoFrames('dbrin')} fps={30} width={1920} height={1080} defaultProps={{id: 'in'}} />
+    <Composition id="T9A-id" component={ThumbD9A} durationInFrames={indoFrames('idw')} fps={30} width={1920} height={1080} defaultProps={{id: 'id'}} />
+    <Composition id="TL-dbr4-A" component={ThumbDbr4} durationInFrames={indoFrames('dbras4')} fps={30} width={1920} height={1080} defaultProps={{v: 'A'}} />
+    <Composition id="V-idw" component={Indo2} durationInFrames={indoFrames('idw')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'idw'}} />
+    <Composition id="V-dbrin" component={Indo2} durationInFrames={indoFrames('dbrin')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'dbrin'}} />
+    <Composition id="V-dbram" component={Indo2} durationInFrames={indoFrames('dbram')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'dbram'}} />
+    <Composition id="V-mc" component={Indo2} durationInFrames={indoFrames('mc')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'mc'}} />
+    <Composition id="V-zomb" component={Indo2} durationInFrames={indoFrames('zomb')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'zomb'}} />
+    <Composition id="V-zomb60" component={Indo2} durationInFrames={indoFrames('zomb') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'zomb'}} />
+    <Composition id="V-zomb2" component={Indo2} durationInFrames={indoFrames('zomb2')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'zomb2'}} />
+    <Composition id="V-zomb2-60" component={Indo2} durationInFrames={indoFrames('zomb2') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'zomb2'}} />
+    <Composition id="V-imp" component={Indo2} durationInFrames={indoFrames('imp')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'imp'}} />
+    <Composition id="V-imp60" component={Indo2} durationInFrames={indoFrames('imp') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'imp'}} />
+    <Composition id="V-vs" component={Indo2} durationInFrames={indoFrames('vs')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'vs'}} />
+    <Composition id="SatG-pop" component={SatShort} durationInFrames={satFrames('pop', 60)} fps={60} width={1080} height={1920} defaultProps={{v: 'pop', audio: false}} />
+    <Composition id="SatG-az" component={SatShort} durationInFrames={satFrames('az', 60)} fps={60} width={1080} height={1920} defaultProps={{v: 'az', audio: false}} />
+    <Composition id="SatG-esp" component={SatShort} durationInFrames={satFrames('esp', 60)} fps={60} width={1080} height={1920} defaultProps={{v: 'esp', audio: false}} />
+    <Composition id="SatG-peak" component={SatShort} durationInFrames={satFrames('peak', 60)} fps={60} width={1080} height={1920} defaultProps={{v: 'peak', audio: false}} />
+    <Composition id="SatG-dbl" component={SatShort} durationInFrames={satFrames('dbl', 60)} fps={60} width={1080} height={1920} defaultProps={{v: 'dbl', audio: false}} />
+    <Composition id="SatM-d365" component={SatShort} durationInFrames={satFrames('d365', 30)} fps={30} width={1280} height={720} defaultProps={{v: 'd365', audio: false}} />
+    <Composition id="SatH-d365" component={SatShort} durationInFrames={satFrames('d365', 60)} fps={60} width={1920} height={1080} defaultProps={{v: 'd365'}} />
+    <Composition id="SatG-army2" component={SatShort} durationInFrames={satFrames('army2', 60)} fps={60} width={1920} height={1080} defaultProps={{v: 'army2', audio: false}} />
+    <Composition id="SatM-army" component={SatShort} durationInFrames={satFrames('army', 30)} fps={30} width={1280} height={720} defaultProps={{v: 'army', audio: false}} />
+    <Composition id="SatH-army" component={SatShort} durationInFrames={satFrames('army', 60)} fps={60} width={1920} height={1080} defaultProps={{v: 'army'}} />
+    <Composition id="SatM-pop" component={SatShort} durationInFrames={satFrames('pop', 30)} fps={30} width={720} height={1280} defaultProps={{v: 'pop'}} />
+    <Composition id="SatH-pop" component={SatShort} durationInFrames={satFrames('pop', 60)} fps={60} width={1080} height={1920} defaultProps={{v: 'pop'}} />
+    <Composition id="SatM-az" component={SatShort} durationInFrames={satFrames('az', 30)} fps={30} width={720} height={1280} defaultProps={{v: 'az'}} />
+    <Composition id="SatH-az" component={SatShort} durationInFrames={satFrames('az', 60)} fps={60} width={1080} height={1920} defaultProps={{v: 'az'}} />
+    <Composition id="SatM-esp" component={SatShort} durationInFrames={satFrames('esp', 30)} fps={30} width={720} height={1280} defaultProps={{v: 'esp'}} />
+    <Composition id="SatH-esp" component={SatShort} durationInFrames={satFrames('esp', 60)} fps={60} width={1080} height={1920} defaultProps={{v: 'esp'}} />
+    <Composition id="SatM-peak" component={SatShort} durationInFrames={satFrames('peak', 30)} fps={30} width={720} height={1280} defaultProps={{v: 'peak'}} />
+    <Composition id="SatH-peak" component={SatShort} durationInFrames={satFrames('peak', 60)} fps={60} width={1080} height={1920} defaultProps={{v: 'peak'}} />
+    <Composition id="SatM-dbl" component={SatShort} durationInFrames={satFrames('dbl', 30)} fps={30} width={720} height={1280} defaultProps={{v: 'dbl'}} />
+    <Composition id="SatH-dbl" component={SatShort} durationInFrames={satFrames('dbl', 60)} fps={60} width={1080} height={1920} defaultProps={{v: 'dbl'}} />
+    <Composition id="V-live60" component={Indo2} durationInFrames={indoFrames('live') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'live'}} />
+    <Composition id="V-cqwcn60" component={Indo2} durationInFrames={indoFrames('cqw_cn') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'cqw_cn'}} />
+    <Composition id="V-cqwcn" component={Indo2} durationInFrames={indoFrames('cqw_cn')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'cqw_cn'}} />
+    <Composition id="V-cqwgb60" component={Indo2} durationInFrames={indoFrames('cqw_gb') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'cqw_gb'}} />
+    <Composition id="V-cqwgb" component={Indo2} durationInFrames={indoFrames('cqw_gb')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'cqw_gb'}} />
+    <Composition id="V-cqwmx60" component={Indo2} durationInFrames={indoFrames('cqw_mx') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'cqw_mx'}} />
+    <Composition id="V-cqwmx" component={Indo2} durationInFrames={indoFrames('cqw_mx')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'cqw_mx'}} />
+    <Composition id="V-ep160" component={Indo2} durationInFrames={indoFrames('ep1') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'ep1'}} />
+    <Composition id="SH-wc" component={Indo2} durationInFrames={indoFrames('sh_wc')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'sh_wc'}} />
+    <Composition id="SH-ai" component={Indo2} durationInFrames={indoFrames('sh_ai')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'sh_ai'}} />
+    <Composition id="SH-f30" component={Indo2} durationInFrames={indoFrames('sh_f30')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'sh_f30'}} />
+    <Composition id="V-ep1lat60" component={Indo2} durationInFrames={indoFrames('ep1lat') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'ep1lat'}} />
+    <Composition id="V-ecfe60" component={Indo2} durationInFrames={indoFrames('ecfe') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'ecfe'}} />
+    <Composition id="V-ecfe" component={Indo2} durationInFrames={indoFrames('ecfe')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'ecfe'}} />
+    <Composition id="V-nar60" component={Indo2} durationInFrames={indoFrames('nar') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'nar'}} />
+    <Composition id="V-nar" component={Indo2} durationInFrames={indoFrames('nar')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'nar'}} />
+    <Composition id="V-mc260" component={Indo2} durationInFrames={indoFrames('mc2') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'mc2'}} />
+    <Composition id="M720-mc2" component={Indo720} durationInFrames={indoFrames('mc2')} fps={30} width={1280} height={720} defaultProps={{audio: false, v: 'mc2'}} />
+    <Composition id="M720-d365" component={Indo720} durationInFrames={indoFrames('d365')} fps={30} width={1280} height={720} defaultProps={{audio: false, v: 'd365'}} />
+    <Composition id="V-usw60" component={Indo2} durationInFrames={indoFrames('usw') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'usw'}} />
+    <Composition id="V-inw60" component={Indo2} durationInFrames={indoFrames('inw') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'inw'}} />
+    <Composition id="V-vs60" component={Indo2} durationInFrames={indoFrames('vs') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'vs'}} />
+    <Composition id="Z3D-test" component={Z3DTest} durationInFrames={2400} fps={30} width={1920} height={1080} />
+    <Composition id="V-rbr" component={Indo2} durationInFrames={indoFrames('rbr')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'rbr'}} />
+    <Composition id="V-mc60" component={Indo2} durationInFrames={indoFrames('mc') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'mc'}} />
+    <Composition id="V-da" component={Indo2} durationInFrames={indoFrames('da')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'da'}} />
+    <Composition id="V-cw" component={Indo2} durationInFrames={indoFrames('cw')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'cw'}} />
+    <Composition id="V-dbreu" component={Indo2} durationInFrames={indoFrames('dbreu')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'dbreu'}} />
+    <Composition id="V-dbras4" component={Indo2} durationInFrames={indoFrames('dbras4')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'dbras4'}} />
+    <Composition id="V-dbras3" component={Indo2} durationInFrames={indoFrames('dbras3')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'dbras3'}} />
+    <Composition id="V-dbras2" component={Indo2} durationInFrames={indoFrames('dbras2')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'dbras2'}} />
+    <Composition id="V-dbras" component={Indo2} durationInFrames={indoFrames('dbras')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'dbras'}} />
+    <Composition id="V-wbram" component={Indo2} durationInFrames={indoFrames('wbram')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'wbram'}} />
+    <Composition id="V-breu" component={Indo2} durationInFrames={indoFrames('breu')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'breu'}} />
+    <Composition id="V-braf" component={Indo2} durationInFrames={indoFrames('braf')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'braf'}} />
+    <Composition id="V-bras" component={Indo2} durationInFrames={indoFrames('bras')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'bras'}} />
+    <Composition id="V-cqru" component={Indo2} durationInFrames={indoFrames('cqru')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'cqru'}} />
+    <Composition id="V-cqcn" component={Indo2} durationInFrames={indoFrames('cqcn')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'cqcn'}} />
+    <Composition id="V-cqbr" component={Indo2} durationInFrames={indoFrames('cqbr')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'cqbr'}} />
+    <Composition id="V-cqes" component={Indo2} durationInFrames={indoFrames('cqes')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'cqes'}} />
+    <Composition id="V-taiwan" component={Indo2} durationInFrames={indoFrames('taiwan')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'taiwan'}} />
+    <Composition id="V-rceu" component={Indo2} durationInFrames={indoFrames('rceu')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'rceu'}} />
+    <Composition id="V-ukr" component={Indo2} durationInFrames={indoFrames('ukr')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'ukr'}} />
+    <Composition id="V-usla" component={Indo2} durationInFrames={indoFrames('usla')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'usla'}} />
+    <Composition id="V-ww3" component={Indo2} durationInFrames={indoFrames('ww3')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'ww3'}} />
+    <Composition id="V-survive" component={Indo2} durationInFrames={indoFrames('survive')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'survive'}} />
+    {['A', 'B', 'C'].map((v) => <Composition key={v} id={`TL-lang-${v}`} component={ThumbLang} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v}} />)}
+    {['A', 'B', 'C'].map((v) => <Composition key={v} id={`TL-sp8-${v}`} component={ThumbSp8} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v}} />)}
+    <Composition id="V-sp8" component={WarSp8} durationInFrames={Math.round((SP8TL as any).duration * 30)} fps={30} width={1920} height={1080} />
+    {['A', 'B', 'C'].map((v) => <Composition key={v} id={`TL-wc-${v}`} component={ThumbWC} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v}} />)}
+    <Composition id="V-wc" component={WarWC} durationInFrames={Math.round((WCTL as any).duration * 30)} fps={30} width={1920} height={1080} />
+    {['A', 'B', 'C'].map((v) => <Composition key={v} id={`TL-bra-${v}`} component={ThumbBRA} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v}} />)}
+    <Composition id="V-bra" component={WarBRA} durationInFrames={Math.round((BRATL as any).duration * 30)} fps={30} width={1920} height={1080} />
+    {['A', 'B', 'C'].map((v) => <Composition key={v} id={`TL-asia1-${v}`} component={ThumbAsia1} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v}} />)}
+    <Composition id="V-asia1" component={WarAsia1} durationInFrames={Math.round((A1TL as any).duration * 30)} fps={30} width={1920} height={1080} />
+    {['A', 'B', 'C'].map((v) => <Composition key={v} id={`TL-asia2-${v}`} component={ThumbAS2} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v}} />)}
+    <Composition id="V-asia2" component={WarAS2} durationInFrames={Math.round((A2TL as any).duration * 30)} fps={30} width={1920} height={1080} />
+    {['A', 'B', 'C'].map((v) => <Composition key={v} id={`TL-asia4-${v}`} component={ThumbAsia4} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v}} />)}
+    <Composition id="V-asia4" component={WarAsia4} durationInFrames={Math.round((A4TL as any).duration * 30)} fps={30} width={1920} height={1080} />
+    {['A', 'B', 'C'].map((v) => <Composition key={v} id={`TL-asia3-${v}`} component={ThumbAS3} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v}} />)}
+    <Composition id="V-asia3" component={WarAS3} durationInFrames={Math.round((A3TL as any).duration * 30)} fps={30} width={1920} height={1080} />
+    {['A', 'B', 'C'].map((v) => <Composition key={v} id={`TL-big6-${v}`} component={ThumbBig6} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v}} />)}
+    <Composition id="V-big6" component={WarBig6} durationInFrames={Math.round((TLBig6 as any).duration * 30)} fps={30} width={1920} height={1080} />
+    {['A', 'B', 'C'].map((v) => <Composition key={v} id={`TL-cur-${v}`} component={ThumbCur} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v}} />)}
+    <Composition id="V-cur" component={WarCur} durationInFrames={Math.round((TLCur as any).duration * 30)} fps={30} width={1920} height={1080} />
+    {['A', 'B', 'C'].map((v) => <Composition key={v} id={`TL-iid-${v}`} component={ThumbIID} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v}} />)}
+    <Composition id="TL-iid-B2" component={ThumbIID2} durationInFrames={1} fps={30} width={1920} height={1080} />
+    <Composition id="TL-iid-C3" component={ThumbIID3} durationInFrames={1} fps={30} width={1920} height={1080} />
+    <Composition id="TL-iid-D4" component={ThumbIID4} durationInFrames={1} fps={30} width={1920} height={1080} />
+    <Composition id="V-lang" component={WarLang} durationInFrames={Math.round((LANGTL as any).duration * 30)} fps={30} width={1920} height={1080} />
+    <Composition id="V-ww2" component={Indo2} durationInFrames={indoFrames('ww2')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'ww2'}} />
+    <Composition id="V-swap" component={Indo2} durationInFrames={indoFrames('swap')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'swap'}} />
+    <Composition id="V-euus" component={Indo2} durationInFrames={indoFrames('euus')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'euus'}} />
+    <Composition id="V-brme" component={Indo2} durationInFrames={indoFrames('brme')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'brme'}} />
+    <Composition id="V-cnin" component={Indo2} durationInFrames={indoFrames('cnin')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'cnin'}} />
+    <Composition id="V-brit" component={Indo2} durationInFrames={indoFrames('brit')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'brit'}} />
+    <Composition id="V-napo" component={Indo2} durationInFrames={indoFrames('napo')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'napo'}} />
+    <Composition id="V-ussr" component={Indo2} durationInFrames={indoFrames('ussr')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'ussr'}} />
+    <Composition id="V-ww1" component={Indo2} durationInFrames={indoFrames('ww1')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'ww1'}} />
+    <Composition id="V-tri" component={Indo2} durationInFrames={indoFrames('tri')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'tri'}} />
+    <Composition id="V-euarmy" component={Indo2} durationInFrames={indoFrames('euarmy')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'euarmy'}} />
+    <Composition id="V-rare" component={Indo2} durationInFrames={indoFrames('rare')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'rare'}} />
+    {['A', 'B', 'C'].map((v) => <Composition key={v} id={`TL-inid-${v}`} component={ThumbInid} durationInFrames={indoFrames('inid')} fps={30} width={1920} height={1080} defaultProps={{v}} />)}
+    <Composition id="V-inid" component={Indo2} durationInFrames={indoFrames('inid')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'inid'}} />
+    <Composition id="V-inpk" component={Indo2} durationInFrames={indoFrames('inpk')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'inpk'}} />
+    <Composition id="V-kor" component={Indo2} durationInFrames={indoFrames('kor')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'kor'}} />
+    <Composition id="V-cart" component={Indo2} durationInFrames={indoFrames('cart')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'cart'}} />
+    <Composition id="V-ilir" component={Indo2} durationInFrames={indoFrames('ilir')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'ilir'}} />
+    <Composition id="V-nato" component={Indo2} durationInFrames={indoFrames('nato')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'nato'}} />
+    <Composition id="V-tw27" component={Indo2} durationInFrames={indoFrames('tw27')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'tw27'}} />
+    <Composition id="V-grl" component={Indo2} durationInFrames={indoFrames('grl')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'grl'}} />
     <Composition id="LatamN" component={Indo2} durationInFrames={indoFrames('l')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'l'}} />
     <Composition id="HormuzN" component={Indo2} durationInFrames={indoFrames('h')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'h'}} />
     <Composition id="Usa" component={Indo2} durationInFrames={indoFrames('u')} fps={30} width={1920} height={1080} defaultProps={{audio: true, v: 'u'}} />
@@ -179,9 +307,24 @@ export const RootHW: React.FC = () => (
     <Composition id="IndoN" component={Indo} durationInFrames={INDO_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: false}} />
     {SHW_IDS.map((id) => <Composition key={id} id={`SHW-${id}`} component={ShortHW} durationInFrames={shwFrames(id)} fps={30} width={1080} height={1920} defaultProps={{id, audio: true}} />)}
     {SHW_IDS.map((id) => <Composition key={id} id={`SHWN-${id}`} component={ShortHW} durationInFrames={shwFrames(id)} fps={30} width={1080} height={1920} defaultProps={{id, audio: false}} />)}
+    {['w1', 'w2', 'w3', 'i1', 'i2', 'i3'].map((v) => <Composition key={`tt${v}`} id={`ThumbT-${v}`} component={ThumbTeams} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v}} />)}
+    {[1, 2, 3, 4, 5, 6, 7, 8].map((v) => <Composition key={`tr${v}`} id={`ThumbRel-${v}`} component={ThumbRel} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v: String(v)}} />)}
+    <Composition id="GtaWar" component={GtaWar} durationInFrames={Math.round((GTATL as any).dur * 60)} fps={60} width={1920} height={1080} />
+    <Composition id="ThumbGov" component={ThumbGov} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="GovWar" component={WarGov} durationInFrames={Math.round((GOVTL as any).duration * 60)} fps={60} width={1920} height={1080} />
+    {['a', 'b'].map((v) => <Composition key={`ta${v}`} id={`ThumbArmy-${v}`} component={ThumbArmy} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v}} />)}
+    <Composition id="ARMY" component={WarArmy} durationInFrames={armyFrames()} fps={30} width={1920} height={1080} />
+    <Composition id="S1K" component={Sim1000} durationInFrames={s1kFrames()} fps={30} width={1920} height={1080} />
+    <Composition id="ID50" component={WarID50} durationInFrames={Math.round((ID50TL as any).duration * 60)} fps={60} width={1920} height={1080} />
+    <Composition id="WW3" component={WarWW3} durationInFrames={Math.round((WW3TL as any).duration * 60)} fps={60} width={1920} height={1080} />
+    <XComps />
+    <Composition id="EspWar" component={WarEsp} durationInFrames={Math.round((ESPTL as any).duration * 60)} fps={60} width={1920} height={1080} />
+    <Composition id="XmasWar" component={WarXmas} durationInFrames={Math.round((XMASTL as any).duration * 60)} fps={60} width={1920} height={1080} />
+    <Composition id="UscWar" component={WarUsc} durationInFrames={Math.round((USCTL as any).duration * 60)} fps={60} width={1920} height={1080} />
+    <Composition id="TikWar" component={WarTik} durationInFrames={Math.round((TIKTL as any).duration * 60)} fps={60} width={1920} height={1080} />
+    <Composition id="RelWar3" component={WarRel3} durationInFrames={Math.round((REL3TL as any).duration * 60)} fps={60} width={1920} height={1080} />
+    <Composition id="RelWar2" component={WarRel2} durationInFrames={Math.round((REL2TL as any).duration * 60)} fps={60} width={1920} height={1080} />
+    <Composition id="RelWar" component={WarRel} durationInFrames={Math.round((RELTL as any).duration * 60)} fps={60} width={1920} height={1080} />
     {[1, 2, 3].map((v) => <Composition key={v} id={`THW-${v}`} component={ThumbHW} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{v}} />)}
-        {Object.keys(SH).map((v) => (
-        <Composition key={'SH-' + v} id={'SH-' + v.replace('_', '-')} component={Short} durationInFrames={shFrames(v)} fps={60} width={1080} height={1920} defaultProps={{v, audio: true}} />
-      ))}
-      </>
+  </>
 );
