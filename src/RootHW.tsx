@@ -1,3 +1,5 @@
+import {WarMon} from './WarMon';
+import MONTL from './mon-tl.json';
 import React from 'react';
 import {SatShort, satFrames} from './sat/Sat';
 import {Indo720} from './Indo720';
@@ -322,6 +324,7 @@ export const RootHW: React.FC = () => (
     <Composition id="XmasWar" component={WarXmas} durationInFrames={Math.round((XMASTL as any).duration * 60)} fps={60} width={1920} height={1080} />
     <Composition id="UscWar" component={WarUsc} durationInFrames={Math.round((USCTL as any).duration * 60)} fps={60} width={1920} height={1080} />
     <Composition id="TikWar" component={WarTik} durationInFrames={Math.round((TIKTL as any).duration * 60)} fps={60} width={1920} height={1080} />
+    <Composition id="MonWar" component={WarMon} durationInFrames={Math.round((MONTL as any).duration * 60)} fps={60} width={1920} height={1080} />
     <Composition id="RelWar3" component={WarRel3} durationInFrames={Math.round((REL3TL as any).duration * 60)} fps={60} width={1920} height={1080} />
     <Composition id="RelWar2" component={WarRel2} durationInFrames={Math.round((REL2TL as any).duration * 60)} fps={60} width={1920} height={1080} />
     <Composition id="RelWar" component={WarRel} durationInFrames={Math.round((RELTL as any).duration * 60)} fps={60} width={1920} height={1080} />
