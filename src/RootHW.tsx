@@ -2,6 +2,7 @@ import {WarMon} from './WarMon';
 import MONTL from './mon-tl.json';
 import React from 'react';
 import {SatShort, satFrames} from './sat/Sat';
+import {DblShort, dblFrames} from './dbl/Dbl';
 import {Indo720} from './Indo720';
 import {Composition} from 'remotion';
 import {XComps} from './RootX';
@@ -162,6 +163,10 @@ export const RootHW: React.FC = () => (
     <Composition id="V-imp" component={Indo2} durationInFrames={indoFrames('imp')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'imp'}} />
     <Composition id="V-imp60" component={Indo2} durationInFrames={indoFrames('imp') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'imp'}} />
     <Composition id="V-vs" component={Indo2} durationInFrames={indoFrames('vs')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'vs'}} />
+    <Composition id="DblS1" component={DblShort} durationInFrames={dblFrames('s1')} fps={60} width={1080} height={1440} defaultProps={{v: 's1', audio: false}} />
+    <Composition id="DblS2" component={DblShort} durationInFrames={dblFrames('s2')} fps={60} width={1080} height={1440} defaultProps={{v: 's2', audio: false}} />
+    <Composition id="DblS1A" component={DblShort} durationInFrames={dblFrames('s1')} fps={60} width={1080} height={1440} defaultProps={{v: 's1', audio: true}} />
+    <Composition id="DblS2A" component={DblShort} durationInFrames={dblFrames('s2')} fps={60} width={1080} height={1440} defaultProps={{v: 's2', audio: true}} />
     <Composition id="SatG-pop" component={SatShort} durationInFrames={satFrames('pop', 60)} fps={60} width={1080} height={1920} defaultProps={{v: 'pop', audio: false}} />
     <Composition id="SatG-az" component={SatShort} durationInFrames={satFrames('az', 60)} fps={60} width={1080} height={1920} defaultProps={{v: 'az', audio: false}} />
     <Composition id="SatG-esp" component={SatShort} durationInFrames={satFrames('esp', 60)} fps={60} width={1080} height={1920} defaultProps={{v: 'esp', audio: false}} />
