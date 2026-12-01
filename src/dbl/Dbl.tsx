@@ -93,6 +93,7 @@ const FlagShape: React.FC<{id: string; d: string; flag: string; bb: number[]; z:
 const SceneView: React.FC<{sc: any; t: number; style: string; sid: string; xf: any}> = ({sc, t, style, sid, xf}) => {
   const pre = `translate(${xf.x}px,${xf.y}px) translate(${W / 2}px,${H / 2}px) rotate(${xf.r}deg) scale(${xf.s}) translate(${-W / 2}px,${-H / 2}px) `;
   const cam = camAt(sc.cam, t);
+  if (sc.tilt) cam.r += sc.tilt[Math.max(0, Math.min(sc.tilt.length - 1, Math.round(t * 60)))];
   const z0 = sc.cam[0][3];
   const dark = sc.dark && t >= sc.dark[0] && t < sc.dark[1];
   const bgFilter = dark ? 'grayscale(1) brightness(0.6) contrast(1.1)' : 'saturate(0.9) contrast(1.06) brightness(0.93)';
