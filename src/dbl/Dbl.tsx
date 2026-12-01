@@ -90,7 +90,8 @@ const FlagShape: React.FC<{id: string; d: string; flag: string; bb: number[]; z:
 };
 
 // ---------- scene ----------
-const SceneView: React.FC<{sc: any; t: number; style: string; sid: string}> = ({sc, t, style, sid}) => {
+const SceneView: React.FC<{sc: any; t: number; style: string; sid: string; xf: any}> = ({sc, t, style, sid, xf}) => {
+  const pre = `translate(${xf.x}px,${xf.y}px) translate(${W / 2}px,${H / 2}px) rotate(${xf.r}deg) scale(${xf.s}) translate(${-W / 2}px,${-H / 2}px) `;
   const cam = camAt(sc.cam, t);
   const z0 = sc.cam[0][3];
   const dark = sc.dark && t >= sc.dark[0] && t < sc.dark[1];
@@ -119,11 +120,11 @@ const SceneView: React.FC<{sc: any; t: number; style: string; sid: string}> = ({
   return (
     <AbsoluteFill style={{overflow: 'hidden', background: '#0b1118'}}>
       <div style={{position: 'absolute', left: 0, top: 0, width: sc.bw, height: sc.bh, transformOrigin: '0 0',
-        transform: `translate(${W / 2}px,${H / 2}px) rotate(${cam.r}deg) scale(${cam.z}) translate(${-cam.x}px,${-cam.y}px)`}}>
+        transform: pre + `translate(${W / 2}px,${H / 2}px) rotate(${cam.r}deg) scale(${cam.z}) translate(${-cam.x}px,${-cam.y}px)`}}>
         <Img src={staticFile(`dbl/${sc.bg}`)} style={{position: 'absolute', left: 0, top: 0, width: sc.bw, height: sc.bh, filter: bgFilter}} />
         <svg width={sc.bw} height={sc.bh} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>{items}</svg>
       </div>
-      <Texts sc={sc} t={t} style={style} />
+      <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: pre}}><Texts sc={sc} t={t} style={style} /></div>
       {flash > 0 ? <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 50%, rgba(255,255,255,${flash}) 35%, rgba(235,235,235,${flash * 0.85}) 100%)`}} /> : null}
     </AbsoluteFill>
   );
@@ -211,16 +212,16 @@ export const DblShort: React.FC<{v: string; audio?: boolean}> = ({v, audio = tru
   const T = frame / fps;
   const L = layerAt(D, T);
   const inTr = L.xf.blur > 0.02;
-  const M = inTr ? 8 : 1;
+  const M = inTr ? 14 : 1;
   const layers: React.ReactNode[] = [];
   for (let k = 0; k < M; k++) {
-    const tk = T - (k * 1.6) / fps / M;
+    const tk = T - (k * 2.0) / fps / M;
     const Lk = k === 0 ? L : layerAt(D, tk);
     const sc = D.scenes[Lk.i];
     const xf = Lk.xf;
     layers.push(
-      <AbsoluteFill key={k} style={{opacity: 1 / (k + 1), transform: `translate(${xf.x}px,${xf.y}px) rotate(${xf.r}deg) scale(${xf.s})`}}>
-        <SceneView sc={sc} t={tk - sc.start} style={D.style} sid={`${Lk.i}_${k}`} />
+      <AbsoluteFill key={k} style={{opacity: 1 / (k + 1)}}>
+        <SceneView sc={sc} t={tk - sc.start} style={D.style} sid={`${Lk.i}_${k}`} xf={xf} />
       </AbsoluteFill>,
     );
   }
