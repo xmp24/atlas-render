@@ -94,7 +94,7 @@ const SceneView: React.FC<{sc: any; t: number; style: string; sid: string}> = ({
   const cam = camAt(sc.cam, t);
   const z0 = sc.cam[0][3];
   const dark = sc.dark && t >= sc.dark[0] && t < sc.dark[1];
-  const bgFilter = dark ? 'grayscale(1) brightness(0.42) contrast(1.15)' : 'saturate(0.9) contrast(1.06) brightness(0.93)';
+  const bgFilter = dark ? 'grayscale(1) brightness(0.6) contrast(1.1)' : 'saturate(0.9) contrast(1.06) brightness(0.93)';
   const items = sc.items.map((it: any, i: number) => {
     if (it.show && !(t >= it.show[0] && t < it.show[1])) return null;
     const mv = moveAt(it.move, t);
@@ -106,6 +106,7 @@ const SceneView: React.FC<{sc: any; t: number; style: string; sid: string}> = ({
       d = it.steps[k];
       bb = it.bb0.map((v: number, j: number) => lerp(v, it.bb1[j], e));
     }
+    if (it.trim) bb = [bb[0], bb[1] + bb[3] * it.trim, bb[2], bb[3] * (1 - it.trim)];
     let mode = 'flag';
     if (it.blink) {
       const b = it.blink; // [tFlag]
@@ -142,7 +143,7 @@ const Texts: React.FC<{sc: any; t: number; style: string}> = ({sc, t, style}) =>
     } else {
       const reveal = sc.reveal ?? 0.58;
       const txt = t < reveal ? scramble(sc.title, Math.floor(t * 10) + sc.title.length * 7) : sc.title;
-      out.push(<div key="ti" style={{position: 'absolute', left: 0, width: W, top: 135, textAlign: 'center', fontFamily: 'Mont', fontWeight: 800, fontSize: 96,
+      out.push(<div key="ti" style={{position: 'absolute', left: 0, width: W, top: 128, textAlign: 'center', fontFamily: 'Mont', fontWeight: 800, fontSize: 112,
         color: '#fff', letterSpacing: 1, whiteSpace: 'nowrap', textShadow: '0 5px 8px rgba(0,0,0,0.75), 0 0 2px rgba(0,0,0,0.6)'}}>{txt}</div>);
     }
   }
@@ -152,7 +153,7 @@ const Texts: React.FC<{sc: any; t: number; style: string}> = ({sc, t, style}) =>
     const txt = c.kind === 'text' ? c.text : `${c.kind}: ${fmt(c.v * eout(p))}%`;
     const col = c.kind === 'Gained' ? '#3de443' : '#e5141d';
     const a = cl((t - c.t0) / 0.08);
-    out.push(<div key="co" style={{position: 'absolute', left: 0, width: W, top: 268, textAlign: 'center', fontFamily: 'Inter', fontWeight: 800, fontSize: 56, color: col, opacity: a,
+    out.push(<div key="co" style={{position: 'absolute', left: 0, width: W, top: 262, textAlign: 'center', fontFamily: 'Inter', fontWeight: 800, fontSize: 76, color: col, opacity: a,
       letterSpacing: -0.5, whiteSpace: 'nowrap', textShadow: '0 3px 4px rgba(0,0,0,0.85), 0 0 3px rgba(0,0,0,0.7)', transform: `scale(${0.92 + 0.08 * a})`}}>{txt}</div>);
   }
   if (sc.bigtitle) {
@@ -176,7 +177,7 @@ const Texts: React.FC<{sc: any; t: number; style: string}> = ({sc, t, style}) =>
 const TD = 0.12;
 const trXf = (tr: any, side: 'out' | 'in', u: number) => {
   // returns screen transform for the moving scene
-  const D = 1.3 * W;
+  const D = 0.55 * W;
   const k = tr.kind;
   if (k === 'pan') {
     const n = Math.hypot(tr.dir[0], tr.dir[1]);
@@ -184,10 +185,10 @@ const trXf = (tr: any, side: 'out' | 'in', u: number) => {
     const f = side === 'out' ? u * u : -(1 - eout(u));
     return {x: dx * f, y: dy * f, s: 1, r: 0, blur: side === 'out' ? u : 1 - u};
   }
-  if (k === 'zin') return side === 'out' ? {x: 0, y: 0, s: 1 + 2.2 * u * u, r: 0, blur: u} : {x: 0, y: 0, s: 0.35 + 0.65 * eout(u), r: 0, blur: 1 - u};
-  if (k === 'zout') return side === 'out' ? {x: 0, y: 0, s: 1 - 0.5 * u * u, r: 0, blur: u} : {x: 0, y: 0, s: 2.3 - 1.3 * eout(u), r: 0, blur: 1 - u};
+  if (k === 'zin') return side === 'out' ? {x: 0, y: 0, s: 1 + 1.6 * u * u, r: 0, blur: u} : {x: 0, y: 0, s: 1.9 - 0.9 * eout(u), r: 0, blur: 1 - u};
+  if (k === 'zout') return side === 'out' ? {x: 0, y: 0, s: 1 - 0.3 * u * u, r: 0, blur: u} : {x: 0, y: 0, s: 1.6 - 0.6 * eout(u), r: 0, blur: 1 - u};
   // spin
-  return side === 'out' ? {x: -0.3 * W * u * u, y: 0, s: 1 + 0.9 * u * u, r: 38 * u * u, blur: u} : {x: 0.3 * W * (1 - eout(u)), y: 0, s: 0.55 + 0.45 * eout(u), r: -38 * (1 - eout(u)), blur: 1 - u};
+  return side === 'out' ? {x: -0.15 * W * u * u, y: 0, s: 1 + 0.5 * u * u, r: 30 * u * u, blur: u} : {x: 0.15 * W * (1 - eout(u)), y: 0, s: 1.5 - 0.5 * eout(u), r: -30 * (1 - eout(u)), blur: 1 - u};
 };
 
 const layerAt = (D: any, T: number) => {
