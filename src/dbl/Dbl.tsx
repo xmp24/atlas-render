@@ -101,8 +101,12 @@ const SceneView: React.FC<{sc: any; t: number; style: string; sid: string; xf: a
     const mv = moveAt(it.move, t);
     let d = it.path, bb = it.bb;
     if (it.type === 'morph') {
-      const p = cl((t - it.t0) / (it.t1 - it.t0));
-      const e = eout2(p);
+      let e: number;
+      if (it.pulses) {
+        // expand – brake – expand – brake ... (each pulse fast start, soft stop)
+        const tot = it.pulses.reduce((s0: number, q: number[]) => s0 + q[2], 0);
+        e = it.pulses.reduce((s0: number, q: number[]) => s0 + q[2] * eout(cl((t - q[0]) / q[1])), 0) / tot;
+      } else e = eout2(cl((t - it.t0) / (it.t1 - it.t0)));
       const k = Math.round(e * (it.steps.length - 1));
       d = it.steps[k];
       bb = it.bb0.map((v: number, j: number) => lerp(v, it.bb1[j], e));
