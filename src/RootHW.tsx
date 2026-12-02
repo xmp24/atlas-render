@@ -7,6 +7,7 @@ import {MJShort, mjFrames} from './dbl/MJ';
 import {Indo720} from './Indo720';
 import {Composition} from 'remotion';
 import {XComps} from './RootX';
+import {USComps} from './RootUS';
 import {HWTest} from './HWTest';
 import {SameArmy, SA_FRAMES} from './SameArmy';
 import {Indo, INDO_FRAMES} from './Indo';
@@ -327,6 +328,7 @@ export const RootHW: React.FC = () => (
     <Composition id="ID50" component={WarID50} durationInFrames={Math.round((ID50TL as any).duration * 60)} fps={60} width={1920} height={1080} />
     <Composition id="WW3" component={WarWW3} durationInFrames={Math.round((WW3TL as any).duration * 60)} fps={60} width={1920} height={1080} />
     <XComps />
+    <USComps />
     <Composition id="EspWar" component={WarEsp} durationInFrames={Math.round((ESPTL as any).duration * 60)} fps={60} width={1920} height={1080} />
     <Composition id="XmasWar" component={WarXmas} durationInFrames={Math.round((XMASTL as any).duration * 60)} fps={60} width={1920} height={1080} />
     <Composition id="UscWar" component={WarUsc} durationInFrames={Math.round((USCTL as any).duration * 60)} fps={60} width={1920} height={1080} />

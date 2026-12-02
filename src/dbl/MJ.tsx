@@ -259,7 +259,7 @@ const Label: React.FC<{it: any; t: number; z: number}> = ({it, t, z}) => {
 };
 
 // ---------- scene ----------
-const SceneView: React.FC<{sc: any; t: number; sid: string; xf: any}> = ({sc, t, sid, xf}) => {
+const SceneView: React.FC<{sc: any; t: number; sid: string; xf: any; clean?: boolean}> = ({sc, t, sid, xf, clean}) => {
   const pre = `translate(${xf.x}px,${xf.y}px) translate(${W / 2}px,${H / 2}px) rotate(${xf.r}deg) scale(${xf.s}) translate(${-W / 2}px,${-H / 2}px) `;
   const cam = camAt(sc.cam, t);
   const storm = stormState(sc, t);
@@ -291,7 +291,7 @@ const SceneView: React.FC<{sc: any; t: number; sid: string; xf: any}> = ({sc, t,
         <svg width={sc.bw} height={sc.bh} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>{items}{storms}{top}{labels}</svg>
       </div>
       {storm ? <StormFX t={t} st={storm} /> : null}
-      <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: pre}}><Texts sc={sc} t={t} /></div>
+      <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: pre}}>{clean ? null : <Texts sc={sc} t={t} />}</div>
     </AbsoluteFill>
   );
 };
@@ -471,7 +471,7 @@ const layerAt = (T: number) => {
   return {i, xf: {x: 0, y: 0, s: 1, r: 0, blur: 0}};
 };
 
-export const MJShort: React.FC<{audio?: boolean}> = ({audio = true}) => {
+export const MJShort: React.FC<{audio?: boolean; clean?: boolean}> = ({audio = true, clean = false}) => {
   useFonts();
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -486,7 +486,7 @@ export const MJShort: React.FC<{audio?: boolean}> = ({audio = true}) => {
     const sc = D.scenes[Lk.i];
     layers.push(
       <AbsoluteFill key={k} style={{opacity: 1 / (k + 1)}}>
-        <SceneView sc={sc} t={tk - sc.start} sid={`${Lk.i}_${k}`} xf={Lk.xf} />
+        <SceneView sc={sc} t={tk - sc.start} sid={`${Lk.i}_${k}`} xf={Lk.xf} clean={clean} />
       </AbsoluteFill>,
     );
   }
@@ -495,8 +495,8 @@ export const MJShort: React.FC<{audio?: boolean}> = ({audio = true}) => {
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       <AbsoluteFill style={{opacity: fin}}>{layers}</AbsoluteFill>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 75% 60% at 50% 50%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.4) 80%, rgba(0,0,0,0.85) 100%)'}} />
-      <Overlay T={T} />
-      <Captions T={T} />
+      {clean ? null : <Overlay T={T} />}
+      {clean ? null : <Captions T={T} />}
       {audio && D.audio ? <Audio src={staticFile(`mj/${D.audio}`)} /> : null}
     </AbsoluteFill>
   );

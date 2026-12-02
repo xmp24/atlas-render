@@ -14,11 +14,12 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
   const FPS = TL.fps || 30;
   const GEO = GEOJ as any;
   const GC = GEO.countries as Record<string, any>;
+  const PLX = {...(PL as any), ...(TL.players || {})} as any;
   const NAME = (TL.names || {}) as Record<string, string>;
   const FLAGS = (TL.flags || {}) as Record<string, string>;
   const XFL = (TL.xflags || {}) as Record<string, {vb: number[]; body: string}>;
   const FL = (o: string) => FLAGS[o] || o;
-  const nm = (c: string) => (NAME[c] || (PL as any)[c]?.name || c).toUpperCase();
+  const nm = (c: string) => (NAME[c] || PLX[c]?.name || c).toUpperCase();
   const TROOPS = (TL.troops || {}) as Record<string, number>;
   const ALIVE0 = TL.alive0 as string[];
   const EVT = TL.events as any[]; // [t, w, ls[], pcs[]|null, style?, A?]
@@ -37,9 +38,9 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
   const D = TL.conqDur ?? 1.15;
   const frames = Math.round(DUR * FPS);
 
-  const MP: Piece[] = Object.keys(GC).filter((c) => (PL as any)[c]).map((c, i) => ({i, code: c, cont: (PL as any)[c].cont, bbox: GC[c].b1, c: GC[c].c1, area: GC[c].a0 ?? GC[c].a1, d: GC[c].d1, mb: GC[c].mb1 || GC[c].b1}));
+  const MP: Piece[] = Object.keys(GC).filter((c) => PLX[c]).map((c, i) => ({i, code: c, cont: PLX[c].cont, bbox: GC[c].b1, c: GC[c].c1, area: GC[c].a0 ?? GC[c].a1, d: GC[c].d1, mb: GC[c].mb1 || GC[c].b1}));
   const PBY: Record<string, Piece> = Object.fromEntries(MP.map((p) => [p.code, p]));
-  const PH = (c: string): P => GC[c]?.home1 || (PL as any)[c]?.home || [960, 540];
+  const PH = (c: string): P => GC[c]?.home1 || PLX[c]?.home || [960, 540];
   const OWN0: Record<string, string> = Object.fromEntries(MP.map((p) => [p.code, p.code]));
   Object.assign(OWN0, TL.owner0 || {});
   const HOMEP = (TL.homes || {}) as Record<string, string>; // owner -> pieza capital
@@ -123,14 +124,14 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
     }
     return b;
   };
-  const contOf = (o: string) => ((PL as any)[homePiece(o)]?.cont || 'XX') as string;
+  const contOf = (o: string) => (PLX[homePiece(o)]?.cont || 'XX') as string;
 
   // ================= cámara =================
   type K = [number, number, number, number];
   const KEYS: K[] = [];
   const boxCam = (b: number[], pad = 1.6, smax = 6, smin = 1): [number, number, number] => {
     const w = Math.max(30, b[2] - b[0]) * pad, h = Math.max(20, b[3] - b[1]) * pad;
-    const s = Math.max(smin, Math.min(smax, 1920 / w, 1080 / h));
+    const s = Math.min(HUD.zmax ?? 99, Math.max(smin, Math.min(smax, 1920 / w, 1080 / h)));
     return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, s];
   };
   const WORLD: [number, number, number] = TL.world || [960, 560, 1.0];
