@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">
+ <defs>
+  <linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3b1c"/><stop offset="1" stop-color="#3a1a0b"/></linearGradient>
+  <linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9d2a2"/><stop offset="1" stop-color="#c79a5a"/></linearGradient>
+ </defs>
+ <!-- sails with battens -->
+ <path d="M70 18 L112 26 L110 112 L66 108 Z" fill="url(#s)" stroke="#5a3a1a" stroke-width="2"/>
+ <g stroke="#6b4423" stroke-width="2.2"><line x1="69" y1="34" x2="112" y2="40"/><line x1="68" y1="52" x2="111" y2="57"/><line x1="67" y1="70" x2="111" y2="74"/><line x1="67" y1="88" x2="110" y2="91"/></g>
+ <path d="M124 40 L154 46 L152 110 L120 108 Z" fill="url(#s)" stroke="#5a3a1a" stroke-width="2"/>
+ <g stroke="#6b4423" stroke-width="2"><line x1="123" y1="56" x2="154" y2="61"/><line x1="122" y1="74" x2="153" y2="78"/><line x1="121" y1="92" x2="152" y2="95"/></g>
+ <path d="M34 50 L58 56 L56 108 L30 106 Z" fill="url(#s)" stroke="#5a3a1a" stroke-width="2"/>
+ <g stroke="#6b4423" stroke-width="2"><line x1="33" y1="68" x2="57" y2="72"/><line x1="32" y1="86" x2="56" y2="89"/></g>
+ <!-- masts and banners -->
+ <g stroke="#2d160a" stroke-width="3"><line x1="90" y1="8" x2="88" y2="118"/><line x1="138" y1="30" x2="136" y2="118"/><line x1="45" y1="40" x2="43" y2="118"/></g>
+ <path d="M90 8 L114 13 L90 19 Z" fill="#d62718"/><path d="M138 30 L156 34 L138 38 Z" fill="#d62718"/>
+ <!-- hull with high stern -->
+ <path d="M8 112 L192 108 Q186 136 160 142 L40 142 Q18 136 8 112 Z" fill="url(#h)" stroke="#1e0d05" stroke-width="2.5"/>
+ <path d="M150 108 L192 96 L192 110 Z" fill="#5c2b12" stroke="#1e0d05" stroke-width="2"/>
+ <path d="M14 118 L186 114" stroke="#b5552a" stroke-width="3"/>
+ <g fill="#e2c46a"><circle cx="40" cy="128" r="3"/><circle cx="70" cy="129" r="3"/><circle cx="100" cy="129" r="3"/><circle cx="130" cy="129" r="3"/><circle cx="160" cy="128" r="3"/></g>
+</svg>
