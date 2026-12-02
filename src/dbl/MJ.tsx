@@ -350,7 +350,8 @@ const Texts: React.FC<{sc: any; t: number}> = ({sc, t}) => {
           return (
             <div key={i} style={{fontFamily: 'Mont', fontWeight: 800, fontSize: l[1], lineHeight: 1.08, whiteSpace: 'nowrap', letterSpacing: l[1] > 80 ? -1 : 0.5,
               color: '#fff', textShadow: '0 6px 0 rgba(0,0,0,0.55), 0 0 18px rgba(0,0,0,0.65), 0 3px 6px rgba(0,0,0,0.9)', WebkitTextStroke: l[1] > 60 ? '2px rgba(0,0,0,0.6)' : undefined}}>
-              {parts.map((p, k) => <span key={k} style={{color: COL[p] || '#fff'}}>{p}{k < parts.length - 1 ? ' ' : ''}</span>)}
+              {txt === '神風' ? <Img src={staticFile('mj/kamikaze_kanji.png')} style={{height: l[1] * 1.05, filter: 'drop-shadow(0 6px 6px rgba(0,0,0,0.7))'}} />
+                : parts.map((p, k) => <span key={k} style={{color: COL[p] || '#fff'}}>{p}{k < parts.length - 1 ? ' ' : ''}</span>)}
             </div>
           );
         })}
@@ -435,7 +436,7 @@ const Captions: React.FC<{T: number}> = ({T}) => {
         const col = act ? (w[3] ? '#ffd21f' : '#ffffff') : on ? (w[3] ? '#ffd21f' : '#ffffff') : 'rgba(255,255,255,0.55)';
         const sc = act ? 1 + 0.12 * (1 - eout((T - w[0]) / 0.18)) : 1;
         return (
-          <span key={i} style={{display: 'inline-block', margin: '0 10px', fontFamily: 'Mont', fontWeight: 800, fontSize: 70, color: col, transform: `scale(${sc})`,
+          <span key={i} style={{display: 'inline-block', margin: '0 16px', fontFamily: 'Mont', fontWeight: 800, fontSize: 70, color: col, transform: `scale(${sc})`,
             WebkitTextStroke: '9px #000', paintOrder: 'stroke fill', textShadow: '0 7px 0 rgba(0,0,0,0.65)', letterSpacing: 0.5}}>{txt}</span>
         );
       })}
