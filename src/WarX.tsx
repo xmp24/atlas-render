@@ -36,7 +36,10 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
   const UNIT = (TL.unit || 'TROOPS') as string;
   const TEAMF = TL.teamFights !== false;
   const D = TL.conqDur ?? 1.15;
-  const frames = Math.round(DUR * FPS);
+  const SM = (TL.slowmo || null) as [number, number, number] | null; // [story t0, real seconds, rate]
+  const SMX = SM ? SM[1] * (1 - SM[2]) : 0;
+  const warp = (r: number) => (!SM || r < SM[0] ? r : r < SM[0] + SM[1] ? SM[0] + (r - SM[0]) * SM[2] : r - SMX);
+  const frames = Math.round((DUR + SMX) * FPS);
 
   const MP: Piece[] = Object.keys(GC).filter((c) => PLX[c]).map((c, i) => ({i, code: c, cont: PLX[c].cont, bbox: GC[c].b1, c: GC[c].c1, area: GC[c].a0 ?? GC[c].a1, d: GC[c].d1, mb: GC[c].mb1 || GC[c].b1}));
   const PBY: Record<string, Piece> = Object.fromEntries(MP.map((p) => [p.code, p]));
@@ -251,8 +254,10 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
   };
 
   // ================= banderas =================
-  const MapFlag: React.FC<{o: string; b: number[]}> = ({o, b}) => {
-    const code = FL(o);
+  const MapFlag: React.FC<{o: string; b: number[]}> = ({o, b: b0}) => {
+    let b = b0;
+    const code = TL.oneFlag ? TL.oneFlag.code : FL(o);
+    if (TL.oneFlag) b = TL.oneFlag.box;
     const f = XFL[code];
     if (f) {
       const [vx, vy, vw, vh] = f.vb;
@@ -279,6 +284,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
   const numsBox = (d: string) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; const re = /(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g; let m; while ((m = re.exec(d))) { const x = +m[1], y = +m[2]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } return [x0, y0, x1, y1]; };
   const BPAIRS = Object.entries((GEO.borders || {}) as Record<string, string>).map(([k, d]) => { const [a, b] = k.split('|'); return {a, b, d, bb: numsBox(d)}; });
   const COAST = (GEO.coast || '') as string;
+  const SIL = MP.filter((p) => ALIVE0.includes(p.code)).map((p) => p.d).join('');
   const coverBox = (b: number[]) => {
     const w = Math.max(1, b[2] - b[0]), h = Math.max(1, b[3] - b[1]), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
     const r = Math.min(1.75, Math.max(1.25, w / h));
@@ -420,6 +426,8 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
             </g>
           ))}
           {overlays.filter((ov) => !ov.fade).map((ov, i) => <circle key={`r${i}`} cx={ov.A[0]} cy={ov.A[1]} r={ov.R * ov.q} fill="none" stroke="#fff" strokeWidth={3 * inv} opacity={0.85 * (1 - ov.q) * Math.min(1, ov.q * 8)} />)}
+          {HUD.silhouettes && <path d={SIL} fill="none" stroke="rgba(8,16,34,0.7)" strokeWidth={1.3 * inv} strokeLinejoin="round" />}
+          {HUD.silhouettes && <path d={SIL} fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth={0.6 * inv} strokeLinejoin="round" />}
           <g>
             {BPAIRS.filter((bp) => vis(bp.bb)).map((bp, i) => {
               const oa = own[bp.a], ob = own[bp.b];
@@ -431,6 +439,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
                 if ((la && ob === ov.w) || (lb2 && oa === ov.w) || (la && lb2)) op = Math.min(op, 1 - ov.q);
               }
               if (op <= 0.01) return null;
+              if (HUD.silhouettes) return <g key={i} opacity={op}><path d={bp.d} fill="none" stroke="#fff" strokeWidth={sw * 3.4} strokeLinecap="round" strokeLinejoin="round" opacity={0.95} /><path d={bp.d} fill="none" stroke={INK} strokeWidth={sw * 1.9} strokeLinecap="round" strokeLinejoin="round" /></g>;
               return <path key={i} d={bp.d} fill="none" stroke={INK} strokeWidth={sw * 1.05} strokeLinecap="round" strokeLinejoin="round" opacity={op} />;
             })}
             <path d={COAST} fill="none" stroke={INK} strokeWidth={sw * 1.25} strokeLinejoin="round" />
@@ -575,7 +584,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
       const h = ownerPos(c, et !== undefined && t > et ? Math.max(0, EVT.findIndex((e) => e[0] === et)) : k);
       let r = Math.min(80, Math.max(3.2, Math.sqrt(area[c] || 4) * 0.15));
       if (!(h[0] > cam.cx - 1000 / cam.s && h[0] < cam.cx + 1000 / cam.s && h[1] > cam.cy - 600 / cam.s && h[1] < cam.cy + 600 / cam.s)) continue;
-      if (r * cam.s < 6) continue;
+      if (r * cam.s < 6 && !HUD.nameTags) continue;
       let mood: EyeMood = 'calm';
       let look: P = [Math.sin(t * 0.7 + c.charCodeAt(0)) * 0.6, 0];
       if (tr && tr.kind === 'turn' && f) {
@@ -603,6 +612,23 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
       const pw = showP ? (TEAMF && L && ALIVE0.filter((x) => tm[x] === L && isAlive(x, t)).length > 1 ? ALIVE0.filter((x) => tm[x] === L && isAlive(x, t)).reduce((s, x) => s + powerAt(x, t), 0) : powerAt(c, t)) : 0;
       const g = gainNear(c, t);
       const pump = g ? 1 + 0.25 * lerp(t, g[0], g[0] + 0.5, 1, 0) : 1;
+      if (HUD.nameTags) {
+        const fs = Math.max(13, Math.min(30, Math.sqrt(area[c] || 4) * 0.2 * cam.s)) * inv * pump;
+        const hot = mood === 'fire' || mood === 'scared' || mood === 'happy' || mood === 'cool';
+        const col = mood === 'dead' ? '#ff5a54' : hot ? '#ffd23f' : '#fff';
+        const nmS = nm(c);
+        const pwS = showP && pw > 0 ? fmtK(pw) : '';
+        nodes.push(
+          <g key={c} transform={`translate(${h[0]},${h[1]})`} opacity={alpha}>
+            <text y={-fs * 0.15} textAnchor="middle" fontSize={fs} fill={col} stroke={INK} strokeWidth={fs * 0.24} paintOrder="stroke" strokeLinejoin="round" style={{...font}}>{nmS}</text>
+            {pwS && <g transform={`translate(0,${fs * 0.62})`}>
+              <rect x={-fs * (0.3 + pwS.length * 0.33)} y={-fs * 0.5} width={fs * (0.6 + pwS.length * 0.66)} height={fs * 0.98} rx={fs * 0.49} fill="rgba(18,22,30,0.88)" stroke={col} strokeWidth={fs * 0.08} />
+              <text y={fs * 0.26} textAnchor="middle" fontSize={fs * 0.78} fill="#fff" style={{...font}}>{pwS}</text>
+            </g>}
+          </g>,
+        );
+        continue;
+      }
       nodes.push(<Eyes key={c} x={h[0]} y={h[1]} r={rr} mood={mood} look={look} t={t} seed={c.charCodeAt(0) + c.charCodeAt(1)} power={showP && pw > 0 ? fmtK(pw) : undefined} alpha={alpha} pump={pump} />);
     }
     return <g>{nodes}</g>;
@@ -1132,8 +1158,10 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
   };
   const Comp: React.FC = () => {
     usePreload();
-    const t = useCurrentFrame() / FPS;
+    const rt = useCurrentFrame() / FPS;
+    const t = warp(rt);
     const cam = camera(t);
+    const smk = SM && rt >= SM[0] - 0.15 && rt < SM[0] + SM[1] + 0.15 ? Math.min(1, (rt - SM[0] + 0.15) / 0.15, (SM[0] + SM[1] + 0.15 - rt) / 0.15) : 0;
     return (
       <AbsoluteFill style={{background: SEA0, overflow: 'hidden'}}>
         <Sea t={t} />
@@ -1155,6 +1183,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
         <Subs t={t} />
         <Victory t={t} />
         <CutFlash t={t} />
+        {smk > 0 && <AbsoluteFill style={{pointerEvents: 'none', boxShadow: `inset 0 0 ${220 * smk}px rgba(0,0,0,${0.75 * smk})`, backdropFilter: `saturate(${1 - 0.5 * smk})`}} />}
         <Credit />
       </AbsoluteFill>
     );
