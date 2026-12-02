@@ -285,6 +285,9 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
   const BPAIRS = Object.entries((GEO.borders || {}) as Record<string, string>).map(([k, d]) => { const [a, b] = k.split('|'); return {a, b, d, bb: numsBox(d)}; });
   const COAST = (GEO.coast || '') as string;
   const SIL = MP.filter((p) => ALIVE0.includes(p.code)).map((p) => p.d).join('');
+  const NEON = (TL.neon || {}) as Record<string, string>;
+  const CSP = Object.keys(GC).filter((c) => GC[c].cs).map((c) => ({c, d: GC[c].cs as string, bb: GC[c].b1 as number[]}));
+  const NEON_DEFS = <defs>{Object.keys(GC).filter((c) => (TL.neon || {})[c]).map((c) => <clipPath key={c} id={`cp_${c}`}><path d={GC[c].d1} /></clipPath>)}</defs>;
   const coverBox = (b: number[]) => {
     const w = Math.max(1, b[2] - b[0]), h = Math.max(1, b[3] - b[1]), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
     const r = Math.min(1.75, Math.max(1.25, w / h));
@@ -432,17 +435,32 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
             {BPAIRS.filter((bp) => vis(bp.bb)).map((bp, i) => {
               const oa = own[bp.a], ob = own[bp.b];
               if (oa === undefined || ob === undefined) return null;
-              let op = sameSide(oa, ob) ? 0 : 1;
+              let op = (HUD.neon ? oa === ob : sameSide(oa, ob)) ? 0 : 1;
               if (!oa && !ob) op = 0.35;
               for (const ov of overlays) {
                 const la = ov.pcs ? ov.pcs.includes(bp.a) : ov.ls.includes(oa), lb2 = ov.pcs ? ov.pcs.includes(bp.b) : ov.ls.includes(ob);
                 if ((la && ob === ov.w) || (lb2 && oa === ov.w) || (la && lb2)) op = Math.min(op, 1 - ov.q);
               }
               if (op <= 0.01) return null;
+              if (HUD.neon) {
+                const ca = NEON[oa] || '#ffffff', cb = NEON[ob] || '#ffffff';
+                return (
+                  <g key={i} opacity={op}>
+                    <path d={bp.d} fill="none" stroke={INK} strokeWidth={sw * 1.5} strokeLinecap="round" strokeLinejoin="round" />
+                    {oa ? <g clipPath={`url(#cp_${bp.a})`}><path d={bp.d} fill="none" stroke={ca} strokeWidth={sw * 7} opacity={0.32} /><path d={bp.d} fill="none" stroke={ca} strokeWidth={sw * 3.4} /></g> : null}
+                    {ob ? <g clipPath={`url(#cp_${bp.b})`}><path d={bp.d} fill="none" stroke={cb} strokeWidth={sw * 7} opacity={0.32} /><path d={bp.d} fill="none" stroke={cb} strokeWidth={sw * 3.4} /></g> : null}
+                  </g>
+                );
+              }
               if (HUD.silhouettes) return <g key={i} opacity={op}><path d={bp.d} fill="none" stroke="#fff" strokeWidth={sw * 3.4} strokeLinecap="round" strokeLinejoin="round" opacity={0.95} /><path d={bp.d} fill="none" stroke={INK} strokeWidth={sw * 1.9} strokeLinecap="round" strokeLinejoin="round" /></g>;
               return <path key={i} d={bp.d} fill="none" stroke={INK} strokeWidth={sw * 1.05} strokeLinecap="round" strokeLinejoin="round" opacity={op} />;
             })}
             <path d={COAST} fill="none" stroke={INK} strokeWidth={sw * 1.25} strokeLinejoin="round" />
+            {HUD.neon && NEON_DEFS}
+            {HUD.neon && CSP.filter((p) => vis(p.bb) && own[p.c]).map((p) => {
+              const col = NEON[own[p.c]] || '#fff';
+              return <g key={'cs' + p.c} clipPath={`url(#cp_${p.c})`}><path d={p.d} fill="none" stroke={col} strokeWidth={sw * 7} opacity={0.32} /><path d={p.d} fill="none" stroke={col} strokeWidth={sw * 3.4} /></g>;
+            })}
           </g>
           <MapFX t={t} cam={cam} own={own} tm={tm} pv={pv} />
           <AllEyes t={t} cam={cam} k={k} tm={tm} />
@@ -615,8 +633,8 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
       if (HUD.nameTags) {
         const fs = Math.max(13, Math.min(30, Math.sqrt(area[c] || 4) * 0.2 * cam.s)) * inv * pump;
         const hot = mood === 'fire' || mood === 'scared' || mood === 'happy' || mood === 'cool';
-        const col = mood === 'dead' ? '#ff5a54' : hot ? '#ffd23f' : '#fff';
-        const nmS = nm(c);
+        const col = mood === 'dead' ? '#ff5a54' : NEON[c] || (hot ? '#ffd23f' : '#fff');
+        const nmS = Math.sqrt(area[c] || 4) * cam.s < (TL.abbrevPx || 0) ? c : nm(c);
         const pwS = showP && pw > 0 ? fmtK(pw) : '';
         nodes.push(
           <g key={c} transform={`translate(${h[0]},${h[1]})`} opacity={alpha}>
@@ -871,7 +889,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
       <div style={{display: 'flex', alignItems: 'center', gap: 14, flexDirection: right ? 'row-reverse' : 'row', width: 400}}>
         <div style={{display: 'flex', gap: 4}}>{team.slice(0, 3).map((c) => <HFlag key={c} code={c} w={54} h={36} />)}</div>
         <div style={{textAlign: right ? 'right' : 'left'}}>
-          <div style={{...font, fontSize: 32, color: res && code === L ? '#8a93a3' : '#fff', whiteSpace: 'nowrap', textDecoration: res && code === L ? 'line-through' : 'none'}}>{team.length > 2 ? (right ? 'TEAM B' : 'TEAM A') : team.length > 1 ? team.map((c) => nm(c)).join(' + ') : nm(code)}</div>
+          <div style={{...font, fontSize: 32, color: res && code === L ? '#8a93a3' : '#fff', whiteSpace: 'nowrap', textDecoration: res && code === L ? 'line-through' : 'none'}}>{team.length > 2 ? (HUD.teamNames ? `${nm(code)} +${team.length - 1}` : right ? 'TEAM B' : 'TEAM A') : team.length > 1 ? team.map((c) => nm(c)).join(' + ') : nm(code)}</div>
           <div style={{...font2, fontSize: 17, color: '#cdd6e2'}}>{fmt(power)} {UNIT}</div>
         </div>
       </div>
@@ -884,7 +902,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
             {side(tr.att, f.pa, false, f.attM)}
             {res ? (
               <div style={{transform: `scale(${popT(t, f.tRes)})`, background: '#3a2a08', border: `3px solid ${YELLOW}`, borderRadius: 12, padding: '6px 22px 2px', textAlign: 'center'}}>
-                <div style={{...font, fontSize: 30, color: YELLOW, whiteSpace: 'nowrap'}}>{f.attM.length > 2 ? (attWins ? 'TEAM A' : 'TEAM B') : nm(W)} WINS!</div>
+                <div style={{...font, fontSize: 30, color: YELLOW, whiteSpace: 'nowrap'}}>{f.attM.length > 2 && !HUD.teamNames ? (attWins ? 'TEAM A' : 'TEAM B') : nm(W)} WINS!</div>
               </div>
             ) : (
               <div style={{width: 64, height: 64, borderRadius: 32, background: '#8a2be2', border: `4px solid ${YELLOW}`, display: 'flex', alignItems: 'center', justifyContent: 'center', ...font, fontSize: 28, color: '#fff'}}>VS</div>
@@ -895,7 +913,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
             <div style={{width: `${pa * 100}%`, background: 'linear-gradient(#ff5a54,#c8262b)', ...font2, fontSize: 15, color: '#fff', paddingLeft: 10, lineHeight: '20px', whiteSpace: 'nowrap'}}>{pct(pa)} WIN</div>
             <div style={{flex: 1, background: 'linear-gradient(#4a90ff,#1d4fbf)', ...font2, fontSize: 15, color: '#fff', textAlign: 'right', paddingRight: 10, lineHeight: '20px', whiteSpace: 'nowrap'}}>{pct(1 - pa)} WIN</div>
           </div>
-          {res && <div style={{textAlign: 'center', ...font2, fontSize: 18, color: YELLOW, marginTop: 6}}>{f.resTxt || (f.attM.length > 2 ? `${attWins ? 'TEAM A' : 'TEAM B'} TAKES 3 COUNTRIES` : f.tp && f.tpName ? `${nm(W)} ${attWins ? 'TAKES' : 'DEFENDS'} ${f.tpName}` : `${nm(W)} CONQUERED ${nm(L)}`)}{gainTxt}</div>}
+          {res && <div style={{textAlign: 'center', ...font2, fontSize: 18, color: YELLOW, marginTop: 6}}>{f.resTxt || (f.attM.length > 2 && !HUD.teamNames ? `${attWins ? 'TEAM A' : 'TEAM B'} TAKES 3 COUNTRIES` : HUD.teamNames && (attWins ? f.defM : f.attM).length > 1 ? `${nm(W)} WIPES OUT ${(attWins ? f.defM : f.attM).length} STATES` : f.tp && f.tpName ? `${nm(W)} ${attWins ? 'TAKES' : 'DEFENDS'} ${f.tpName}` : `${nm(W)} CONQUERED ${nm(L)}`)}{gainTxt}</div>}
         </Panel>
       </div>
     );
