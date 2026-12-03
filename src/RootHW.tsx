@@ -166,6 +166,7 @@ export const RootHW: React.FC = () => (
     <Composition id="V-imp60" component={Indo2} durationInFrames={indoFrames('imp') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'imp'}} />
     <Composition id="V-vs" component={Indo2} durationInFrames={indoFrames('vs')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'vs'}} />
     <Composition id="MJ" component={MJShort} durationInFrames={mjFrames()} fps={60} width={1080} height={1920} defaultProps={{audio: false}} />
+    <Composition id="DblBR" component={DblShort} durationInFrames={dblFrames('br')} fps={60} width={1080} height={1440} defaultProps={{v: 'br', audio: false}} />
     <Composition id="DblS1" component={DblShort} durationInFrames={dblFrames('s1')} fps={60} width={1080} height={1440} defaultProps={{v: 's1', audio: false}} />
     <Composition id="DblS2" component={DblShort} durationInFrames={dblFrames('s2')} fps={60} width={1080} height={1440} defaultProps={{v: 's2', audio: false}} />
     <Composition id="DblS1A" component={DblShort} durationInFrames={dblFrames('s1')} fps={60} width={1080} height={1440} defaultProps={{v: 's1', audio: true}} />

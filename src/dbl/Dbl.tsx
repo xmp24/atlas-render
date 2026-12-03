@@ -2,8 +2,9 @@ import React from 'react';
 import {AbsoluteFill, Audio, Img, staticFile, useCurrentFrame, useVideoConfig, delayRender, continueRender} from 'remotion';
 import S1 from './s1.json';
 import S2 from './s2.json';
+import BR from './br.json';
 
-const DATA: Record<string, any> = {s1: S1, s2: S2};
+const DATA: Record<string, any> = {s1: S1, s2: S2, br: BR};
 export const dblFrames = (v: string) => Math.round((DATA[v] as any).dur * 60);
 const W = 1080, H = 1440;
 
@@ -160,8 +161,8 @@ const Texts: React.FC<{sc: any; t: number; style: string}> = ({sc, t, style}) =>
   const c = sc.counter;
   if (c && t >= c.t0 && (sc.titleEnd === undefined || t < sc.titleEnd)) {
     const p = cl((t - c.t0) / (c.t1 - c.t0));
-    const txt = c.kind === 'text' ? c.text : `${c.kind}: ${fmt(c.v * eout(p))}%`;
-    const col = c.kind === 'Gained' ? '#3de443' : '#e5141d';
+    const txt = c.kind === 'text' ? c.text : `${c.kind}: ${c.dec !== undefined ? (c.v * eout(p)).toFixed(c.dec) : fmt(c.v * eout(p))}%${c.suf || ''}`;
+    const col = c.col || (c.kind === 'Gained' ? '#3de443' : '#e5141d');
     const a = cl((t - c.t0) / 0.08);
     out.push(<div key="co" style={{position: 'absolute', left: 0, width: W, top: 262, textAlign: 'center', fontFamily: 'Inter', fontWeight: 800, fontSize: 76, color: col, opacity: a,
       letterSpacing: -0.5, whiteSpace: 'nowrap', textShadow: '0 3px 4px rgba(0,0,0,0.85), 0 0 3px rgba(0,0,0,0.7)', transform: `scale(${0.92 + 0.08 * a})`}}>{txt}</div>);
