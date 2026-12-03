@@ -2804,5 +2804,503 @@
 ],
 "text": "Aquí ni ChatGPT ni nada, asere... ¡por las sanciones!"
 }
+],
+"bmc": [
+{
+"id": "bmc_intro",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"I0",
+"I1",
+"I2",
+"I3",
+"I4",
+"I5",
+"I6",
+"O0"
+],
+"text": "El Big Mac más caro del mundo está en Suiza... y aun así, allí se paga con menos de veinte minutos de trabajo. En Venezuela, con el sueldo mínimo, harían falta... ¡nueve meses! Hoy revisamos los ciento noventa y siete países: lo que cuesta un Big Mac en su moneda, y cuánto tienes que trabajar para comprarlo. [pause] Morado: menos de media hora. [pause] Verde: menos de una hora. [pause] Amarillo: de una a tres horas. [pause] Naranja: de tres a ocho horas. [pause] Rojo: ¡más de un día! [pause] Y gris... ¡no hay McDonald's! ¡Vamos! [pause] ¿Cuánto cuesta un Big Mac en tu ciudad? ¡Comenta!"
+},
+{
+"id": "bmc_n0",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_US",
+"N_CA",
+"N_MX",
+"N_GB",
+"N_IE",
+"N_FR",
+"N_ES",
+"N_PT",
+"N_AD",
+"N_IT"
+],
+"text": "Estados Unidos: seis dólares con veintidós... cincuenta y dos minutos de trabajo. ¡Y aquí nació el Big Mac, en 1967! [pause] Canadá: ocho dólares canadienses con diecisiete... veintinueve minutos de trabajo. Y aquí McDonald's inventó el McLobster. [pause] México: ciento nueve pesos mexicanos... dos horas de trabajo. Y eso que el sueldo mínimo ha subido muchísimo. [pause] Reino Unido: cinco libras con cuarenta y nueve... veintiséis minutos de trabajo. Y con un sueldo mínimo de los más altos. [pause] Irlanda: seis euros con cuarenta... veintisiete minutos de trabajo. [pause] Francia: seis euros con cincuenta y cuatro... treinta y siete minutos de trabajo. Y con el menú, más de nueve euros. [pause] España: cinco euros con quince... treinta y nueve minutos de trabajo. De los Big Mac más baratos de Europa occidental. [pause] Portugal: cinco euros con cuarenta... una hora de trabajo. [pause] Andorra: seis euros... cuarenta y nueve minutos de trabajo. [pause] Italia: seis euros... cuarenta minutos de trabajo. Aquí no hay sueldo mínimo: lo fijan los convenios."
+},
+{
+"id": "bmc_n1",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_SM",
+"N_MT",
+"N_MC",
+"N_CH",
+"N_LI",
+"N_AT",
+"N_DE",
+"N_LU",
+"N_BE",
+"N_NL",
+"N_DK"
+],
+"text": "San Marino: se fue en 2019. [pause] Malta: cuatro euros con noventa y cinco... una hora y cuarto de trabajo. [pause] Mónaco: seis euros con cincuenta... treinta y cinco minutos de trabajo. [pause] Suiza: siete francos suizos con treinta... dieciocho minutos de trabajo. ¡El Big Mac más caro del mundo! Pero con el sueldo mínimo de Ginebra, se paga en un momento. [pause] Liechtenstein: siete francos suizos con treinta... veintidós minutos de trabajo. [pause] Austria: cinco euros con sesenta... treinta y cuatro minutos de trabajo. [pause] Alemania: seis euros con noventa y nueve... treinta minutos de trabajo. Aunque aquí bajaron el IVA de la comida en 2026. [pause] Luxemburgo: cinco euros con noventa y cinco... veintitrés minutos de trabajo. Con el sueldo mínimo más alto del planeta. [pause] Bélgica: cinco euros con sesenta y cinco... veintiocho minutos de trabajo. [pause] Países Bajos: seis euros con tres... veinticinco minutos de trabajo. [pause] Dinamarca: cuarenta y seis coronas danesas... veintiún minutos de trabajo. Sin sueldo mínimo... pero con sueldos altísimos."
+},
+{
+"id": "bmc_n2",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_NO",
+"N_SE",
+"N_FI",
+"N_IS",
+"N_BA",
+"N_RS"
+],
+"text": "Noruega: setenta y ocho coronas noruegas... veinticuatro minutos de trabajo. ¡Ocho dólares! Pero allí los sueldos también son de los más altos. [pause] Suecia: sesenta y nueve coronas suecas... veintinueve minutos de trabajo. Aquí no hay sueldo mínimo: también por convenio. [pause] Finlandia: seis euros con cuarenta y cinco... treinta y cinco minutos de trabajo. [pause] Islandia: se fue en 2009... y el último Big Mac sigue expuesto en una vitrina, ¡sin pudrirse! [pause] Bosnia: se fue en 2022. [pause] Serbia: quinientos ochenta dinares... tres horas y cuarto de trabajo."
+},
+{
+"id": "bmc_n3",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_ME",
+"N_XK",
+"N_AL",
+"N_MK",
+"N_GR",
+"N_BG",
+"N_RO",
+"N_MD",
+"N_UA",
+"N_BY",
+"N_LT",
+"N_LV",
+"N_EE",
+"N_RU",
+"N_CY"
+],
+"text": "Montenegro: se fue en 2007. [pause] Kosovo: no hay. [pause] Albania: no hay. Uno de los pocos de Europa. [pause] Macedonia del Norte: se fue en 2013. [pause] Grecia: cuatro euros con noventa... cincuenta y un minutos de trabajo. [pause] Bulgaria: cinco euros con cuarenta y cinco... una hora y media de trabajo. [pause] Rumanía: dieciocho lei con treinta y cinco... cuarenta y seis minutos de trabajo. [pause] Moldavia: ochenta lei... tres horas y media de trabajo. [pause] Ucrania: ciento cuarenta y nueve grivnas... casi tres horas de trabajo. Y siguen abiertos a pesar de la guerra. [pause] Bielorrusia: se fue en 2022, junto con Rusia. [pause] Lituania: cuatro euros con cuarenta y cinco... cuarenta y un minutos de trabajo. [pause] Letonia: tres euros con noventa y cinco... cuarenta y siete minutos de trabajo. [pause] Estonia: cuatro euros con setenta... una hora y cuarto de trabajo. [pause] Rusia: se fue en 2022. Ahora tienen una copia: \"Vkusno i tochka\", que significa \"rico y punto\". [pause] Chipre: cinco euros... cincuenta y dos minutos de trabajo."
+},
+{
+"id": "bmc_n4",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_TR",
+"N_CO",
+"N_VE",
+"N_EC",
+"N_PE",
+"N_BO",
+"N_CL",
+"N_AR",
+"N_UY"
+],
+"text": "Turquía: trescientas veinticinco liras turcas... dos horas de trabajo. Y el precio sube cada pocos meses por la inflación. [pause] Colombia: veinticinco mil novecientos pesos colombianos... cuatro horas de trabajo. ¡De los Big Mac más caros del mundo en dólares! [pause] Venezuela: tres mil doscientos sesenta y siete bolívares... ¡Con el sueldo mínimo oficial harían falta nueve meses! Aunque con los bonos, la gente cobra bastante más. [pause] Ecuador: cinco dólares... casi dos horas de trabajo. En dólares, porque allí usan el dólar. [pause] Perú: dieciséis soles con noventa... casi tres horas de trabajo. [pause] Bolivia: se fue en 2002. Los bolivianos prefirieron sus salteñas. [pause] Chile: cuatro mil novecientos noventa pesos chilenos... casi dos horas de trabajo. [pause] Argentina: ocho mil setecientos pesos argentinos... casi cuatro horas de trabajo. Con tanta inflación, aquí los precios cambian casi cada mes. [pause] Uruguay: trescientos cincuenta y nueve pesos uruguayos... tres horas de trabajo. ¡El más caro de Sudamérica!"
+},
+{
+"id": "bmc_n5",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_PY",
+"N_BR",
+"N_GY",
+"N_SR",
+"N_PA",
+"N_CR",
+"N_NI",
+"N_HN",
+"N_SV",
+"N_GT",
+"N_BZ",
+"N_CU",
+"N_JM",
+"N_HT",
+"N_DO"
+],
+"text": "Paraguay: treinta mil guaraníes... dos horas de trabajo. [pause] Brasil: veintitrés reales con noventa... dos horas y media de trabajo. Y ojo, que el menú completo cuesta casi el doble. [pause] Guyana: tampoco. [pause] Surinam: doscientos veinte dólares surinameses... dos horas de trabajo. [pause] Panamá: cinco dólares con cincuenta... una hora y cuarto de trabajo. En dólares, como en Ecuador. [pause] Costa Rica: tres mil ciento cincuenta colones... dos horas de trabajo. [pause] Nicaragua: ciento ochenta y siete córdobas... casi seis horas de trabajo. De los más caros de Centroamérica para su sueldo. [pause] Honduras: ciento treinta y nueve lempiras... dos horas y cuarto de trabajo. [pause] El Salvador: cinco dólares... dos horas de trabajo. También en dólares. [pause] Guatemala: treinta y cuatro quetzales... una hora y media de trabajo. [pause] Belice: aquí no hay. [pause] Cuba: solo hay uno... ¡en la base americana de Guantánamo! [pause] Jamaica: se fue en 2005. [pause] Haití: sin Big Mac. [pause] República Dominicana: trescientos veinte pesos dominicanos... tres horas de trabajo."
+},
+{
+"id": "bmc_n6",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_BS",
+"N_BB",
+"N_TT",
+"N_GD",
+"N_VC",
+"N_LC",
+"N_DM",
+"N_AG",
+"N_KN",
+"N_GE",
+"N_AM",
+"N_AZ",
+"N_KZ",
+"N_UZ",
+"N_TM",
+"N_KG",
+"N_TJ",
+"N_AF",
+"N_IR",
+"N_IQ",
+"N_SY",
+"N_LB"
+],
+"text": "Bahamas: seis dólares con cincuenta... una hora y cuarto de trabajo. [pause] Barbados: se fue en 1990. [pause] Trinidad y Tobago: cuarenta dólares de Trinidad... casi tres horas de trabajo. [pause] Granada: tampoco. [pause] San Vicente: aquí no hay. [pause] Santa Lucía: no hay McDonald's. [pause] Dominica: ni un McDonald's. [pause] Antigua y Barbuda: sin Big Mac. [pause] San Cristóbal y Nieves: nada. [pause] Georgia: quince laris con noventa y cinco... ciento cuarenta y seis horas de trabajo. ¡El sueldo mínimo legal es de veinte laris al mes... y no se ha tocado desde 1999! [pause] Armenia: no hay. [pause] Azerbaiyán: siete manats con veinticinco... casi cuatro horas de trabajo. [pause] Kazajistán: se fue en 2023. [pause] Uzbekistán: no hay... aunque lleva años prometiéndolo. [pause] Turkmenistán: ni un McDonald's. [pause] Kirguistán: sin Big Mac. [pause] Tayikistán: nada. [pause] Afganistán: nada. [pause] Irán: no hay. Pero tienen una copia: \"Mash Donald's\". [pause] Irak: no hay... aunque hay muchos con nombre parecido. [pause] Siria: ni un McDonald's. [pause] Líbano: cuatrocientas ochenta mil libras libanesas... casi cinco horas de trabajo. ¡Por una hamburguesa! Con la crisis, la libra ya casi no vale nada."
+},
+{
+"id": "bmc_n7",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_IL",
+"N_PS",
+"N_JO",
+"N_SA",
+"N_YE",
+"N_OM",
+"N_AE",
+"N_QA",
+"N_BH",
+"N_KW",
+"N_IN",
+"N_PK"
+],
+"text": "Israel: veintitrés séqueles... cuarenta minutos de trabajo. Con McDonald's kosher, que cierran en sábado. [pause] Palestina: sin Big Mac. [pause] Jordania: dos dinares con cincuenta... una hora y cuarto de trabajo. [pause] Arabia Saudí: diecinueve riyales... cuarenta y nueve minutos de trabajo. [pause] Yemen: nada. [pause] Omán: un rial con cincuenta y tres... una hora y cuarto de trabajo. [pause] Emiratos Árabes: diecinueve dírhams... tres horas y cuarto de trabajo. Aquí no hay sueldo mínimo: contamos lo que cobran los que menos ganan. [pause] Catar: dieciocho riyales... tres horas y cuarto de trabajo. Y es uno de los países más ricos del mundo. [pause] Baréin: un dinar con ochenta... tres horas de trabajo. [pause] Kuwait: un dinar con cuarenta... casi cuatro horas de trabajo. [pause] India: doscientas treinta y seis rupias con veinticinco... casi ocho horas de trabajo. Pero aquí no es de ternera: es el Maharaja Mac, de pollo. [pause] Pakistán: mil ochenta rupias... cinco horas de trabajo. ¡Medio día de trabajo por una hamburguesa!"
+},
+{
+"id": "bmc_n8",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_NP",
+"N_BT",
+"N_BD",
+"N_LK",
+"N_MV",
+"N_MM",
+"N_TH",
+"N_LA",
+"N_KH",
+"N_VN",
+"N_MY",
+"N_SG",
+"N_ID",
+"N_BN",
+"N_PH"
+],
+"text": "Nepal: no hay. [pause] Bután: aquí no hay. [pause] Bangladés: ni uno, en un país de ciento setenta millones. [pause] Sri Lanka: se fue en 2024. [pause] Maldivas: sin Big Mac. [pause] Myanmar: no hay. [pause] Tailandia: ciento treinta y cinco bats... casi tres horas de trabajo. Aquí el Ronald McDonald saluda con las manos juntas. [pause] Laos: no hay. [pause] Camboya: no hay. Aquí ganó Burger King. [pause] Vietnam: setenta y seis mil dongs... dos horas y cuarto de trabajo. ¡Aquí todos son millonarios... en dongs! [pause] Malasia: catorce ringgits con cincuenta y cinco... casi dos horas de trabajo. Aquí lo llaman \"Mekdi\". [pause] Singapur: siete dólares de Singapur con cuarenta y cinco... cuarenta y tres minutos de trabajo. Aquí no hay sueldo mínimo general. [pause] Indonesia: cuarenta y tres mil rupias... tres horas y media de trabajo. ¡Y aun así es de los más baratos del mundo: dos dólares y medio! [pause] Brunéi: cinco dólares de Brunéi con cincuenta... dos horas de trabajo. [pause] Filipinas: ciento sesenta y nueve pesos filipinos... una hora y media de trabajo. Aquí el rey no es McDonald's... ¡es Jollibee!"
+},
+{
+"id": "bmc_n9",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_TL",
+"N_CN",
+"N_MN",
+"N_KP",
+"N_KR",
+"N_JP",
+"N_TW",
+"N_AU",
+"N_NZ",
+"N_PG",
+"N_SB",
+"N_VU",
+"N_FJ"
+],
+"text": "Timor Oriental: no hay McDonald's. [pause] China: veintiséis yuanes con cincuenta... tres horas de trabajo. Aquí McDonald's se llama \"Arcos Dorados\". [pause] Mongolia: no hay. Pero sí KFC. [pause] Corea del Norte: nada. Aquí ni hamburguesas americanas, ni nada. [pause] Corea del Sur: cinco mil setecientos wones... veintitrés minutos de trabajo. Con uno de los sueldos mínimos más altos de Asia. [pause] Japón: quinientos yenes... veintinueve minutos de trabajo. Uno de los Big Mac más baratos de los países ricos. [pause] Taiwán: setenta y ocho dólares taiwaneses... veintiocho minutos de trabajo. ¡El Big Mac más barato del mundo en dólares! [pause] Australia: ocho dólares australianos con cincuenta... veintitrés minutos de trabajo. ¡Y con uno de los sueldos mínimos más altos del mundo! [pause] Nueva Zelanda: ocho dólares neozelandeses con ochenta... veintidós minutos de trabajo. ¡De los que menos tiempo necesitan del mundo! [pause] Papúa Nueva Guinea: nada. [pause] Islas Salomón: tampoco. [pause] Vanuatu: aquí no hay. [pause] Fiyi: doce dólares fiyianos... dos horas y cuarto de trabajo."
+},
+{
+"id": "bmc_n10",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_WS",
+"N_TO",
+"N_KI",
+"N_TV",
+"N_NR",
+"N_MH",
+"N_FM",
+"N_PW",
+"N_MA",
+"N_DZ",
+"N_TN",
+"N_LY",
+"N_EG",
+"N_SD",
+"N_SS",
+"N_ET",
+"N_ER",
+"N_DJ",
+"N_SO",
+"N_KE",
+"N_UG",
+"N_RW",
+"N_BI",
+"N_TZ",
+"N_MZ",
+"N_MW",
+"N_ZM"
+],
+"text": "Samoa: quince talas... seis horas y cuarto de trabajo. En medio del Pacífico, todo llega en barco. [pause] Tonga: no hay McDonald's. [pause] Kiribati: ni un McDonald's. [pause] Tuvalu: sin Big Mac. [pause] Nauru: nada. [pause] Islas Marshall: tampoco. [pause] Micronesia: aquí no hay. [pause] Palaos: no hay McDonald's. [pause] Marruecos: cincuenta y un dírhams... casi tres horas de trabajo. Uno de los pocos McDonald's de África. [pause] Argelia: no hay. Y es el país más grande de África. [pause] Túnez: no hay. [pause] Libia: nada. [pause] Egipto: ciento cuarenta y cinco libras egipcias... tres horas y media de trabajo. Y la libra egipcia no para de caer. [pause] Sudán: tampoco. [pause] Sudán del Sur: aquí no hay. [pause] Etiopía: ni uno, en un país de más de cien millones. [pause] Eritrea: ni un McDonald's. [pause] Yibuti: sin Big Mac. [pause] Somalia: nada. [pause] Kenia: ni uno. Aquí manda KFC. [pause] Uganda: no hay. Otra vez gana KFC. [pause] Ruanda: no hay McDonald's. [pause] Burundi: ni un McDonald's. [pause] Tanzania: ni uno, en un país de casi setenta millones. [pause] Mozambique: nada. [pause] Malaui: tampoco. [pause] Zambia: aquí no hay."
+},
+{
+"id": "bmc_n11",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_ZW",
+"N_BW",
+"N_NA",
+"N_ZA",
+"N_LS",
+"N_SZ",
+"N_MG",
+"N_MU",
+"N_KM",
+"N_SC",
+"N_AO",
+"N_CD",
+"N_CG",
+"N_GA",
+"N_GQ",
+"N_CM",
+"N_CF",
+"N_TD",
+"N_NE",
+"N_NG",
+"N_BJ",
+"N_TG",
+"N_GH",
+"N_CI",
+"N_BF",
+"N_ML",
+"N_MR",
+"N_SN"
+],
+"text": "Zimbabue: no hay McDonald's. [pause] Botsuana: ni un McDonald's. [pause] Namibia: no hay. Pero también tiene KFC. [pause] Sudáfrica: cincuenta y seis rands con noventa... casi dos horas de trabajo. El país de África con más McDonald's. [pause] Lesoto: nada. [pause] Esuatini: tampoco. [pause] Madagascar: aquí no hay. [pause] Mauricio: doscientas treinta rupias... tres horas y media de trabajo. [pause] Comoras: no hay McDonald's. [pause] Seychelles: ni un McDonald's. [pause] Angola: no hay. Pero sí KFC. [pause] República Democrática del Congo: ni uno, en un país de más de cien millones. [pause] Congo: tampoco. [pause] Gabón: aquí no hay. [pause] Guinea Ecuatorial: no hay McDonald's. [pause] Camerún: ni un McDonald's. [pause] República Centroafricana: sin Big Mac. [pause] Chad: nada. [pause] Níger: tampoco. [pause] Nigeria: ¡doscientos millones de personas y ni un McDonald's! [pause] Benín: no hay McDonald's. [pause] Togo: ni un McDonald's. [pause] Ghana: tampoco. También gana KFC. [pause] Costa de Marfil: no hay. Pero sí Burger King. [pause] Burkina Faso: tampoco. [pause] Malí: aquí no hay. [pause] Mauritania: no hay McDonald's. [pause] Senegal: ni un McDonald's."
+},
+{
+"id": "bmc_n12",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_GM",
+"N_GW",
+"N_GN",
+"N_SL",
+"N_LR",
+"N_CV",
+"N_ST",
+"N_VA"
+],
+"text": "Gambia: sin Big Mac. [pause] Guinea-Bisáu: nada. [pause] Guinea: tampoco. [pause] Sierra Leona: aquí no hay. [pause] Liberia: no hay McDonald's. [pause] Cabo Verde: ni un McDonald's. [pause] Santo Tomé: sin Big Mac. [pause] Vaticano: no hay... ¡pero hay uno a pocos metros de la plaza de San Pedro!"
+},
+{
+"id": "bmc_fix",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_PL",
+"N_CZ",
+"N_SK",
+"N_HU",
+"N_SI",
+"N_HR"
+],
+"text": "Polonia: veintitrés eslotis con cincuenta... cincuenta y dos minutos de trabajo. [pause] Chequia: ciento quince coronas checas... cincuenta y dos minutos de trabajo. [pause] Eslovaquia: cuatro euros con ochenta... una hora y cuarto de trabajo. [pause] Hungría: mil seiscientos sesenta florines... una hora y cuarto de trabajo. [pause] Eslovenia: cuatro euros con cuarenta... treinta y nueve minutos de trabajo. [pause] Croacia: cuatro euros con setenta... una hora de trabajo."
+}
+],
+"talk4": [
+{
+"id": "tk4_0",
+"voice": "COD96vfwrPlMeaUXwauW",
+"ids": [
+"bmc:S_CH"
+],
+"text": "¡Tenemos el Big Mac más caro del planeta! Pero aquí se paga con menos de veinte minutos de trabajo."
+},
+{
+"id": "tk4_1",
+"voice": "D09EpJbk4um1HKSpeTSc",
+"ids": [
+"bmc:S_AR"
+],
+"text": "¡Ocho mil setecientos pesos, che! Acá para comprarte una hamburguesa necesitás un fajo de billetes."
+},
+{
+"id": "tk4_2",
+"voice": "PbdeBaBBJTgZkIRcTU1J",
+"ids": [
+"bmc:S_US"
+],
+"text": "¡Aquí nació el Big Mac! Y aun así, los australianos lo pagan más rápido que nosotros."
+},
+{
+"id": "tk4_3",
+"voice": "qKiF0EEU7wtRm1G2mLMh",
+"ids": [
+"bmc:S_MX"
+],
+"text": "¡Dos horas de chamba por una hamburguesa, güey! Mejor me echo unos tacos al pastor."
+},
+{
+"id": "tk4_4",
+"voice": "d5UAjYhvzEX3wkRfxPTM",
+"ids": [
+"bmc:S_ES"
+],
+"text": "¡Treinta y nueve minutos, tío! Y eso que aquí el Big Mac es de los más baratos de Europa."
+},
+{
+"id": "tk4_5",
+"voice": "pnoafjwb2T2zx4YYE60H",
+"ids": [
+"bmc:S_IN"
+],
+"text": "¡Aquí no hay Big Mac de ternera! Lo hacemos de pollo... ¡el Maharaja Mac!"
+},
+{
+"id": "tk4_6",
+"voice": "1naQcvaoaQTXNd36WqlD",
+"ids": [
+"bmc:S_JP"
+],
+"text": "¡Quinientos yenes! Barato, rápido... ¡y te lo sirven con una reverencia!"
+},
+{
+"id": "tk4_7",
+"voice": "dSX8MUEljgxrFygPwhF5",
+"ids": [
+"bmc:S_AU"
+],
+"text": "¡Veintitrés minutos de trabajo, mate! Aquí lo llamamos Macca's."
+},
+{
+"id": "tk4_8",
+"voice": "BECjFqjKpX1jVslC0trK",
+"ids": [
+"bmc:S_BR"
+],
+"text": "¡Veintitrés reales con noventa! Más de dos horas y media... ¡prefiero una picanha!"
+},
+{
+"id": "tk4_9",
+"voice": "erjfZbWOeOlXoejyglLN",
+"ids": [
+"bmc:S_GB"
+],
+"text": "Siete dólares y cuarenta... pero lo pagamos en veintiséis minutos. ¡Brilliant!"
+},
+{
+"id": "tk4_10",
+"voice": "Pu9MMuPx0BqjFaVxHf8W",
+"ids": [
+"bmc:S_FR"
+],
+"text": "¡Aquí no es Big Mac... es \"le Big Mac\"! Y en París, ¡más caro!"
+},
+{
+"id": "tk4_11",
+"voice": "EUB39iBkSWvtMTIGWmNE",
+"ids": [
+"bmc:S_IT"
+],
+"text": "¿Big Mac? ¡En el país de la pizza, mejor una margarita!"
+},
+{
+"id": "tk4_12",
+"voice": "XAV9ErNepIMDFPmlJ3pQ",
+"ids": [
+"bmc:S_CN"
+],
+"text": "¡Veintiséis yuanes y medio! Y en China, a McDonald's lo llamamos \"Arcos Dorados\"."
+},
+{
+"id": "tk4_13",
+"voice": "XCV7OOxwKwPMAdSwpD4R",
+"ids": [
+"bmc:S_RU"
+],
+"text": "McDonald's se fue en 2022... ¡pero ahora tenemos \"rico y punto\"!"
+},
+{
+"id": "tk4_14",
+"voice": "TXoBVQ9S1J8PyUCOfL3s",
+"ids": [
+"bmc:S_IR"
+],
+"text": "¿McDonald's? Aquí tenemos \"Mash Donald's\". ¡Casi igual... pero no!"
+},
+{
+"id": "tk4_15",
+"voice": "3W7TIElBzp1JQ8BxQuXK",
+"ids": [
+"bmc:S_NG"
+],
+"text": "¡Somos doscientos millones y ni un McDonald's! Aquí el rey es el arroz jollof."
+},
+{
+"id": "tk4_16",
+"voice": "tJDFCHyviItsYF1qqToS",
+"ids": [
+"bmc:S_IS"
+],
+"text": "¡Nuestro último Big Mac es de 2009... y sigue en una vitrina, sin pudrirse!"
+},
+{
+"id": "tk4_17",
+"voice": "DXmaqevHBKl3Emj5cBp1",
+"ids": [
+"bmc:S_KP"
+],
+"text": "¿McDonald's? Aquí tenemos \"pan doble con carne\". Siguiente."
+},
+{
+"id": "tk4_18",
+"voice": "P5oKQC0uccAVbhCpX8GX",
+"ids": [
+"bmc:S_CU"
+],
+"text": "¿Un Big Mac en Cuba? ¡Solo en Guantánamo, asere... y allí no entra nadie!"
+},
+{
+"id": "tk4_19",
+"voice": "G0q9AYE8QsarSbMtaIEu",
+"ids": [
+"bmc:S_VA"
+],
+"text": "En el Vaticano no hay McDonald's... ¡pero a cien metros de San Pedro, sí!"
+},
+{
+"id": "tk4_20",
+"voice": "N2lVS1w4EtoT3dr4eOWO",
+"ids": [
+"bmc:S_CA"
+],
+"text": "¡Media hora de trabajo! Y aquí tenemos el McLobster, ¡con langosta!"
+},
+{
+"id": "tk4_21",
+"voice": "TT7tPlYlWLvcEiOfrtEK",
+"ids": [
+"bmc:S_JM"
+],
+"text": "McDonald's se fue en 2005... ¡nuestro pollo jerk le ganó la batalla!"
+},
+{
+"id": "tk4_22",
+"voice": "mgZYFBDKPJGhiZEAcf4X",
+"ids": [
+"bmc:S_RS"
+],
+"text": "¡Quinientos ochenta dinares! Más de tres horas... ¡mejor una pljeskavica!"
+}
 ]
 }

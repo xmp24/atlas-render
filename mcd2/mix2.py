@@ -34,7 +34,12 @@ k = np.exp(-((t - 0.22) / 0.12) ** 2)
 from scipy.signal import butter, sosfilt
 wh = sosfilt(butter(2, [400, 3000], 'bandpass', fs=SR, output='sos'), noise) * k
 SFX['whoosh'] = wh / np.abs(wh).max() * 0.35
-for kk in SFX: SFX[kk] = SFX[kk] / max(1e-9, np.abs(SFX[kk]).max()) * {'pop': 0.35, 'ding': 0.4, 'boop': 0.38, 'thud': 0.5, 'whoosh': 0.3, 'reveal': 0.45}[kk]
+# cash: 'ka-ching' limpio (clic corto + dos campanitas)
+_cl = sosfilt(butter(2, [2000, 6000], 'bandpass', fs=SR, output='sos'), rng.standard_normal(int(0.05 * SR))) * env(int(0.05 * SR), 0.001, 0.01)
+_ca = np.zeros(int(1.2 * SR)); _ca[:len(_cl)] += _cl / np.abs(_cl).max() * 0.5
+_b = (tone(2093, 2093, 0.8, 0.22) + 0.6 * tone(3136, 3136, 0.8, 0.15)); o = int(0.09 * SR); _ca[o:] += _b[:len(_ca) - o] * 0.7
+SFX['cash'] = _ca
+for kk in SFX: SFX[kk] = SFX[kk] / max(1e-9, np.abs(SFX[kk]).max()) * {'pop': 0.35, 'ding': 0.4, 'boop': 0.38, 'thud': 0.5, 'whoosh': 0.3, 'reveal': 0.45, 'cash': 0.42}[kk]
 
 # ---------------- pistas ----------------
 mus = np.zeros(N, np.float32); sfx = np.zeros(N, np.float32); vo = np.zeros(N, np.float32)

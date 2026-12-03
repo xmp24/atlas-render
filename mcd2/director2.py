@@ -46,6 +46,7 @@ def build():
         end = max(end, start + 1.25)
         C.append(dict(c=c, n=NAMES[c], st=row['st'], v=row['v'], vs=row['vs'], sub=row['sub'], t0=round(start, 3), fly=fly, pop=round(pop, 3), td=round(td, 3), t1=round(end, 3),
                       kind=kind, cam=g['cam'], pin=g['pin'], ax=g['ax'], ay=g['ay'], r=g['r'], bb=g['bb']))
+        if row.get('big'): C[-1]['big'] = row['big']
         prev_end = end
     out0 = prev_end + 0.15
     t = out0 + 0.25
@@ -63,6 +64,7 @@ def audio(T):
         sfx.append([c['pop'], 'pop', 0.45])
         sfx.append([c['td'], snd[c['st']], 0.5 if c['kind'] == 'q' else 0.65])
         if c['fly'] >= 0.6: sfx.append([c['t0'], 'whoosh', 0.35])
+        if c.get('big'): sfx.append([c['td'] + 0.35, 'cash', 0.6])
     for t in T['leg']: sfx.append([t, 'pop', 0.5])
     sfx.append([T['out0'] + 0.25, 'reveal', 0.6])
     def tof(code): return next(c['t0'] for c in T['C'] if c['c'] == code)
