@@ -3,8 +3,10 @@ import {AbsoluteFill, Audio, Img, staticFile, useCurrentFrame, useVideoConfig, d
 import S1 from './s1.json';
 import S2 from './s2.json';
 import BR from './br.json';
+import US from './us.json';
+import S3 from './s3.json';
 
-const DATA: Record<string, any> = {s1: S1, s2: S2, br: BR};
+const DATA: Record<string, any> = {s1: S1, s2: S2, br: BR, us: US, s3: S3};
 export const dblFrames = (v: string) => Math.round((DATA[v] as any).dur * 60);
 const W = 1080, H = 1440;
 
