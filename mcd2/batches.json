@@ -3302,5 +3302,402 @@
 ],
 "text": "¡Quinientos ochenta dinares! Más de tres horas... ¡mejor una pljeskavica!"
 }
+],
+"pen": [
+{
+"id": "pen_intro",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"I0",
+"I1",
+"I2",
+"I3",
+"I4",
+"I5",
+"O0"
+],
+"text": "En Noruega, por el peor atentado de su historia, la pena máxima fue de veintiún años. En Arabia Saudí todavía decapitan con espada. Y en el Vaticano... ni siquiera existe la cadena perpetua. Hoy vemos la pena más dura que te pueden poner en cada uno de los ciento noventa y siete países. [pause] Morado: veinticinco años o menos. [pause] Verde: más de veinticinco años, pero sin perpetua. [pause] Amarillo: cadena perpetua. [pause] Naranja: pena de muerte... que ya no se usa. [pause] Y rojo: pena de muerte. ¡Vamos! [pause] ¿Te parece justa la pena de tu país? ¡Comenta!"
+},
+{
+"id": "pen_n0",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_US",
+"N_CA",
+"N_MX",
+"N_GB",
+"N_IE",
+"N_FR",
+"N_ES",
+"N_PT",
+"N_AD",
+"N_IT",
+"N_SM",
+"N_MT",
+"N_MC",
+"N_CH",
+"N_LI",
+"N_AT",
+"N_DE",
+"N_LU",
+"N_BE"
+],
+"text": "Estados Unidos: pena de muerte. Y depende del estado: inyección letal, silla eléctrica, fusilamiento... o gas nitrógeno. [pause] Canadá: cadena perpetua. La abolió en 1976. [pause] México: sesenta años como máximo. [pause] Reino Unido: perpetua. Y en los peores casos, perpetua de verdad: hasta morir en la cárcel. [pause] Irlanda: cárcel de por vida. [pause] Francia: cadena perpetua. ¡Y la última ejecución fue con guillotina, en 1977! [pause] España: prisión permanente revisable, desde 2015. [pause] Portugal: veinticinco años como máximo. Fue de los primeros países del mundo en abolir la pena de muerte, en 1867. [pause] Andorra: veinticinco años como máximo. [pause] Italia: perpetua. [pause] San Marino: cadena perpetua. [pause] Malta: perpetua. [pause] Mónaco: cárcel de por vida. [pause] Suiza: cadena perpetua. [pause] Liechtenstein: de por vida. [pause] Austria: perpetua. [pause] Alemania: cadena perpetua. Aunque normalmente, a los quince años puedes pedir salir. [pause] Luxemburgo: perpetua. [pause] Bélgica: cárcel de por vida."
+},
+{
+"id": "pen_n1",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_NL",
+"N_DK",
+"N_NO",
+"N_SE",
+"N_FI",
+"N_IS",
+"N_PL",
+"N_CZ",
+"N_SK",
+"N_HU",
+"N_SI",
+"N_HR",
+"N_BA",
+"N_RS",
+"N_ME",
+"N_XK",
+"N_AL",
+"N_MK",
+"N_GR",
+"N_BG",
+"N_RO",
+"N_MD",
+"N_UA",
+"N_BY",
+"N_LT",
+"N_LV"
+],
+"text": "Países Bajos: cadena perpetua. [pause] Dinamarca: de por vida. [pause] Noruega: veintiún años como máximo. ¡Ni por el peor atentado de su historia hubo más! Aunque se puede alargar si el preso sigue siendo peligroso. [pause] Suecia: perpetua. [pause] Finlandia: cadena perpetua. [pause] Islandia: perpetua. Aunque nunca nadie ha sido condenado a ella. [pause] Polonia: cárcel de por vida. [pause] Chequia: cadena perpetua. [pause] Eslovaquia: de por vida. [pause] Hungría: perpetua. [pause] Eslovenia: cadena perpetua. [pause] Croacia: cincuenta años como máximo. [pause] Bosnia: cuarenta y cinco años como máximo. [pause] Serbia: perpetua. [pause] Montenegro: cuarenta años como máximo. [pause] Kosovo: cárcel de por vida. [pause] Albania: cadena perpetua. [pause] Macedonia del Norte: de por vida. [pause] Grecia: perpetua. [pause] Bulgaria: cadena perpetua. [pause] Rumanía: perpetua. [pause] Moldavia: cárcel de por vida. [pause] Ucrania: cadena perpetua. [pause] Bielorrusia: pena de muerte, fusilado. ¡El último país de Europa que todavía ejecuta! [pause] Lituania: de por vida. [pause] Letonia: perpetua."
+},
+{
+"id": "pen_n2",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_EE",
+"N_RU",
+"N_CY",
+"N_TR",
+"N_CO",
+"N_VE",
+"N_EC",
+"N_PE",
+"N_BO",
+"N_CL",
+"N_AR",
+"N_UY",
+"N_PY",
+"N_BR",
+"N_GY",
+"N_SR",
+"N_PA",
+"N_CR",
+"N_NI",
+"N_HN",
+"N_SV"
+],
+"text": "Estonia: cadena perpetua. [pause] Rusia: pena de muerte... pero no ejecuta desde 1996. Y en la ley, sigue ahí. [pause] Chipre: perpetua. [pause] Turquía: cárcel de por vida. La abolió en 2004 para acercarse a Europa. [pause] Colombia: sesenta años como máximo. Y la cadena perpetua la tumbó su Corte Constitucional en 2021. [pause] Venezuela: treinta años como máximo. [pause] Ecuador: cuarenta años como máximo. [pause] Perú: cadena perpetua. [pause] Bolivia: treinta años como máximo. [pause] Chile: de por vida. [pause] Argentina: perpetua. [pause] Uruguay: treinta años como máximo. [pause] Paraguay: treinta años como máximo. [pause] Brasil: cuarenta años como máximo. La pena de muerte solo existe... en caso de guerra. [pause] Guyana: existe la pena de muerte, aunque la última ejecución fue en 1997. [pause] Surinam: cadena perpetua. [pause] Panamá: cincuenta años como máximo. [pause] Costa Rica: cincuenta años como máximo. [pause] Nicaragua: perpetua. [pause] Honduras: cárcel de por vida. [pause] El Salvador: cadena perpetua. Desde 2025, para asesinos, violadores y terroristas."
+},
+{
+"id": "pen_n3",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_GT",
+"N_BZ",
+"N_CU",
+"N_JM",
+"N_HT",
+"N_DO",
+"N_BS",
+"N_BB",
+"N_TT",
+"N_GD",
+"N_VC",
+"N_LC",
+"N_DM",
+"N_AG",
+"N_KN"
+],
+"text": "Guatemala: cincuenta años como máximo. [pause] Belice: pena de muerte en la ley... sin usarla desde 1985. [pause] Cuba: pena de muerte... pero no ejecuta desde 2003. [pause] Jamaica: existe la pena de muerte, aunque la última ejecución fue en 1988. [pause] Haití: de por vida. [pause] República Dominicana: cuarenta años como máximo. [pause] Bahamas: pena de muerte en la ley... sin usarla desde 2000. [pause] Barbados: pena de muerte... pero no ejecuta desde 1984. [pause] Trinidad y Tobago: existe la pena de muerte, aunque la última ejecución fue en 1999. [pause] Granada: pena de muerte en la ley... sin usarla desde 1978. [pause] San Vicente: pena de muerte... pero no ejecuta desde 1995. [pause] Santa Lucía: existe la pena de muerte, aunque la última ejecución fue en 1995. [pause] Dominica: pena de muerte en la ley... sin usarla desde 1986. [pause] Antigua y Barbuda: pena de muerte... pero no ejecuta desde 1991. [pause] San Cristóbal y Nieves: existe la pena de muerte, aunque la última ejecución fue en 2008."
+},
+{
+"id": "pen_n4",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_GE",
+"N_AM",
+"N_AZ",
+"N_KZ",
+"N_UZ",
+"N_TM",
+"N_KG",
+"N_TJ",
+"N_AF",
+"N_IR",
+"N_IQ",
+"N_SY",
+"N_LB",
+"N_IL",
+"N_PS",
+"N_JO",
+"N_SA",
+"N_YE",
+"N_OM",
+"N_AE"
+],
+"text": "Georgia: perpetua. [pause] Armenia: cadena perpetua. [pause] Azerbaiyán: perpetua. [pause] Kazajistán: cárcel de por vida. La abolió en 2021. [pause] Uzbekistán: cadena perpetua. [pause] Turkmenistán: de por vida. [pause] Kirguistán: perpetua. [pause] Tayikistán: pena de muerte en la ley... sin usarla desde 2004. [pause] Afganistán: pena de muerte, fusilado. Desde que volvieron los talibanes, en público. [pause] Irán: pena de muerte, en la horca. El país con más ejecuciones conocidas del mundo. [pause] Irak: pena de muerte, en la horca. [pause] Siria: pena de muerte, en la horca. [pause] Líbano: cadena perpetua. [pause] Israel: pena de muerte... pero no ejecuta desde 1962. El último ejecutado fue el nazi Adolf Eichmann. [pause] Palestina: existe la pena de muerte, aunque la última ejecución fue en 2005. [pause] Jordania: pena de muerte, en la horca. [pause] Arabia Saudí: pena de muerte, decapitado. ¡Aquí todavía se decapita con espada! [pause] Yemen: pena de muerte, fusilado. [pause] Omán: pena de muerte, fusilado. [pause] Emiratos Árabes: pena de muerte, fusilado."
+},
+{
+"id": "pen_n5",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_QA",
+"N_BH",
+"N_KW",
+"N_IN",
+"N_PK",
+"N_NP",
+"N_BT",
+"N_BD",
+"N_LK",
+"N_MV",
+"N_MM",
+"N_TH",
+"N_LA",
+"N_KH",
+"N_VN",
+"N_MY",
+"N_SG",
+"N_ID"
+],
+"text": "Catar: pena de muerte, fusilado. [pause] Baréin: pena de muerte, fusilado. [pause] Kuwait: pena de muerte, en la horca. [pause] India: pena de muerte, en la horca. Los últimos ahorcados fueron en 2020. [pause] Pakistán: pena de muerte, en la horca. [pause] Nepal: perpetua. [pause] Bután: cárcel de por vida. [pause] Bangladés: pena de muerte, en la horca. [pause] Sri Lanka: pena de muerte en la ley... sin usarla desde 1976. [pause] Maldivas: pena de muerte... pero no ejecuta desde 1953. [pause] Myanmar: pena de muerte, en la horca. [pause] Tailandia: pena de muerte, con inyección letal. [pause] Laos: existe la pena de muerte, aunque la última ejecución fue en 1989. [pause] Camboya: cadena perpetua. [pause] Vietnam: pena de muerte, con inyección letal. El país del sudeste asiático que más ejecuta. [pause] Malasia: pena de muerte, en la horca. [pause] Singapur: pena de muerte, en la horca. Aquí te pueden ahorcar por traficar con medio kilo de marihuana. [pause] Indonesia: pena de muerte, fusilado. Con un pelotón de fusilamiento."
+},
+{
+"id": "pen_n6",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_BN",
+"N_PH",
+"N_TL",
+"N_CN",
+"N_MN",
+"N_KP",
+"N_KR",
+"N_JP",
+"N_TW",
+"N_AU",
+"N_NZ",
+"N_PG",
+"N_SB",
+"N_VU",
+"N_FJ",
+"N_WS",
+"N_TO"
+],
+"text": "Brunéi: pena de muerte en la ley... sin usarla desde 1957. [pause] Filipinas: de por vida. La abolió en 2006. [pause] Timor Oriental: treinta años como máximo. [pause] China: pena de muerte, con inyección letal. ¡El país que más ejecuta del mundo! Pero la cifra es secreto de Estado. [pause] Mongolia: treinta años como máximo. [pause] Corea del Norte: pena de muerte, fusilado. Y a veces, en público. [pause] Corea del Sur: pena de muerte... pero no ejecuta desde 1997. Y todavía tiene decenas de presos en el corredor de la muerte. [pause] Japón: pena de muerte, en la horca. Y al preso se lo dicen el mismo día de la ejecución. [pause] Taiwán: pena de muerte, fusilado. Con un solo disparo al corazón. [pause] Australia: perpetua. El último ahorcado fue en 1967. [pause] Nueva Zelanda: cadena perpetua. [pause] Papúa Nueva Guinea: perpetua. [pause] Islas Salomón: cárcel de por vida. [pause] Vanuatu: cadena perpetua. [pause] Fiyi: de por vida. [pause] Samoa: perpetua. [pause] Tonga: existe la pena de muerte, aunque la última ejecución fue en 1982."
+},
+{
+"id": "pen_n7",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_KI",
+"N_TV",
+"N_NR",
+"N_MH",
+"N_FM",
+"N_PW",
+"N_MA",
+"N_DZ",
+"N_TN",
+"N_LY",
+"N_EG",
+"N_SD",
+"N_SS",
+"N_ET",
+"N_ER",
+"N_DJ",
+"N_SO",
+"N_KE",
+"N_UG",
+"N_RW",
+"N_BI"
+],
+"text": "Kiribati: cadena perpetua. [pause] Tuvalu: perpetua. [pause] Nauru: cárcel de por vida. [pause] Islas Marshall: cadena perpetua. [pause] Micronesia: de por vida. [pause] Palaos: perpetua. [pause] Marruecos: pena de muerte en la ley... sin usarla desde 1993. [pause] Argelia: pena de muerte... pero no ejecuta desde 1993. [pause] Túnez: existe la pena de muerte, aunque la última ejecución fue en 1990. [pause] Libia: pena de muerte en la ley... sin usarla desde 2010. [pause] Egipto: pena de muerte, en la horca. Uno de los que más ejecuta de África. [pause] Sudán: pena de muerte, en la horca. [pause] Sudán del Sur: pena de muerte, en la horca. [pause] Etiopía: pena de muerte... pero no ejecuta desde 2007. [pause] Eritrea: existe la pena de muerte, aunque la última ejecución fue en 1989. [pause] Yibuti: cadena perpetua. [pause] Somalia: pena de muerte, fusilado. E incluso por lapidación. [pause] Kenia: pena de muerte en la ley... sin usarla desde 1987. [pause] Uganda: pena de muerte... pero no ejecuta desde 2005. [pause] Ruanda: perpetua. [pause] Burundi: cárcel de por vida."
+},
+{
+"id": "pen_n8",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_TZ",
+"N_MZ",
+"N_MW",
+"N_ZM",
+"N_ZW",
+"N_BW",
+"N_NA",
+"N_ZA",
+"N_LS",
+"N_SZ",
+"N_MG",
+"N_MU",
+"N_KM",
+"N_SC",
+"N_AO",
+"N_CD",
+"N_CG",
+"N_GA",
+"N_GQ",
+"N_CM"
+],
+"text": "Tanzania: existe la pena de muerte, aunque la última ejecución fue en 1994. [pause] Mozambique: veinticuatro años como máximo. [pause] Malaui: pena de muerte en la ley... sin usarla desde 1992. [pause] Zambia: cadena perpetua. [pause] Zimbabue: de por vida. La abolió en 2024. [pause] Botsuana: pena de muerte, en la horca. El único del sur de África que sigue ejecutando. [pause] Namibia: perpetua. [pause] Sudáfrica: cadena perpetua. [pause] Lesoto: pena de muerte... pero no ejecuta desde 1995. [pause] Esuatini: existe la pena de muerte, aunque la última ejecución fue en 1983. [pause] Madagascar: perpetua. [pause] Mauricio: cárcel de por vida. [pause] Comoras: pena de muerte en la ley... sin usarla desde 1997. [pause] Seychelles: cadena perpetua. [pause] Angola: treinta y cinco años como máximo. [pause] República Democrática del Congo: pena de muerte... pero no ejecuta desde 2003. [pause] Congo: de por vida. [pause] Gabón: perpetua. [pause] Guinea Ecuatorial: cadena perpetua. [pause] Camerún: existe la pena de muerte, aunque la última ejecución fue en 1997."
+},
+{
+"id": "pen_n9",
+"voice": "w495jEjc73YEWOkc3VLu",
+"ids": [
+"N_CF",
+"N_TD",
+"N_NE",
+"N_NG",
+"N_BJ",
+"N_TG",
+"N_GH",
+"N_CI",
+"N_BF",
+"N_ML",
+"N_MR",
+"N_SN",
+"N_GM",
+"N_GW",
+"N_GN",
+"N_SL",
+"N_LR",
+"N_CV",
+"N_ST",
+"N_VA"
+],
+"text": "República Centroafricana: perpetua. [pause] Chad: cárcel de por vida. [pause] Níger: pena de muerte en la ley... sin usarla desde 1976. [pause] Nigeria: pena de muerte, en la horca. [pause] Benín: cadena perpetua. [pause] Togo: de por vida. [pause] Ghana: pena de muerte... pero no ejecuta desde 1993. [pause] Costa de Marfil: perpetua. [pause] Burkina Faso: cadena perpetua. [pause] Malí: existe la pena de muerte, aunque la última ejecución fue en 1980. [pause] Mauritania: pena de muerte en la ley... sin usarla desde 1987. [pause] Senegal: perpetua. [pause] Gambia: pena de muerte... pero no ejecuta desde 2012. [pause] Guinea-Bisáu: veinticinco años como máximo. [pause] Guinea: cárcel de por vida. [pause] Sierra Leona: cadena perpetua. [pause] Liberia: existe la pena de muerte, aunque la última ejecución fue en 2000. [pause] Cabo Verde: veinticinco años como máximo. [pause] Santo Tomé: veinticinco años como máximo. [pause] Vaticano: treinta y cinco años como máximo. El papa Francisco eliminó hasta la cadena perpetua, en 2013."
+}
+],
+"talk5": [
+{
+"id": "tk5_0",
+"voice": "PbdeBaBBJTgZkIRcTU1J",
+"ids": [
+"pen:S_US"
+],
+"text": "¿Pena máxima? Depende del estado... ¡en Texas, ni lo intentes!"
+},
+{
+"id": "tk5_1",
+"voice": "tJDFCHyviItsYF1qqToS",
+"ids": [
+"pen:S_NO"
+],
+"text": "Veintiún años como máximo. Y la cárcel tiene tele, cocina... y vistas al bosque."
+},
+{
+"id": "tk5_2",
+"voice": "d5UAjYhvzEX3wkRfxPTM",
+"ids": [
+"pen:S_ES"
+],
+"text": "Prisión permanente revisable, tío. Que suena a para siempre... pero se revisa."
+},
+{
+"id": "tk5_3",
+"voice": "D09EpJbk4um1HKSpeTSc",
+"ids": [
+"pen:S_AR"
+],
+"text": "¡Perpetua, che! Y acá perpetua es perpetua."
+},
+{
+"id": "tk5_4",
+"voice": "qKiF0EEU7wtRm1G2mLMh",
+"ids": [
+"pen:S_MX"
+],
+"text": "Sesenta años, güey. ¡Sales a tiempo para jubilarte!"
+},
+{
+"id": "tk5_5",
+"voice": "1naQcvaoaQTXNd36WqlD",
+"ids": [
+"pen:S_JP"
+],
+"text": "Aquí la horca. Somos de los pocos países ricos que todavía la usan."
+},
+{
+"id": "tk5_6",
+"voice": "XAV9ErNepIMDFPmlJ3pQ",
+"ids": [
+"pen:S_CN"
+],
+"text": "¿Cuántas ejecuciones? Lo siento... secreto de Estado."
+},
+{
+"id": "tk5_7",
+"voice": "XCV7OOxwKwPMAdSwpD4R",
+"ids": [
+"pen:S_RU"
+],
+"text": "Tenemos pena de muerte... pero la guardamos en un cajón desde 1996."
+},
+{
+"id": "tk5_8",
+"voice": "BECjFqjKpX1jVslC0trK",
+"ids": [
+"pen:S_BR"
+],
+"text": "Cuarenta años, y la pena de muerte solo si hay guerra. ¡Así que tranquilos!"
+},
+{
+"id": "tk5_9",
+"voice": "Pu9MMuPx0BqjFaVxHf8W",
+"ids": [
+"pen:S_FR"
+],
+"text": "¿La guillotina? ¡La inventamos nosotros... y ya la jubilamos!"
+},
+{
+"id": "tk5_10",
+"voice": "G0q9AYE8QsarSbMtaIEu",
+"ids": [
+"pen:S_VA"
+],
+"text": "Aquí ni pena de muerte ni perpetua. ¡El perdón es lo nuestro!"
+},
+{
+"id": "tk5_11",
+"voice": "DXmaqevHBKl3Emj5cBp1",
+"ids": [
+"pen:S_KP"
+],
+"text": "¿Pena máxima? Aquí no preguntamos. Siguiente."
+},
+{
+"id": "tk5_12",
+"voice": "TXoBVQ9S1J8PyUCOfL3s",
+"ids": [
+"pen:S_IR"
+],
+"text": "Somos de los que más ejecutan del mundo... y no lo escondemos."
+},
+{
+"id": "tk5_13",
+"voice": "erjfZbWOeOlXoejyglLN",
+"ids": [
+"pen:S_GB"
+],
+"text": "Abolida en 1965. Pero cuidado: aquí perpetua puede ser de verdad para siempre."
+}
 ]
 }

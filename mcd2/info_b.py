@@ -50,8 +50,17 @@ V2 = {
    hs='#inteligenciaartificial #chatgpt #mapas #paises #curiosidades #ElMapaCurioso',
    tags='dónde está prohibida la ia, países donde chatgpt está prohibido, chatgpt prohibido, inteligencia artificial prohibida, deepseek prohibido, chatgpt china, chatgpt rusia, ia en el mundo, ia en cada país, mapa del mundo, mapas curiosos, curiosidades del mundo, 197 países, countryballs, datos curiosos, El Mapa Curioso'),
 }
+V3 = {
+ 'bmc': dict(ch='El Mapa Curioso', folder='Cuanto trabajas por un Big Mac', name='¿CUÁNTO TRABAJAS POR UN BIG MAC?', hook='¿Cuánto trabajas por un Big Mac?',
+   t=['¿Cuánto tienes que TRABAJAR para comprar un Big Mac? Los 197 países', 'En Suiza 18 MINUTOS… en Venezuela 9 MESES: el precio del Big Mac en cada país', '480.000 LIBRAS por un Big Mac: lo que cuesta en cada país del mundo'],
+   th=['miniatura-1 (Suiza 18 min vs Venezuela 9 meses)', 'miniatura-3 (18 min / 4 horas / 9 meses)', 'miniatura-2 (480.000 libras en el Líbano)'],
+   d='La misma hamburguesa: en Suiza la pagas con 18 minutos de trabajo… y en Venezuela, con el sueldo mínimo oficial, harían falta 9 meses. Recorremos los 197 países, uno por uno: lo que cuesta un Big Mac en su moneda y cuántas horas tienes que trabajar con el sueldo mínimo para comprarlo.\n\n480.000 libras en el Líbano, 76.000 dongs en Vietnam, 8.700 pesos en Argentina… y en más de la mitad del mundo, ni siquiera hay McDonald\'s.\n\n¿Cuánto cuesta un Big Mac en tu ciudad? ¡Déjalo en los comentarios!',
+   src='Precios: Índice Big Mac de The Economist (julio de 2026) para 54 países; para el resto, precios colaborativos de eatmyindex.com y estimaciones (marcados como "precio aprox." en el vídeo). Horas de trabajo: precio en dólares dividido entre el sueldo mínimo por hora (40 h/semana). En los países sin sueldo mínimo legal (Suiza, Italia, países nórdicos, Golfo, Singapur…) se usa el sueldo más bajo habitual por convenio ("sueldo aprox."). Venezuela: sueldo mínimo oficial sin bonos. Países con McDonald\'s: lista de Wikipedia (diciembre de 2026).',
+   hs='#bigmac #mcdonalds #mapas #paises #curiosidades #ElMapaCurioso',
+   tags='big mac, índice big mac, precio big mac, cuánto cuesta un big mac, big mac en cada país, horas de trabajo big mac, sueldo mínimo, mcdonalds, países sin mcdonalds, big mac argentina, big mac venezuela, big mac suiza, big mac líbano, precios en el mundo, mapa del mundo, mapas curiosos, curiosidades del mundo, 197 países, countryballs, el mapa curioso'),
+}
 import sys
-VV = V2 if 'c' in sys.argv else V
+VV = V3 if 'd' in sys.argv else V2 if 'c' in sys.argv else V
 for k, v in VV.items():
     T = json.load(open(R + f'src/num/{k}.json')); C = {c['c']: c for c in T['C']}
     S = json.load(open(R + f'mcd2/{k}_script.json'))
