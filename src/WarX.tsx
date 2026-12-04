@@ -1168,6 +1168,39 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
       <rect width={1920} height={1080} fill="url(#xsea)" /><rect width={1920} height={1080} fill="url(#xwav)" />
     </svg>
   );
+  // bocadillos de diálogo de estados: TL.talk = [[t0, t1, code, text], ...]
+  const TALK = (TL.talk || []) as [number, number, string, string][];
+  const Talk: React.FC<{t: number; cam: Cam}> = ({t, cam}) => {
+    const s = TALK.filter(([t0, t1]) => t >= t0 - 0.05 && t < t1);
+    if (!s.length) return null;
+    return (
+      <>
+        {s.slice(-2).map(([t0, t1, c, txt]) => {
+          const [x, y] = toS(ownerPos(c, doneK(t)), cam);
+          const k = popT(t, t0, 14);
+          const o = lerp(t, t1 - 0.2, t1, 1, 0);
+          const left = x > 960;
+          const late = t0 > WIN_T;
+          const bx = late ? 960 : Math.max(380, Math.min(1540, x + (left ? -150 : 150)));
+          const by = late ? 300 : Math.max(300, Math.min(820, y - 150));
+          const col = NEON[c] || YELLOW;
+          return (
+            <div key={`${t0}${c}`} style={{position: 'absolute', left: bx, top: by, transform: `translate(-50%,-100%) scale(${k})`, transformOrigin: left ? '85% 100%' : '15% 100%', opacity: o, zIndex: 50}}>
+              <div style={{display: 'flex', alignItems: 'center', gap: 16, background: '#fff', border: `5px solid ${INK}`, borderRadius: 26, padding: '14px 26px 12px 16px', boxShadow: `0 8px 0 rgba(0,0,0,0.35), 0 0 0 4px ${col}`, width: 'max-content', maxWidth: 660}}>
+                <HFlag code={c} w={78} h={52} />
+                <div>
+                  <div style={{...font2, fontSize: 22, color: '#555', letterSpacing: 1, lineHeight: 1}}>{nm(c)}</div>
+                  <div style={{...font, fontSize: 38, color: INK, lineHeight: 1.08}}>{txt}</div>
+                </div>
+              </div>
+              <div style={{position: 'absolute', [left ? 'right' : 'left']: 46, bottom: -26, width: 0, height: 0, borderLeft: '22px solid transparent', borderRight: '22px solid transparent', borderTop: `30px solid ${INK}`}} />
+              <div style={{position: 'absolute', [left ? 'right' : 'left']: 52, bottom: -17, width: 0, height: 0, borderLeft: '16px solid transparent', borderRight: '16px solid transparent', borderTop: '22px solid #fff'}} />
+            </div>
+          );
+        })}
+      </>
+    );
+  };
   // destello en los cortes de cámara
   const CutFlash: React.FC<{t: number}> = ({t}) => {
     const c = ((TL.cuts || []) as number[]).find((x) => t >= x && t < x + 0.18);
@@ -1186,6 +1219,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
         <WorldMap t={t} cam={cam} />
         <MapLabels t={t} cam={cam} />
         <GainPop t={t} cam={cam} />
+        <Talk t={t} cam={cam} />
         <AliveBox t={t} />
         <Top5 t={t} />
         <TeamBoard t={t} />
