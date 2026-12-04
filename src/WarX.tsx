@@ -164,7 +164,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
     if (!ab) return;
     const cb = CONTBOX[contOf(tr.att)] || ab;
     if (tr.slot !== false) KEYS.push([tr.tSel, ...(TL.world ? WORLD : tr.mode === 'quick' ? boxCam(ab, 4.5, 3.4) : boxCam(union(cb, ab), 1.1, 2.6))]);
-    KEYS.push([tr.tZoom, ...leftOf(boxCam(ab, 1.45, 6.5, 1.7))]);
+    KEYS.push([tr.tZoom, ...leftOf(boxCam(ab, HUD.reel ? 1.2 : 1.45, 6.5, HUD.reel ? 2.0 : 1.7), HUD.reel ? 120 : 240)]);
     if (tr.action === 'ALLIANCE') {
       const pb = ownBoxNear(memAt(tr.partner, tr.t0), k, ownerPos(tr.partner, k), 230);
       if (pb) KEYS.push([tr.tPick + 1.6, ...boxCam(union(ab, pb), 1.35, 5.5, 1.3)]);
@@ -176,7 +176,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
       const db = f.tp ? pcsBox(f.tp)! : ownBoxNear(f.defM, kk, dp, 230) || tiny(dp);
       const dc: P = [(db[0] + db[2]) / 2, (db[1] + db[3]) / 2];
       const ab2 = ownBoxNear(f.attM, kk, dc, 320) || tiny(ownerPos(tr.att, kk));
-      KEYS.push([f.tDir, ...leftOf(boxCam(union(ab2, db), 1.3, 6, 1.4), 200)]);
+      KEYS.push([f.tDir, ...leftOf(boxCam(union(ab2, db), HUD.reel ? 1.12 : 1.3, 6, HUD.reel ? 1.6 : 1.4), HUD.reel ? 110 : 200)]);
     });
   });
   if (WIN_T < 1e8) KEYS.push([WIN_T - 0.2, ...((TL.winCam as [number, number, number]) || WORLD)]);
@@ -188,7 +188,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
     const [ta, xb, yb, sb] = KEYS[i];
     const [, xa, ya, sa] = KEYS[Math.max(0, i - 1)];
     const cut = CUTS.has(Math.round(ta * 100));
-    const dur = cut ? 0.0001 : i + 1 < KEYS.length ? Math.min(1.0, Math.max(0.35, (KEYS[i + 1][0] - ta) * 0.6)) : 1.0;
+    const dur = cut ? 0.0001 : i + 1 < KEYS.length ? Math.min(HUD.reel ? 0.6 : 1.0, Math.max(0.35, (KEYS[i + 1][0] - ta) * 0.6)) : 1.0;
     const q = i === 0 || cut ? 1 : lerp(t, ta, ta + dur, 0, 1, Easing.inOut(Easing.cubic));
     const s = sa * Math.pow(sb / sa, q) * (1 + (HUD.push || 0) * Math.min(1, Math.max(0, t - ta) / 7));
     const qq = sb === sa ? q : (1 / s - 1 / sa) / (1 / sb - 1 / sa);
@@ -512,10 +512,16 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
     const mem = (c: string) => (TEAMF ? ALIVE0.filter((x) => tm[x] === tm[c] && isAlive(x, t + 0.001)) : [c]);
     if (tr && tr.kind === 'turn' && t >= tr.tZoom) {
       const f = fightAt(tr, t);
-      outline(mem(tr.att), YELLOW, 'att', false, 4.5);
+      const fighting = f && t >= f.tDir - 0.2 && t < f.tRes + 0.9;
+      if (fighting) {
+        const gl = 0.75 + 0.25 * Math.sin(t * 9);
+        const both = [...mem(tr.att), ...f.defM];
+        outline(both, `rgba(255,255,255,${0.28 * gl})`, 'wglow2', false, 13);
+        outline(both, `rgba(255,255,255,${0.5 * gl})`, 'wglow1', false, 8);
+        outline(both, '#ffffff', 'wline', false, 4);
+      } else outline(mem(tr.att), YELLOW, 'att', false, 4.5);
       if (f && t >= f.tDir && t < f.tRes + 0.4) {
         const pulse = 0.6 + 0.4 * Math.sin(t * 12);
-        if (t >= f.tDir + (tr.mode === 'quick' ? 0.8 : 1.4)) { if (f.tp) outlineP(f.tp, `rgba(255,80,70,${pulse})`, 'def', true, 5); else outline(f.defM, `rgba(255,80,70,${pulse})`, 'def', true, 5); }
         const b0 = f.tp ? PH(f.tp[0]) : ownerPos(f.def_, doneK(f.tDir));
         const a = nearPt(own, mem(tr.att), b0), b = f.tp ? b0 : nearPt(own, f.defM, a);
         const dur = (f.tVs - f.tDir) * 0.75;
@@ -923,13 +929,13 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
     if (!tr || tr.kind !== 'turn') return null;
     const out: React.ReactNode[] = [];
     const SX = HUD.top5 || TL.teamBoard ? 400 : 140;
-    if (tr.slot !== false) out.push(<Slot key="sl" t={t} t0={tr.tSel} t1={tr.tZoom - 0.15} pick={tr.att} x={SX} y={190} seed={tr.att.charCodeAt(0)} pool={tr.pool} />);
+    if (tr.slot !== false) out.push(HUD.reel ? <Reel key="sl" t={t} t0={tr.tSel} t1={tr.tZoom - 0.15} pick={tr.att} seed={tr.att.charCodeAt(0)} pool={tr.pool} /> : <Slot key="sl" t={t} t0={tr.tSel} t1={tr.tZoom - 0.15} pick={tr.att} x={SX} y={190} seed={tr.att.charCodeAt(0)} pool={tr.pool} />);
     if (tr.slot2) out.push(<Slot key="sl2" t={t} t0={tr.tSel} t1={tr.tZoom + 0.35} pick={tr.slot2.pick} x={1920 - 140 - 420} y={190} seed={tr.slot2.pick.charCodeAt(0) + 3} pool={tr.slot2.pool} />);
     const firstDir = tr.fights[0]?.tDir ?? tr.tPick ?? tr.t1;
     if (tr.ewheel !== false) out.push(<Wheel key="ew" id="ew" t={t} t0={tr.tWheel} t1={firstDir - 0.75} slices={ACTIONS} pick={actionIdx(tr.action)} x={WX} y={WY} r={165} seed={tr.att.charCodeAt(1)} />);
     if (tr.action === 'ALLIANCE') {
       const pool = aliveListAt(tr.tPick).filter((c) => c !== tr.att);
-      out.push(<Slot key="ps" t={t} t0={tr.tPick} t1={tr.tAlly - 0.4} pick={tr.partner} x={SX} y={190} seed={3} pool={pool} />);
+      out.push(HUD.reel ? <Reel key="ps" t={t} t0={tr.tPick} t1={tr.tAlly - 0.4} pick={tr.partner} seed={3} pool={pool} title="PICK AN ALLY" /> : <Slot key="ps" t={t} t0={tr.tPick} t1={tr.tAlly - 0.4} pick={tr.partner} x={SX} y={190} seed={3} pool={pool} />);
       if (t >= tr.tAlly) {
         const k = popT(t, tr.tAlly + 0.6);
         out.push(
@@ -1406,6 +1412,8 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
   // ranking animado (TOP 5 por poder)
   const RankHUD: React.FC<{t: number}> = ({t}) => {
     if (!HUD.rank || t < WAR0 + 0.5 || t > WIN_T + 0.3) return null;
+    if (BR && t >= BR.reveal[0] - 0.3 && t < BR.reveal[1] + 0.3) return null;
+    if (BR && BR.shows.some((s: any) => t >= s[0] - 0.3 && t < s[1] + 0.3)) return null;
     const trn = turnAt(t);
     if (trn && trn.kind === 'turn' && ((trn.slot !== false && t >= trn.tSel - 0.2 && t < trn.tZoom + 0.4) || (trn.action === 'ALLIANCE' && t >= trn.tPick - 0.2 && t < trn.tAlly + 0.4))) return null;
     const rankAt = (tt: number) => ALIVE0.filter((c) => isAlive(c, tt)).map((c) => [c, powerAt(c, tt)] as [string, number]).sort((x, y) => y[1] - x[1]);
@@ -1435,6 +1443,220 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
           })}
         </div>
       </Panel>
+    );
+  };
+  // ======================= v6: ruleta central, tropas, cuadro =======================
+  const GOLD = '#f5c542', GOLD2 = '#ffe08a', NAVY = '#0d1a3a', NAVY2 = '#16295a';
+  const Reel: React.FC<{t: number; t0: number; t1: number; pick: string; seed?: number; pool?: string[]; title?: string}> = ({t, t0, t1, pick, seed = 0, pool, title}) => {
+    const list = pool || aliveListAt(t0);
+    const N = list.length;
+    const idx = Math.max(0, list.indexOf(pick));
+    const u = Math.min(1, Math.max(0, (t - t0) / Math.max(0.3, t1 - t0)));
+    const spins = Math.min(N - 1, 18 + (seed % 5) * 2);
+    const pos = idx - (1 - Easing.out(Easing.cubic)(u)) * spins;
+    const H = 96, W = 720, VIS = 6;
+    const appear = lerp(t, t0 - 0.25, t0 + 0.1, 0, 1, Easing.out(Easing.back(1.3))) * lerp(t, t1 + 0.45, t1 + 0.75, 1, 0);
+    if (appear <= 0 || N === 0) return null;
+    const tot = ALIVE0.filter((c) => isAlive(c, t0)).reduce((s0, c) => s0 + powerAt(c, t0), 0) || 1;
+    const rows: React.ReactNode[] = [];
+    const base = Math.floor(pos);
+    const done = u >= 1;
+    const glow = done ? 0.75 + 0.25 * Math.sin((t - t1) * 14) : 0.55;
+    for (let j = -3; j <= 3; j++) {
+      const i = ((base + j) % N + N) % N;
+      const c = list[i];
+      const off = (base + j - pos) * H;
+      const sel = Math.abs(off) < H / 2;
+      const y = 3 * H + off - H / 2 + 40;
+      if (y < -H || y > VIS * H + 40) continue;
+      rows.push(
+        <div key={j} style={{position: 'absolute', left: sel ? 18 : 34, right: sel ? 18 : 34, top: y + 6, height: H - 14, display: 'flex', alignItems: 'center', gap: 26, padding: '0 34px 0 18px',
+          background: sel ? `linear-gradient(90deg, rgba(80,58,10,0.95), rgba(40,32,14,0.95))` : 'linear-gradient(90deg, rgba(28,52,110,0.95), rgba(18,34,78,0.95))', borderRadius: 18,
+          border: sel ? `4px solid ${GOLD}` : '2px solid rgba(120,160,255,0.35)', boxShadow: sel ? `0 0 ${26 * glow}px ${GOLD}, inset 0 0 18px rgba(255,210,90,0.35)` : 'inset 0 2px 0 rgba(255,255,255,0.08)'}}>
+          <div style={{borderRadius: '50%', boxShadow: sel ? `0 0 0 4px ${GOLD}, 0 0 16px ${GOLD}` : '0 0 0 3px rgba(255,255,255,0.75)'}}><HFlag code={c} w={66} h={66} round /></div>
+          <div style={{...font, fontSize: sel ? 46 : 40, color: '#fff', flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', textShadow: '0 3px 0 rgba(0,0,0,0.5)'}}>{nm(c).toUpperCase()}</div>
+          <div style={{...font, fontSize: sel ? 34 : 28, color: sel ? '#fff' : '#b9c6e6'}}>{((powerAt(c, t0) / tot) * 100).toFixed(1)}%</div>
+        </div>,
+      );
+    }
+    return (
+      <>
+      <AbsoluteFill style={{background: `rgba(4,8,20,${0.5 * Math.min(1, appear)})`}} />
+      <div style={{position: 'absolute', left: 960, top: 545, width: W, height: VIS * H + 80, transform: `translate(-50%,-50%) scale(${0.85 + 0.15 * appear})`, opacity: Math.min(1, appear)}}>
+        <div style={{position: 'absolute', inset: -60, background: `radial-gradient(closest-side, rgba(255,200,80,${0.32 * glow}), rgba(255,200,80,0))`}} />
+        <div style={{position: 'absolute', inset: 0, borderRadius: 26, background: `linear-gradient(180deg, ${NAVY2}, ${NAVY})`, border: `5px solid ${GOLD}`, boxShadow: `0 0 0 3px #3a2a06, 0 0 40px rgba(255,200,80,0.35), 0 18px 40px rgba(0,0,0,0.6)`, overflow: 'hidden'}}>
+          <div style={{position: 'absolute', inset: 10, borderRadius: 18, border: '2px solid rgba(245,197,66,0.4)'}} />
+          {rows}
+          <div style={{position: 'absolute', inset: 0, background: `linear-gradient(${NAVY} 0%, rgba(13,26,58,0) 22%, rgba(13,26,58,0) 78%, ${NAVY} 100%)`, pointerEvents: 'none'}} />
+        </div>
+        {[-1, 1].map((sd) => (
+          <svg key={sd} width={44} height={70} viewBox="0 0 44 70" style={{position: 'absolute', top: 3 * H + 40 - 35, [sd < 0 ? 'left' : 'right']: -34, transform: `translateX(${sd * -Math.sin(t * 12) * (done ? 0 : 4)}px)`}}>
+            <path d={sd < 0 ? 'M4 4 L40 35 L4 66 Z' : 'M40 4 L4 35 L40 66 Z'} fill={GOLD} stroke="#5a3d05" strokeWidth={4} strokeLinejoin="round" />
+          </svg>
+        ))}
+        <div style={{position: 'absolute', left: '50%', top: -34, transform: 'translateX(-50%)', display: 'flex', alignItems: 'center', gap: 14, padding: '10px 44px 6px',
+          background: `linear-gradient(180deg, ${GOLD2}, ${GOLD} 55%, #c9930f)`, borderRadius: 14, border: '4px solid #5a3d05', boxShadow: '0 6px 0 #3a2a06, 0 0 24px rgba(255,200,80,0.6)', whiteSpace: 'nowrap'}}>
+          <svg width={40} height={40} viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke={INK} strokeWidth="2.2" /><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20M4 7h16M4 17h16" fill="none" stroke={INK} strokeWidth="1.8" /></svg>
+          <span style={{...font, fontSize: 40, color: INK}}>{title || `${N} STATES`}</span>
+        </div>
+      </div>
+      </>
+    );
+  };
+  // soldados de plástico y tanques
+  const Soldier: React.FC<{x: number; y: number; h: number; face: number; a?: number; rot?: number; shoot?: number}> = ({x, y, h, face, a = 1, rot = 0, shoot = 0}) => {
+    const k = h / 60;
+    return (
+      <g transform={`translate(${x},${y}) rotate(${rot}) scale(${face * k},${k})`} opacity={a}>
+        <ellipse cx={0} cy={0} rx={15} ry={4.5} fill="#3e5a17" stroke="#24360a" strokeWidth={1.6} />
+        <path d="M-6,-1 L-8,-22 L-2,-22 L-1,-8 L2,-22 L8,-22 L5,-1 Z" fill="#5e8526" stroke="#24360a" strokeWidth={1.8} strokeLinejoin="round" />
+        <path d="M-9,-23 L-8,-42 L9,-42 L9,-23 Z" fill="#6f9a2d" stroke="#24360a" strokeWidth={1.8} strokeLinejoin="round" />
+        <path d="M-7,-40 L-5,-27" stroke="#9cc24a" strokeWidth={2.2} strokeLinecap="round" />
+        <path d="M2,-38 L20,-36 L21,-32 L3,-33 Z" fill="#5e8526" stroke="#24360a" strokeWidth={1.6} strokeLinejoin="round" />
+        <path d="M6,-37 L31,-37 L31,-34 L6,-34 Z" fill="#4a6b1c" stroke="#24360a" strokeWidth={1.4} />
+        <circle cx={1} cy={-48} r={6.5} fill="#6f9a2d" stroke="#24360a" strokeWidth={1.8} />
+        <path d="M-8,-50 Q1,-60 10,-50 L10,-48 L-8,-48 Z" fill="#4a6b1c" stroke="#24360a" strokeWidth={1.6} strokeLinejoin="round" />
+        <circle cx={-2} cy={-52} r={1.6} fill="#b5d86a" />
+        {shoot > 0 && <g opacity={shoot}><path d="M31,-35.5 L40,-40 L38,-35.5 L41,-31 Z" fill="#ffe27a" /><circle cx={33} cy={-35.5} r={4} fill="#fff6c4" /></g>}
+      </g>
+    );
+  };
+  const Tank: React.FC<{x: number; y: number; h: number; face: number; a?: number; rot?: number; shoot?: number}> = ({x, y, h, face, a = 1, rot = 0, shoot = 0}) => {
+    const k = h / 40;
+    return (
+      <g transform={`translate(${x},${y}) rotate(${rot}) scale(${face * k},${k})`} opacity={a}>
+        <ellipse cx={0} cy={1} rx={34} ry={5} fill="rgba(0,0,0,0.25)" />
+        <rect x={-30} y={-12} width={60} height={12} rx={6} fill="#3e5a17" stroke="#24360a" strokeWidth={1.8} />
+        {[-20, -10, 0, 10, 20].map((cx) => <circle key={cx} cx={cx} cy={-6} r={4} fill="#2f4511" stroke="#1a2806" strokeWidth={1} />)}
+        <path d="M-27,-12 L-22,-24 L24,-24 L28,-12 Z" fill="#6f9a2d" stroke="#24360a" strokeWidth={1.8} strokeLinejoin="round" />
+        <path d="M-20,-22 L20,-22" stroke="#9cc24a" strokeWidth={2} strokeLinecap="round" />
+        <path d="M-10,-24 L-8,-33 L10,-33 L13,-24 Z" fill="#5e8526" stroke="#24360a" strokeWidth={1.8} strokeLinejoin="round" />
+        <rect x={10} y={-31} width={30} height={4} rx={1.5} fill="#4a6b1c" stroke="#24360a" strokeWidth={1.4} />
+        {shoot > 0 && <g opacity={shoot}><circle cx={44} cy={-29} r={7} fill="#ffe27a" /><circle cx={44} cy={-29} r={3.5} fill="#fff6c4" /></g>}
+      </g>
+    );
+  };
+  const ArmyFx: React.FC<{t: number; cam: Cam}> = ({t, cam}) => {
+    const tr = turnAt(t);
+    if (!tr || tr.kind !== 'turn' || tr.action !== 'ATTACK' || !tr.fights?.length) return null;
+    if (tr.mode === 'quick' && !tr.brk) return null;
+    const f = tr.fights[0];
+    const t0 = tr.tZoom, tEnd = tr.t1;
+    if (t < t0 || t > tEnd + 0.2) return null;
+    const {cx, cy, s} = cam; const inv = 1 / s;
+    const k = doneK(f.tDir);
+    const A = ownerPos(tr.att, k), B = ownerPos(f.def_, k);
+    const dx = B[0] - A[0], dy = B[1] - A[1], dl = Math.hypot(dx, dy) || 1;
+    const ux = dx / dl, uy = dy / dl, nx = -uy, ny = ux;
+    const winA = f.win === tr.att || (f.attM || []).includes(f.win);
+    const side = (c: string, P: P, dir: number, isWin: boolean, sd: number) => {
+      const p = powerAt(c, f.tDir);
+      const ns = p > 60000 ? 3 : 2, tank = p > 100000;
+      const H = 78 * inv;
+      const units: {x: number; y: number; tank: boolean; i: number}[] = [];
+      const fwd = Math.min(dl * 0.28, 120 * inv);
+      for (let i = 0; i < ns; i++) { const o = (i - (ns - 1) / 2) * 44 * inv; units.push({x: P[0] + ux * dir * fwd + nx * o, y: P[1] + uy * dir * fwd + ny * o + 30 * inv, tank: false, i}); }
+      if (tank) units.push({x: P[0] + ux * dir * (fwd - 40 * inv) + nx * 70 * inv, y: P[1] + uy * dir * (fwd - 40 * inv) + ny * 70 * inv + 30 * inv, tank: true, i: ns});
+      const face = (dir * ux) >= 0 ? 1 : -1;
+      return units.map((u) => {
+        const ts = t0 + 0.08 + (u.i + sd * 0.5) * 0.12;
+        if (t < ts) return null;
+        const drop = Math.max(0, 1 - (t - ts) / 0.22); const bounce = (t - ts) < 0.34 ? Math.sin(Math.min(1, (t - ts) / 0.34) * Math.PI) * 6 * inv : 0;
+        const y = u.y - drop * 90 * inv - bounce;
+        let rot = 0, a = Math.min(1, (t - ts) / 0.1);
+        if (!isWin && t > f.tRes + 0.25 + u.i * 0.1) { const q = Math.min(1, (t - f.tRes - 0.25 - u.i * 0.1) / 0.25); rot = -face * 85 * q; a *= lerp(t, f.tRes + 1.3, f.tRes + 1.7, 1, 0); }
+        a *= lerp(t, tEnd - 0.25, tEnd + 0.1, 1, 0);
+        const fire = isWin && t >= f.tRes && t < f.tRes + 0.9 ? (((t - f.tRes) * 8 + u.i * 0.37) % 1 < 0.35 ? 1 : 0) : 0;
+        const bob = Math.sin(t * 6 + u.i) * 1.2 * inv;
+        return u.tank ? <Tank key={`${c}${u.i}`} x={u.x} y={y + bob} h={H * 1.25} face={face} a={a} rot={rot} shoot={fire} /> : <Soldier key={`${c}${u.i}`} x={u.x} y={y + bob} h={H} face={face} a={a} rot={rot} shoot={fire} />;
+      });
+    };
+    const out: React.ReactNode[] = [];
+    out.push(...side(tr.att, A, 1, winA, 0), ...side(f.def_, B, -1, !winA, 1));
+    // trazadoras del ganador
+    if (t >= f.tRes && t < f.tRes + 0.95) {
+      const W = winA ? A : B, L = winA ? B : A, dir = winA ? 1 : -1;
+      for (let i = 0; i < 6; i++) {
+        const tt = f.tRes + i * 0.13; if (t < tt || t > tt + 0.22) continue;
+        const q = (t - tt) / 0.22; const o = ((i % 3) - 1) * 40 * inv;
+        const sx = W[0] + ux * dir * 60 * inv + nx * o, sy = W[1] + uy * dir * 60 * inv + ny * o - 8 * inv;
+        const ex = L[0] + nx * o * 0.6, ey = L[1] + ny * o * 0.6 + 10 * inv;
+        const x1 = sx + (ex - sx) * q, y1 = sy + (ey - sy) * q, x0 = sx + (ex - sx) * Math.max(0, q - 0.25), y0 = sy + (ey - sy) * Math.max(0, q - 0.25);
+        out.push(<line key={`tr${i}`} x1={x0} y1={y0} x2={x1} y2={y1} stroke="#ffe27a" strokeWidth={4 * inv} strokeLinecap="round" />);
+        out.push(<line key={`tg${i}`} x1={x0} y1={y0} x2={x1} y2={y1} stroke="rgba(255,226,122,0.35)" strokeWidth={10 * inv} strokeLinecap="round" />);
+      }
+    }
+    return (
+      <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+        <g transform={`translate(960,540) scale(${s}) translate(${-cx},${-cy})`}>{out}</g>
+      </svg>
+    );
+  };
+  // cuadro del torneo
+  const BR = (TL.bracket || null) as any;
+  const BracketHUD: React.FC<{t: number}> = ({t}) => {
+    if (!BR) return null;
+    const [r0, r1] = BR.reveal;
+    const show = BR.shows.find((w: any) => t >= w[0] - 0.05 && t < w[1] + 0.25);
+    const inReveal = t >= r0 && t < r1 + 0.25;
+    if (!show && !inReveal) return null;
+    const win0 = inReveal ? [r0, r1] : [show[0], show[1]];
+    const a = lerp(t, win0[0] - 0.05, win0[0] + 0.2, 0, 1) * lerp(t, win0[1], win0[1] + 0.25, 1, 0);
+    const focus = show && !inReveal ? show[2] : -1;
+    // estado de cada casilla
+    const slots: {code: string | null; x: number; y: number; w: number; lost: boolean; newAt: number}[][] = [];
+    const R16 = BR.slots as string[];
+    const XS = [70, 380, 650], WS = [260, 240, 230], YS0 = 190, DY = 98;
+    const col = (r: number, i: number, n: number) => { const half = n / 2; const left = i < half; const j = left ? i : i - half; const span = (8 / half) * DY; const y = YS0 + j * span + (span - DY) / 2; return {x: left ? XS[r] : 1920 - XS[r] - WS[r], y, w: WS[r]}; };
+    const rounds = BR.rounds as any[];
+    const resAt = (code: string, r: number) => { const m = rounds[r]?.matches.find((mm: any) => mm[0] === code || mm[1] === code); return m ? m[5] : 1e9; };
+    const lists: string[][] = [R16];
+    rounds.forEach((rd: any) => lists.push(rd.matches.map((m: any) => m[2])));
+    const cards: React.ReactNode[] = []; const lines: React.ReactNode[] = [];
+    lists.slice(0, 4).forEach((L, r) => {
+      L.forEach((c, i) => {
+        const p = r < 3 ? col(r, i, L.length) : {x: 960 - 130, y: i === 0 ? 400 : 600, w: 260};
+        const appearT = r === 0 ? r0 + 0.25 + (i % 8) * 0.07 + (i >= 8 ? 0.1 : 0) : resAt(c, r - 1) + 0.4;
+        const known = t >= appearT;
+        const lostT = r < 4 ? resAt(c, r) : 1e9;
+        const m = r < 4 ? rounds[r]?.matches.find((mm: any) => mm[0] === c || mm[1] === c) : null;
+        const lost = m && m[2] !== c && t >= lostT + 0.3;
+        const isFocus = m && m[3] === focus && t < lostT;
+        const pop = known ? popT(t, appearT, 10) : 0;
+        if (r === 3 || (r < 3 && true)) {
+          // línea hacia la siguiente ronda
+          if (r < 3) {
+            const nx = r < 2 ? col(r + 1, Math.floor(i / 2) + (i >= L.length / 2 ? 0 : 0), L.length / 2) : {x: 960 - 130, y: i < L.length / 2 ? 400 : 600, w: 260};
+            const left = i < L.length / 2;
+            const x0 = left ? p.x + p.w : p.x, y0 = p.y + 29, x1 = left ? nx.x : nx.x + nx.w, y1 = nx.y + 29, xm = (x0 + x1) / 2;
+            const lit = m && t >= lostT + 0.3 && m[2] === c;
+            lines.push(<path key={`l${r}${i}`} d={`M${x0},${y0} H${xm} V${y1} H${x1}`} fill="none" stroke={lit ? GOLD : 'rgba(245,197,66,0.35)'} strokeWidth={lit ? 6 : 3} style={{filter: lit ? `drop-shadow(0 0 6px ${GOLD})` : undefined}} />);
+          }
+        }
+        cards.push(
+          <div key={`c${r}${i}`} style={{position: 'absolute', left: p.x, top: p.y, width: p.w, height: 58, borderRadius: 14, display: 'flex', alignItems: 'center', gap: 12, padding: '0 14px 0 8px',
+            background: known ? (lost ? 'linear-gradient(90deg,#2a2f3a,#1c2029)' : isFocus ? 'linear-gradient(90deg,#5a3f08,#2e230b)' : `linear-gradient(90deg, ${NAVY2}, ${NAVY})`) : 'rgba(13,26,58,0.6)',
+            border: isFocus ? `4px solid ${GOLD}` : `2px solid ${known ? 'rgba(245,197,66,0.65)' : 'rgba(245,197,66,0.25)'}`, boxShadow: isFocus ? `0 0 ${18 + 8 * Math.sin(t * 10)}px ${GOLD}` : '0 4px 10px rgba(0,0,0,0.4)',
+            transform: `scale(${known ? 0.6 + 0.4 * pop : 1})`, filter: lost ? 'grayscale(1)' : undefined, opacity: lost ? 0.6 : 1}}>
+            {known && c ? <><HFlag code={c} w={44} h={44} round /><div style={{...font, fontSize: p.w > 250 ? 25 : 23, color: '#fff', flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{nm(c).toUpperCase()}</div>
+              {lost && <div style={{...font, fontSize: 30, color: '#ff4d4d'}}>✕</div>}</> : <div style={{...font, fontSize: 24, color: 'rgba(245,197,66,0.5)', flex: 1, textAlign: 'center'}}>?</div>}
+          </div>,
+        );
+      });
+    });
+    const champ = t >= WIN_T ? WINNER : null;
+    const rk = focus >= 0 ? rounds.find((rd: any) => rd.matches.some((m: any) => m[3] === focus)) : rounds.slice().reverse().find((rd: any) => t >= rd.t - 0.1) || rounds[0];
+    return (
+      <AbsoluteFill style={{opacity: a}}>
+        <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 45%, rgba(30,58,130,0.92), rgba(6,12,30,0.97))`}} />
+        <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}>{lines}</svg>
+        {cards}
+        <div style={{position: 'absolute', left: 960, top: 210, transform: `translate(-50%,0) scale(${0.95 + 0.05 * Math.sin(t * 3)})`, textAlign: 'center'}}>
+          <svg width={150} height={150} viewBox="0 0 64 64" style={{filter: `drop-shadow(0 0 18px ${GOLD})`}}><path d="M18 8h28v10c0 10-6 17-14 18-8-1-14-8-14-18z" fill={GOLD} stroke="#5a3d05" strokeWidth="2.5" /><path d="M18 12H8c0 9 5 13 11 14M46 12h10c0 9-5 13-11 14" fill="none" stroke={GOLD} strokeWidth="4" /><rect x="28" y="36" width="8" height="10" fill={GOLD} stroke="#5a3d05" strokeWidth="2" /><rect x="20" y="46" width="24" height="8" rx="2" fill={GOLD} stroke="#5a3d05" strokeWidth="2.5" /><path d="M26 14 L30 14" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>
+          <div style={{...font, fontSize: 30, color: GOLD2, marginTop: -6}}>{champ ? nm(champ).toUpperCase() : 'CHAMPION'}</div>
+        </div>
+        <div style={{position: 'absolute', left: '50%', top: 40, transform: 'translateX(-50%)', padding: '12px 56px 8px', background: `linear-gradient(180deg, ${GOLD2}, ${GOLD} 55%, #c9930f)`, borderRadius: 16, border: '4px solid #5a3d05', boxShadow: '0 6px 0 #3a2a06, 0 0 30px rgba(255,200,80,0.5)', ...font, fontSize: 52, color: INK, whiteSpace: 'nowrap'}}>{rk ? rk.name : 'TOURNAMENT'}</div>
+      </AbsoluteFill>
     );
   };
   // bocadillos de diálogo de estados: TL.talk = [[t0, t1, code, text], ...]
@@ -1489,10 +1711,12 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
           <Sea t={t} />
           <WorldMap t={t} cam={cam} />
           <UsFx t={t} cam={cam} />
+          <ArmyFx t={t} cam={cam} />
           <MapLabels t={t} cam={cam} />
           <GainPop t={t} cam={cam} />
         </AbsoluteFill>); })()}
         <IntroHUD t={t} cam={cam} />
+        <BracketHUD t={t} />
         <Talk t={t} cam={cam} />
         <AliveBox t={t} />
         <Top5 t={t} />
