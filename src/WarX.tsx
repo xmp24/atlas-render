@@ -147,6 +147,16 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
   const memAt = (c: string, t: number) => { if (!TEAMF) return [c]; const tm = tmAt0(t + 0.01); return ALIVE0.filter((x) => tm[x] === tm[c] && isAlive(x, t)); };
   TURNS.forEach((tr) => {
     if (tr.kind === 'purge') { KEYS.push([tr.t0, ...WORLD]); return; }
+    if (tr.kind === 'mont') {
+      KEYS.push([tr.t0, ...WORLD]);
+      (tr.falls as any[]).forEach((f: any) => {
+        const kk = doneK(f.tf - 0.8);
+        const wb = ownBoxNear([f.win], kk, ownerPos(f.win, kk), 230) || tiny(ownerPos(f.win, kk));
+        const lb = ownBoxNear(f.L, kk, ownerPos(f.L[0], kk), 230) || tiny(ownerPos(f.L[0], kk));
+        KEYS.push([f.tf - 0.8, ...boxCam(union(wb, lb), 1.5, 3.4, 1.3)]);
+      });
+      return;
+    }
     if (tr.kind === 'ev3') {
       KEYS.push([tr.t0, ...WORLD]);
       const kk = doneK(tr.t0);
@@ -553,6 +563,17 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
         if (t < tr.tAlly + 3) out.push(<line key="al" x1={a[0]} y1={a[1]} x2={a[0] + (b[0] - a[0]) * lerp(t, tr.tPick + 1.8, tr.tAlly, 0, 1)} y2={a[1] + (b[1] - a[1]) * lerp(t, tr.tPick + 1.8, tr.tAlly, 0, 1)} stroke="#4fc3ff" strokeWidth={5 * inv} strokeDasharray={`${12 * inv} ${9 * inv}`} opacity={lerp(t, tr.tAlly + 2.2, tr.tAlly + 3, 1, 0)} />);
       }
     }
+    if (tr && tr.kind === 'mont') {
+      (tr.falls as any[]).forEach((f: any, i: number) => {
+        if (t < f.tf - 0.75 || t > f.tf + 1.4) return;
+        const kk = doneK(f.tf - 0.8);
+        const a = ownerPos(f.win, kk), b = ownerPos(f.L[0], kk);
+        const dist = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (t < f.tf + 0.1) outline(f.L, `rgba(255,80,70,${0.6 + 0.4 * Math.sin(t * 14)})`, `mo${i}`, true, 5);
+        out.push(<PathArrow key={`ma${i}`} pts={arcPath(a, b, Math.min(50, dist * 0.2))} t={t} t0={f.tf - 0.6} t1={f.tf - 0.05} color="rgba(229,50,45,0.92)" w={6 * inv} fadeAfter={1.2} />);
+        out.push(<Boom key={`mb${i}`} p={b} t={t} at={f.tf + 0.02} r={Math.max(8, 26 * inv)} />);
+      });
+    }
     if (tr && tr.kind === 'purge') {
       for (const e of EVT) {
         const [te, , ls] = e;
@@ -759,7 +780,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
     const tr = turnAt(t);
     if (!tr || t < WAR0 || HUD.status === false) return null;
     let a = '', b = '';
-    if (tr.kind === 'purge') { a = tr.title || 'THE WEAKEST FALL'; b = tr.sub || ''; }
+    if (tr.kind === 'purge' || tr.kind === 'mont') { a = tr.title || 'THE WEAKEST FALL'; b = tr.sub || ''; }
     else if (tr.kind === 'ev3') {
       if (t < tr.tSel) { a = 'SPECIAL EVENT!'; b = `${tr.A.length} COUNTRIES FROM ANYWHERE WILL UNITE`; }
       else if (t < tr.tAllies) { a = `SELECTING ${tr.A.length} COUNTRIES...`; b = tr.A.length === 3 ? 'TRIPLE SELECTOR IS SPINNING' : 'DOUBLE SELECTOR IS SPINNING'; }
@@ -825,6 +846,8 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
       </div>
     );
   };
+  const wheelRevs = (d: number, edge: boolean) => Math.round(Math.max(1.5, Math.min(4.5, d * (edge ? 1.3 : 1.15))) * 4) / 4;
+  const reelSpins = (d: number, N: number) => Math.min(N - 1, Math.max(8, Math.round(d * 8)));
   const Wheel: React.FC<{t: number; t0: number; t1: number; slices: {label: string; frac: number; color: string; sub?: string}[]; pick: number; x: number; y: number; r?: number; seed?: number; edge?: boolean; id: string}> = ({t, t0, t1, slices, pick, x, y, r = 165, seed = 0, edge = false, id}) => {
     const appear = lerp(t, t0 - 0.25, t0 + 0.12, 0, 1, Easing.out(Easing.back(1.4))) * lerp(t, t1 + 0.7, t1 + 1.0, 1, 0);
     if (appear <= 0) return null;
@@ -837,7 +860,8 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
     const tc = edge ? tgt.a0 + eps : tgt.a0 + span * within;
     const final = -tc * 360;
     const u = Math.min(1, Math.max(0, (t - t0) / Math.max(0.3, t1 - t0)));
-    const rot = final - (1 - (edge ? Easing.out(Easing.poly(4)) : Easing.out(Easing.cubic))(u)) * 360 * (edge ? 5 : 4);
+    const revs = wheelRevs(Math.max(0.3, t1 - t0), edge);
+    const rot = final - (1 - (edge ? Easing.out(Easing.poly(4)) : Easing.out(Easing.cubic))(u)) * 360 * revs;
     const done = u >= 1;
     const pt = (a: number, rr: number): P => [Math.sin(a * Math.PI * 2) * rr, -Math.cos(a * Math.PI * 2) * rr];
     const R = r, ring = 12;
@@ -1003,15 +1027,15 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
   };
   const PurgeFeed: React.FC<{t: number}> = ({t}) => {
     const tr = turnAt(t);
-    if (!tr || tr.kind !== 'purge') return null;
-    const fallen = ELIMS.filter(([, te]) => te >= tr.t0 && te <= tr.t1);
+    if (!tr || (tr.kind !== 'purge' && tr.kind !== 'mont')) return null;
+    const fallen = ELIMS.filter(([, te]) => te >= tr.t0 && te <= tr.t1 && (tr.kind === 'purge' || te <= t + 0.05));
     if (!fallen.length) return null;
     const te = fallen[0][1];
     if (t < te - 0.1) return null;
     const k = popT(t, te, 13);
     const out = lerp(t, tr.t1 - 0.4, tr.t1 + 0.2, 1, 0);
     const list = fallen.map((e) => e[0]);
-    const n = Math.round(lerp(t, te, te + 0.9, 0, list.length));
+    const n = tr.kind === 'mont' ? list.length : Math.round(lerp(t, te, te + 0.9, 0, list.length));
     return (
       <div style={{position: 'absolute', left: 30, top: 140, width: 520, opacity: out, transform: `scale(${k})`, transformOrigin: 'left top'}}>
         <Panel border={RED} style={{padding: '12px 18px 10px'}}>
@@ -1415,6 +1439,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
     if (BR && t >= BR.reveal[0] - 0.3 && t < BR.reveal[1] + 0.3) return null;
     if (BR && BR.shows.some((s: any) => t >= s[0] - 0.3 && t < s[1] + 0.3)) return null;
     const trn = turnAt(t);
+    if (trn && (trn.kind === 'mont' || trn.kind === 'purge')) return null;
     if (trn && trn.kind === 'turn' && ((trn.slot !== false && t >= trn.tSel - 0.2 && t < trn.tZoom + 0.4) || (trn.action === 'ALLIANCE' && t >= trn.tPick - 0.2 && t < trn.tAlly + 0.4))) return null;
     const rankAt = (tt: number) => ALIVE0.filter((c) => isAlive(c, tt)).map((c) => [c, powerAt(c, tt)] as [string, number]).sort((x, y) => y[1] - x[1]);
     const now = rankAt(t);
@@ -1452,7 +1477,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
     const N = list.length;
     const idx = Math.max(0, list.indexOf(pick));
     const u = Math.min(1, Math.max(0, (t - t0) / Math.max(0.3, t1 - t0)));
-    const spins = Math.min(N - 1, 18 + (seed % 5) * 2);
+    const spins = reelSpins(Math.max(0.3, t1 - t0), N);
     const pos = idx - (1 - Easing.out(Easing.cubic)(u)) * spins;
     const H = 96, W = 720, VIS = 6;
     const appear = lerp(t, t0 - 0.25, t0 + 0.1, 0, 1, Easing.out(Easing.back(1.3))) * lerp(t, t1 + 0.45, t1 + 0.75, 1, 0);
