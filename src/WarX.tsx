@@ -190,12 +190,12 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
     const cut = CUTS.has(Math.round(ta * 100));
     const dur = cut ? 0.0001 : i + 1 < KEYS.length ? Math.min(1.0, Math.max(0.35, (KEYS[i + 1][0] - ta) * 0.6)) : 1.0;
     const q = i === 0 || cut ? 1 : lerp(t, ta, ta + dur, 0, 1, Easing.inOut(Easing.cubic));
-    const s = sa * Math.pow(sb / sa, q);
+    const s = sa * Math.pow(sb / sa, q) * (1 + (HUD.push || 0) * Math.min(1, Math.max(0, t - ta) / 7));
     const qq = sb === sa ? q : (1 / s - 1 / sa) / (1 / sb - 1 / sa);
     const qc = Number.isFinite(qq) ? Math.max(0, Math.min(1, qq)) : q;
     let cx = xa + (xb - xa) * qc, cy = ya + (yb - ya) * qc;
     // deriva lenta (cámara viva)
-    if (HUD.drift) { cx += Math.sin(t * 0.37) * 6 / s; cy += Math.cos(t * 0.29) * 4 / s; }
+    if (HUD.drift) { cx += Math.sin(t * 0.37) * 10 / s; cy += Math.cos(t * 0.29) * 7 / s; }
     for (const e of EVT) { const d = t - e[0]; if (d >= 0 && d < 0.3 && e[4] !== 'fade' && e[4] !== 'quiet') { const a = ((1 - d / 0.3) * (HUD.shake ?? 5)) / s; cx += Math.sin(d * 90) * a; cy += Math.cos(d * 70) * a; } }
     const hw = 960 / s, hh = 540 / s;
     cx = Math.max(hw - 40, Math.min(1960 - hw, cx));
@@ -1168,6 +1168,275 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
       <rect width={1920} height={1080} fill="url(#xsea)" /><rect width={1920} height={1080} fill="url(#xwav)" />
     </svg>
   );
+  // ======================= USA v5 extras =======================
+  const IX = (TL.intro2 || null) as any; // {t0, fill:[t0,t1], order:[], war, pop:[A,B], vs, wheel:[t0,t1], win, fall, clear}
+  const FACTS = (TL.facts || []) as [number, number, string, string, string[]][];
+  const TILTS = (TL.tilts || []) as [number, number, number][];
+  const CTAS = (TL.ctas || []) as [number, number, string, string][];
+  const MILES = (TL.miles || []) as [number, string][];
+  const ADJG = (c: string) => ((GC[c] && GC[c].adj) || []) as string[];
+  const easeOut = Easing.out(Easing.cubic);
+  const tilt3d = (t: number) => {
+    let rx = 0, sc = 1, rz = 0;
+    if (IX && t < IX.t0 + 0.95) { const u = easeOut(Math.max(0, Math.min(1, (t - IX.t0) / 0.95))); rx = 62 * (1 - u); sc = 0.28 + 0.72 * u; rz = -14 * (1 - u); }
+    for (const [a, b, deg] of TILTS) if (t >= a && t < b) { const u = Math.min(1, (t - a) / 0.35, (b - t) / 0.35); rx = Math.max(rx, deg * Easing.inOut(Easing.cubic)(Math.max(0, u))); }
+    for (const [a, b] of FACTS) if (t >= a - 0.1 && t < b) { const u = Math.min(1, (t - a + 0.1) / 0.45, (b - t) / 0.4); rx = Math.max(rx, 24 * Easing.inOut(Easing.cubic)(Math.max(0, u))); }
+    return {rx, sc, rz};
+  };
+  const Mouth: React.FC<{r: number; mood: EyeMood; y: number}> = ({r, mood, y}) => {
+    const sw = Math.max(0.6, r * 0.09);
+    if (mood === 'fire') return (
+      <g transform={`translate(0,${y})`}>
+        <rect x={-r * 0.62} y={-r * 0.2} width={r * 1.24} height={r * 0.42} rx={r * 0.1} fill="#fff" stroke={INK} strokeWidth={sw} />
+        {[-0.31, 0, 0.31].map((dx) => <line key={dx} x1={dx * r} y1={-r * 0.2} x2={dx * r} y2={r * 0.22} stroke={INK} strokeWidth={sw * 0.6} />)}
+        <line x1={-r * 0.62} y1={r * 0.01} x2={r * 0.62} y2={r * 0.01} stroke={INK} strokeWidth={sw * 0.6} />
+      </g>);
+    if (mood === 'scared') return <ellipse cx={0} cy={y + r * 0.05} rx={r * 0.2} ry={r * 0.26} fill={INK} />;
+    if (mood === 'dead') return <path d={`M${-r * 0.5},${y} q${r * 0.125},${-r * 0.14} ${r * 0.25},0 t${r * 0.25},0 t${r * 0.25},0 t${r * 0.25},0`} fill="none" stroke={INK} strokeWidth={sw} strokeLinecap="round" />;
+    if (mood === 'cool' || mood === 'happy') return (
+      <g transform={`translate(0,${y - r * 0.1})`}>
+        <path d={`M${-r * 0.6},0 Q0,${r * 0.75} ${r * 0.6},0 Z`} fill={INK} stroke={INK} strokeWidth={sw} strokeLinejoin="round" />
+        <path d={`M${-r * 0.48},${r * 0.04} L${r * 0.48},${r * 0.04} L${r * 0.4},${r * 0.14} L${-r * 0.4},${r * 0.14} Z`} fill="#fff" />
+        <ellipse cx={0} cy={r * 0.3} rx={r * 0.22} ry={r * 0.08} fill="#ff6b7a" />
+      </g>);
+    return <path d={`M${-r * 0.3},${y} L${r * 0.3},${y}`} stroke={INK} strokeWidth={sw} strokeLinecap="round" />;
+  };
+  const Face: React.FC<{x: number; y: number; r: number; mood: EyeMood; look: P; t: number; seed: number; a?: number; k?: number}> = ({x, y, r, mood, look, t, seed, a = 1, k = 1}) => (
+    <g transform={`translate(${x},${y}) scale(${k})`} opacity={a}>
+      <ellipse cx={0} cy={r * 0.28} rx={r * 1.35} ry={r * 1.05} fill="rgba(255,255,255,0.0)" />
+      <Eyes x={0} y={0} r={r} mood={mood} look={look} t={t} seed={seed} />
+      {mood === 'fire' && [-1, 1].map((sd) => <line key={sd} x1={sd * r * 0.95} y1={-r * 0.62} x2={sd * r * 0.18} y2={-r * 0.38} stroke={INK} strokeWidth={r * 0.14} strokeLinecap="round" />)}
+      <Mouth r={r} mood={mood} y={r * 0.78} />
+    </g>
+  );
+  const FLAGI: React.FC<{code: string; x: number; y: number; w: number; h: number}> = ({code, x, y, w, h}) => {
+    const f = XFL[FL(code)];
+    if (!f) return <rect x={x} y={y} width={w} height={h} fill="#ddd" />;
+    return <svg x={x} y={y} width={w} height={h} viewBox={f.vb.join(' ')} preserveAspectRatio="none" dangerouslySetInnerHTML={{__html: f.body}} />;
+  };
+  // capa en coordenadas de mapa (va dentro del contenedor 3D)
+  const UsFx: React.FC<{t: number; cam: Cam}> = ({t, cam}) => {
+    const {cx, cy, s} = cam; const inv = 1 / s;
+    const out: React.ReactNode[] = [];
+    const k = doneK(t);
+    // intro: mapa gris que se llena estado a estado
+    if (IX && t < IX.fill[1] + 0.4) {
+      const n = IX.order.length;
+      IX.order.forEach((c: string, i: number) => {
+        const tr = IX.fill[0] + (IX.fill[1] - IX.fill[0]) * (i / Math.max(1, n - 1));
+        const g = GC[c]; if (!g) return;
+        const a = t < tr ? 1 : lerp(t, tr, tr + 0.12, 1, 0);
+        if (a > 0) out.push(<path key={`ig${c}`} d={g.d1} fill="#7d8796" stroke="#4b5563" strokeWidth={1.2 * inv} opacity={a} />);
+        if (t >= tr && t < tr + 0.35) { const u = (t - tr) / 0.35; out.push(<path key={`if${c}`} d={g.d1} fill="#fff" opacity={0.75 * (1 - u)} />); }
+      });
+    }
+    // ola de conquista + bandera clavada + calavera + vecinos asustados
+    EVT.forEach((e, i) => {
+      const [te, w, ls, pcs, sty] = e;
+      if (t < te - 0.05 || t > te + 2.6 || sty === 'fade') return;
+      const g = EVG[i]; const col = NEON[w] || YELLOW;
+      if (g && t < te + 0.95 && pcs) {
+        const u = Math.max(0, Math.min(1, (t - te) / 0.85));
+        out.push(<clipPath key={`wc${i}`} id={`wc${i}`}><circle cx={g.A[0]} cy={g.A[1]} r={Math.max(0.01, g.R * easeOut(u) * 1.05)} /></clipPath>);
+        out.push(<g key={`wv${i}`} clipPath={`url(#wc${i})`} opacity={0.55 * (1 - u * 0.7)}>{(pcs as string[]).map((p) => GC[p] && <path key={p} d={GC[p].d1} fill={col} />)}</g>);
+      }
+      const ef = EVT.findIndex((x) => x === e);
+      (ls as string[]).forEach((l, j) => {
+        const hp = ownerPos(l, Math.max(0, ef));
+        // calavera 1 s
+        if (t >= te && t < te + 1.2) {
+          const kk = popT(t, te, 12), a = lerp(t, te + 0.9, te + 1.2, 1, 0), R = 30 * inv;
+          out.push(<g key={`sk${i}${j}`} transform={`translate(${hp[0]},${hp[1] - 40 * inv}) scale(${kk})`} opacity={a}><circle r={R} fill="rgba(20,20,28,0.9)" stroke="#ff5a54" strokeWidth={3 * inv} /><image href={staticFile('hw/icons/skull-crossed-bones.svg')} x={-R * 0.72} y={-R * 0.72} width={R * 1.44} height={R * 1.44} /></g>);
+        }
+        // bandera clavada
+        if (j === 0 && t >= te + 0.55 && t < te + 2.6) {
+          const H = 62 * inv, u = Math.min(1, (t - te - 0.55) / 0.22), drop = (1 - u) * -H * 1.6, a = lerp(t, te + 2.2, te + 2.6, 1, 0);
+          const bx = hp[0] + 10 * inv, by = hp[1] + 10 * inv + drop;
+          out.push(<g key={`pf${i}`} opacity={a}><line x1={bx} y1={by} x2={bx} y2={by - H} stroke="#3a2a12" strokeWidth={4 * inv} strokeLinecap="round" /><rect x={bx - 1 * inv} y={by - H - 1 * inv} width={H * 0.82 + 2 * inv} height={H * 0.55 + 2 * inv} fill={INK} /><FLAGI code={w} x={bx} y={by - H} w={H * 0.82} h={H * 0.55} /><ellipse cx={bx} cy={hp[1] + 10 * inv} rx={9 * inv * u} ry={3 * inv * u} fill="rgba(0,0,0,0.35)" /></g>);
+        }
+      });
+      // vecinos asustados
+      if (t >= te + 0.2 && t < te + 1.7 && pcs) {
+        const own = OWN[Math.min(OWN.length - 1, k)] || {};
+        const nb = new Set<string>();
+        (pcs as string[]).forEach((p) => ADJG(p).forEach((q) => { const o = own[q]; if (o && o !== w && !(ls as string[]).includes(o) && isAlive(o, t)) nb.add(o); }));
+        [...nb].slice(0, 3).forEach((o, j) => {
+          const hp = ownerPos(o, k); const a = lerp(t, te + 0.2, te + 0.4, 0, 1) * lerp(t, te + 1.4, te + 1.7, 1, 0);
+          const dx = (ownerPos(w, k)[0] - hp[0]), dy = (ownerPos(w, k)[1] - hp[1]), dl = Math.hypot(dx, dy) || 1;
+          out.push(<Face key={`nb${i}${j}`} x={hp[0]} y={hp[1] - 46 * inv} r={20 * inv} mood="scared" look={[dx / dl, dy / dl]} t={t} seed={j} a={a} k={popT(t, te + 0.2, 12)} />);
+        });
+      }
+    });
+    // caras en el combate
+    const tr = turnAt(t); const f = fightAt(tr, t);
+    if (tr && tr.kind === 'turn' && f && t >= f.tDir && t < f.tRes + 1.8) {
+      const ap = ownerPos(tr.att, k), dp = ownerPos(f.def_, k);
+      const winA = f.win === tr.att || (f.attM || []).includes(f.win);
+      const joins = ((f.join || []) as string[]).filter((c) => TALK.some((x) => x[2] === c && t >= x[0]));
+      [[tr.att, ap, dp, true], [f.def_, dp, ap, false], ...joins.map((c) => [c, ownerPos(c, k), ap, false])].forEach(([c, p, q, isA]: any, j) => {
+        const dx = q[0] - p[0], dy = q[1] - p[1], dl = Math.hypot(dx, dy) || 1;
+        let mood: EyeMood = isA ? 'fire' : 'scared';
+        if (t >= f.tRes) mood = (isA ? winA : !winA) ? 'cool' : 'dead';
+        else if (!isA && t >= f.tDir + 1.2) mood = 'fire';
+        const a = lerp(t, f.tDir, f.tDir + 0.25, 0, 1) * lerp(t, f.tRes + 1.4, f.tRes + 1.8, 1, 0);
+        out.push(<Face key={`fc${j}`} x={p[0]} y={p[1] - 62 * inv} r={40 * inv} mood={mood} look={[dx / dl, dy / dl]} t={t} seed={j + 3} a={a} k={popT(t, f.tDir, 10)} />);
+      });
+    }
+    // corona sobre el estado más fuerte
+    if (t > WAR0 + 1 && t < WIN_T + 0.5) {
+      let best = '', bp = -1;
+      for (const c of ALIVE0) if (isAlive(c, t)) { const p = powerAt(c, t); if (p > bp) { bp = p; best = c; } }
+      if (best) { const hp = ownerPos(best, k); const R = 48 * inv, bob = Math.sin(t * 3) * 3 * inv; out.push(<image key="crown" href={staticFile('hw/icons/crown_gold.svg')} x={hp[0] - R / 2} y={hp[1] - 78 * inv - R + bob} width={R} height={R} />); }
+    }
+    // datos curiosos: iconos sobre el estado
+    FACTS.forEach(([a, b, c, , icons], i) => {
+      if (t < a || t > b) return;
+      const hp = ownerPos(c, k);
+      (icons || []).forEach((ic, j) => {
+        const ang = -Math.PI / 2 + (j - (icons.length - 1) / 2) * 0.9, rad = 140 * inv;
+        const x = hp[0] + Math.cos(ang) * rad * (j === 0 && icons.length % 2 ? 0 : 1), y = hp[1] + Math.sin(ang) * rad * 0.6 - 30 * inv;
+        const kk = popT(t, a + 0.25 + j * 0.22, 9) * lerp(t, b - 0.3, b, 1, 0), R = 64 * inv;
+        out.push(<g key={`fi${i}${j}`} transform={`translate(${x},${y + Math.sin(t * 4 + j) * 4 * inv}) scale(${kk})`}><circle r={R} fill="rgba(14,20,32,0.92)" stroke={YELLOW} strokeWidth={4 * inv} /><image href={staticFile(`hw/icons/${ic}.svg`)} x={-R * 0.68} y={-R * 0.68} width={R * 1.36} height={R * 1.36} /></g>);
+      });
+    });
+    return (
+      <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+        <g transform={`translate(960,540) scale(${s}) translate(${-cx},${-cy})`}>{out}</g>
+      </svg>
+    );
+  };
+  // HUD de intro: estados que saltan, VS, ruleta, caras
+  const IntroHUD: React.FC<{t: number; cam: Cam}> = ({t, cam}) => {
+    if (!IX || t < IX.war - 0.1 || t > IX.clear + 0.6) return null;
+    const out: React.ReactNode[] = [];
+    const dim = lerp(t, IX.war, IX.war + 0.3, 0, 0.55) * lerp(t, IX.clear, IX.clear + 0.5, 1, 0);
+    out.push(<AbsoluteFill key="dim" style={{background: `rgba(6,10,20,${dim})`}} />);
+    const tgt = [[560, 600], [1360, 600]];
+    const svgs = (IX.pop as string[]).map((c, j) => {
+      const g = GC[c]; const b = g.b1 as number[]; const pc: P = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
+      const s0 = cam.s, [x0, y0] = toS(pc, cam);
+      const S1 = 520 / Math.max(b[2] - b[0], b[3] - b[1]);
+      const u = Easing.out(Easing.back(1.4))(Math.max(0, Math.min(1, (t - IX.war) / 0.55)));
+      const isWin = c === IX.win;
+      const fall = !isWin && t > IX.fall ? easeOut(Math.min(1, (t - IX.fall) / 0.9)) : 0;
+      const gone = lerp(t, IX.clear, IX.clear + 0.45, 0, 1);
+      const S = s0 + (S1 - s0) * u, X = x0 + (tgt[j][0] - x0) * u, Y = y0 + (tgt[j][1] - y0) * u + fall * 620 + (isWin ? -gone * 0 : 0);
+      const grey = !isWin && t > IX.fall ? Math.min(1, (t - IX.fall) / 0.4) : 0;
+      let mood: EyeMood = 'fire';
+      if (t > IX.fall) mood = isWin ? 'cool' : 'dead';
+      const ky = isWin && t > IX.fall ? 1 + 0.12 * Math.sin(Math.min(1, (t - IX.fall) / 0.3) * Math.PI) : 1;
+      return (
+        <svg key={c} width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, filter: `drop-shadow(0 18px 0 rgba(0,0,0,0.45)) grayscale(${grey})`, opacity: 1 - gone}}>
+          <defs><clipPath id={`ipc${c}`}><path d={g.d1} /></clipPath></defs>
+          <g transform={`translate(${X},${Y}) rotate(${fall * 25 * (j ? 1 : -1)}) scale(${S * ky}) translate(${-pc[0]},${-pc[1]})`}>
+            <path d={g.d1} fill="#fff" stroke={INK} strokeWidth={9 / S} strokeLinejoin="round" />
+            <g clipPath={`url(#ipc${c})`}><FLAGI code={c} x={b[0]} y={b[1]} w={b[2] - b[0]} h={b[3] - b[1]} /></g>
+            <path d={g.d1} fill="none" stroke={NEON[c] || YELLOW} strokeWidth={5 / S} strokeLinejoin="round" />
+            <g transform={`translate(${pc[0]},${pc[1]}) scale(${1 / S})`}>
+              <Face x={0} y={-10} r={78} mood={mood} look={[j ? -1 : 1, 0]} t={t} seed={j} />
+              <text y={150} textAnchor="middle" fontSize={54} fill="#fff" stroke={INK} strokeWidth={12} paintOrder="stroke" style={{...font}}>{nm(c)}</text>
+            </g>
+          </g>
+        </svg>
+      );
+    });
+    out.push(...svgs);
+    if (t > IX.war + 0.25 && t < IX.fall) {
+      const kk = popT(t, IX.war + 0.25, 10) * (1 + 0.06 * Math.sin(t * 14));
+      out.push(<div key="vs" style={{position: 'absolute', left: 960, top: 640, transform: `translate(-50%,-50%) scale(${kk}) rotate(-6deg)`, ...font, fontSize: 190, color: YELLOW, WebkitTextStroke: `14px ${INK}`, paintOrder: 'stroke fill', textShadow: '0 12px 0 rgba(0,0,0,0.5)'}}>VS</div>);
+    }
+    if (t >= IX.wheel[0] - 0.2 && t < IX.fall + 0.9) {
+      const a = lerp(t, IX.fall + 0.5, IX.fall + 0.9, 1, 0);
+      out.push(<div key="iw" style={{opacity: a}}><Wheel id="iw" t={t} t0={IX.wheel[0]} t1={IX.wheel[1]} slices={(IX.pop as string[]).map((c: string, j: number) => ({label: nm(c), frac: 0.5, color: j ? '#2f6fe4' : '#e5484d'}))} pick={(IX.pop as string[]).indexOf(IX.win)} x={960} y={255} r={135} seed={7} /></div>);
+    }
+    return <>{out}</>;
+  };
+  const FactHUD: React.FC<{t: number}> = ({t}) => {
+    const f = FACTS.find(([a, b]) => t >= a && t < b);
+    if (!f) return null;
+    const [a, b, c, txt] = f;
+    const n = Math.floor(Math.min(txt.length, (t - a - 0.15) * 38));
+    const o = lerp(t, a, a + 0.2, 0, 1) * lerp(t, b - 0.25, b, 1, 0);
+    return (
+      <div style={{position: 'absolute', left: 120, right: 120, bottom: 70, display: 'flex', justifyContent: 'center', opacity: o}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 18, background: 'rgba(12,16,28,0.92)', border: `4px solid ${YELLOW}`, borderRadius: 20, padding: '14px 28px 10px', boxShadow: '0 10px 0 rgba(0,0,0,0.4)'}}>
+          <HFlag code={c} w={84} h={56} />
+          <div>
+            <div style={{...font2, fontSize: 24, color: YELLOW, letterSpacing: 1}}>WAR FACT · {nm(c)}</div>
+            <div style={{...font, fontSize: 40, color: '#fff', lineHeight: 1.1, maxWidth: 1300}}>{txt.slice(0, Math.max(0, n))}</div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+  const MileHUD: React.FC<{t: number}> = ({t}) => {
+    const m = MILES.find(([a]) => t >= a && t < a + 1.9);
+    if (!m) return null;
+    const [a, txt] = m;
+    const kk = popT(t, a, 11), o = lerp(t, a + 1.5, a + 1.9, 1, 0);
+    return (
+      <div style={{position: 'absolute', left: 960, top: 250, transform: `translate(-50%,-50%) scale(${kk}) rotate(-2deg)`, opacity: o, textAlign: 'center'}}>
+        <div style={{...font, fontSize: 96, color: '#ff4fa3', WebkitTextStroke: `10px ${INK}`, paintOrder: 'stroke fill', textShadow: '0 10px 0 rgba(0,0,0,0.45)', whiteSpace: 'nowrap'}}>{txt}</div>
+      </div>
+    );
+  };
+  const CtaHUD: React.FC<{t: number}> = ({t}) => {
+    const c = CTAS.find(([a, b]) => t >= a && t < b);
+    if (!c) return null;
+    const [a, b, kind, txt] = c;
+    const kk = popT(t, a, 10), o = lerp(t, b - 0.3, b, 1, 0);
+    if (kind === 'sub') {
+      const clicked = t > a + 1.2;
+      return (
+        <div style={{position: 'absolute', right: 70, bottom: 90, transform: `scale(${kk})`, transformOrigin: 'right bottom', opacity: o, display: 'flex', alignItems: 'center', gap: 18}}>
+          <div style={{background: clicked ? '#3b3b3b' : '#e62117', borderRadius: 14, padding: '16px 34px 10px', ...font, fontSize: 44, color: '#fff', boxShadow: '0 8px 0 rgba(0,0,0,0.4)', transform: `scale(${t > a + 1.1 && t < a + 1.3 ? 0.92 : 1})`}}>{clicked ? 'SUBSCRIBED' : 'SUBSCRIBE'}</div>
+          <svg width={70} height={70} viewBox="0 0 24 24" style={{transform: `rotate(${clicked ? Math.sin((t - a) * 25) * 18 * Math.max(0, 1 - (t - a - 1.2)) : 0}deg)`}}><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z" fill="#fff" stroke={INK} strokeWidth={0.8} /></svg>
+          {t < a + 1.6 && <svg width={60} height={60} viewBox="0 0 24 24" style={{position: 'absolute', left: 120 + lerp(t, a + 0.3, a + 1.1, 120, 0), top: 40 + lerp(t, a + 0.3, a + 1.1, 80, 0)}}><path d="M4 2l14 9-6 1.5L15 20l-3 1.5-3-7.5L4 18z" fill="#fff" stroke={INK} strokeWidth={1.4} /></svg>}
+        </div>
+      );
+    }
+    return (
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 150, display: 'flex', justifyContent: 'center', opacity: o}}>
+        <div style={{transform: `scale(${kk})`, background: '#fff', border: `5px solid ${INK}`, borderRadius: 22, padding: '12px 30px 8px', ...font, fontSize: 46, color: INK, boxShadow: `0 8px 0 rgba(0,0,0,0.4), 0 0 0 5px ${YELLOW}`, display: 'flex', alignItems: 'center', gap: 16}}>
+          <svg width={50} height={50} viewBox="0 0 24 24"><path d="M4 4h16v11H8l-4 4z" fill={YELLOW} stroke={INK} strokeWidth={2} strokeLinejoin="round" /></svg>{txt}
+        </div>
+      </div>
+    );
+  };
+  // ranking animado (TOP 5 por poder)
+  const RankHUD: React.FC<{t: number}> = ({t}) => {
+    if (!HUD.rank || t < WAR0 + 0.5 || t > WIN_T + 0.3) return null;
+    const trn = turnAt(t);
+    if (trn && trn.kind === 'turn' && ((trn.slot !== false && t >= trn.tSel - 0.2 && t < trn.tZoom + 0.4) || (trn.action === 'ALLIANCE' && t >= trn.tPick - 0.2 && t < trn.tAlly + 0.4))) return null;
+    const rankAt = (tt: number) => ALIVE0.filter((c) => isAlive(c, tt)).map((c) => [c, powerAt(c, tt)] as [string, number]).sort((x, y) => y[1] - x[1]);
+    const now = rankAt(t);
+    const lastPw = PW.filter((p) => p[0] <= t).slice(-1)[0];
+    const tc = lastPw ? lastPw[0] : 0;
+    const prev = rankAt(tc - 0.01);
+    const u = Easing.inOut(Easing.cubic)(Math.min(1, Math.max(0, (t - tc) / 0.6)));
+    const top = now.slice(0, 5);
+    const k = popT(t, WAR0 + 0.5);
+    return (
+      <Panel style={{position: 'absolute', left: 30, top: 136, width: 300, height: 5 * 38 + 44, padding: '10px 14px', transform: `scale(${k})`, transformOrigin: 'left top', overflow: 'hidden'}}>
+        <div style={{...font2, fontSize: 17, color: YELLOW, marginBottom: 6}}>TOP 5 · STRONGEST</div>
+        <div style={{position: 'relative'}}>
+          {top.map(([c, p], i) => {
+            const pi = prev.findIndex(([x]) => x === c); const from = pi < 0 || pi > 5 ? 5.5 : pi;
+            const y = (from + (i - from) * u) * 38;
+            const up = pi > i && t - tc < 1.2;
+            return (
+              <div key={c} style={{position: 'absolute', left: 0, right: 0, top: y, height: 36, display: 'flex', alignItems: 'center', gap: 9}}>
+                <div style={{...font, fontSize: 21, color: i === 0 ? YELLOW : '#9fb0c6', width: 18}}>{i + 1}</div>
+                <HFlag code={c} w={38} h={26} />
+                <div style={{...font, fontSize: nm(c).length > 11 ? 15 : 18, color: up ? '#62f08f' : '#fff', flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{nm(c)}{up ? ' ▲' : ''}</div>
+                <div style={{...font2, fontSize: 16, color: '#fff'}}>{fmtK(p)}</div>
+              </div>
+            );
+          })}
+        </div>
+      </Panel>
+    );
+  };
   // bocadillos de diálogo de estados: TL.talk = [[t0, t1, code, text], ...]
   const TALK = (TL.talk || []) as [number, number, string, string][];
   const Talk: React.FC<{t: number; cam: Cam}> = ({t, cam}) => {
@@ -1182,7 +1451,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
           const left = x > 960;
           const late = t0 > WIN_T;
           const bx = late ? 960 : Math.max(380, Math.min(1540, x + (left ? -150 : 150)));
-          const by = late ? 300 : Math.max(300, Math.min(820, y - 150));
+          const by = late ? 300 : Math.max(340, Math.min(820, y - 150));
           const col = NEON[c] || YELLOW;
           return (
             <div key={`${t0}${c}`} style={{position: 'absolute', left: bx, top: by, transform: `translate(-50%,-100%) scale(${k})`, transformOrigin: left ? '85% 100%' : '15% 100%', opacity: o, zIndex: 50}}>
@@ -1215,10 +1484,15 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
     const smk = SM && rt >= SM[0] - 0.15 && rt < SM[0] + SM[1] + 0.15 ? Math.min(1, (rt - SM[0] + 0.15) / 0.15, (SM[0] + SM[1] + 0.15 - rt) / 0.15) : 0;
     return (
       <AbsoluteFill style={{background: SEA0, overflow: 'hidden'}}>
-        <Sea t={t} />
-        <WorldMap t={t} cam={cam} />
-        <MapLabels t={t} cam={cam} />
-        <GainPop t={t} cam={cam} />
+        {(() => { const T3 = tilt3d(t); return (
+        <AbsoluteFill style={{transform: `perspective(1500px) rotateX(${T3.rx}deg) rotateZ(${T3.rz}deg) scale(${T3.sc * (1 + T3.rx * 0.006)})`, transformOrigin: '50% 60%'}}>
+          <Sea t={t} />
+          <WorldMap t={t} cam={cam} />
+          <UsFx t={t} cam={cam} />
+          <MapLabels t={t} cam={cam} />
+          <GainPop t={t} cam={cam} />
+        </AbsoluteFill>); })()}
+        <IntroHUD t={t} cam={cam} />
         <Talk t={t} cam={cam} />
         <AliveBox t={t} />
         <Top5 t={t} />
@@ -1233,6 +1507,10 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
         <BigCard t={t} />
         <TitleCard t={t} />
         <Subs t={t} />
+        <RankHUD t={t} />
+        <FactHUD t={t} />
+        <MileHUD t={t} />
+        <CtaHUD t={t} />
         <Victory t={t} />
         <CutFlash t={t} />
         {smk > 0 && <AbsoluteFill style={{pointerEvents: 'none', boxShadow: `inset 0 0 ${220 * smk}px rgba(0,0,0,${0.75 * smk})`, backdropFilter: `saturate(${1 - 0.5 * smk})`}} />}
