@@ -542,7 +542,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
         const pulse = 0.6 + 0.4 * Math.sin(t * 12);
         const b0 = f.tp ? PH(f.tp[0]) : ownerPos(f.def_, doneK(f.tDir));
         const a = nearPt(own, mem(tr.att), b0), b = f.tp ? b0 : nearPt(own, f.defM, a);
-        const dur = (f.tVs - f.tDir) * 0.75;
+        const dur = Math.min(1.4, (f.tVs - f.tDir) * 0.75);
         const ang1 = Math.atan2(b[1] - a[1], b[0] - a[0]);
         const u = Math.min(1, (t - f.tDir) / dur);
         const ang = ang1 - (1 - Easing.out(Easing.cubic)(u)) * Math.PI * 6;
@@ -798,7 +798,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
     } else if (tr.kind === 'turn') {
       const f = fightAt(tr, t);
       if (f && t >= f.tVs) return null;
-      if (tr.brk === 'Q') { if (f && t >= f.tVs) return null; a = tr.title; b = t < tr.tZoom ? 'WHO FIGHTS NEXT?' : tr.sub; }
+      if (tr.brk === 'Q') { if (f && t >= f.tVs) return null; const f0 = tr.fights[0]; a = tr.title; b = t < tr.tZoom ? 'WHO FIGHTS NEXT?' : t < f0.tDir + Math.min(1.4, (f0.tVs - f0.tDir) * 0.75) ? 'SPINNING TARGET DIRECTION...' : tr.sub; }
       else if (tr.slot2 && t < tr.tZoom + 0.5) { a = 'SELECTING THE TWO RIVALS...'; b = `${TB ? TB[0][1] : 'SIDE A'} SELECTOR  ·  ${TB ? TB[1][1] : 'SIDE B'} SELECTOR`; }
       else if (tr.slot === false) { if (!f) return null; a = tr.title || `${nm(tr.att)} ATTACKS`; b = tr.sub || 'SPINNING TARGET DIRECTION...'; }
       else if (t < tr.tZoom) { a = 'SELECTING ACTIVE ' + (HUD.who || 'COUNTRY') + '...'; b = 'THE SELECTOR IS SPINNING'; }
@@ -1575,7 +1575,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
     if (!tr || tr.kind !== 'turn' || tr.action !== 'ATTACK' || !tr.fights?.length) return null;
     if (tr.mode === 'quick' && !tr.brk) return null;
     const f = tr.fights[0];
-    const t0 = tr.tZoom, tEnd = tr.t1;
+    const t0 = Math.max(tr.tZoom, f.tDir + Math.min(1.4, (f.tVs - f.tDir) * 0.75) + 0.05), tEnd = tr.t1;
     if (t < t0 || t > tEnd + 0.2) return null;
     const {cx, cy, s} = cam; const inv = 1 / s;
     const k = doneK(f.tDir);
