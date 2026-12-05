@@ -174,7 +174,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
     if (!ab) return;
     const cb = CONTBOX[contOf(tr.att)] || ab;
     if (tr.slot !== false) KEYS.push([tr.tSel, ...(TL.world ? WORLD : tr.mode === 'quick' ? boxCam(ab, 4.5, 3.4) : boxCam(union(cb, ab), 1.1, 2.6))]);
-    KEYS.push([tr.tZoom, ...leftOf(boxCam(ab, HUD.reel ? 1.2 : 1.45, 6.5, HUD.reel ? 2.0 : 1.7), HUD.reel ? 120 : 240)]);
+    if (!(tr.brk && tr.slot === false)) KEYS.push([tr.tZoom, ...leftOf(boxCam(ab, HUD.reel ? 1.2 : 1.45, 6.5, HUD.reel ? 2.0 : 1.7), HUD.reel ? 120 : 240)]);
     if (tr.action === 'ALLIANCE') {
       const pb = ownBoxNear(memAt(tr.partner, tr.t0), k, ownerPos(tr.partner, k), 230);
       if (pb) KEYS.push([tr.tPick + 1.6, ...boxCam(union(ab, pb), 1.35, 5.5, 1.3)]);
@@ -186,6 +186,10 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
       const db = f.tp ? pcsBox(f.tp)! : ownBoxNear(f.defM, kk, dp, 230) || tiny(dp);
       const dc: P = [(db[0] + db[2]) / 2, (db[1] + db[3]) / 2];
       const ab2 = ownBoxNear(f.attM, kk, dc, 320) || tiny(ownerPos(tr.att, kk));
+      if (tr.brk && tr.slot === false) {
+        const fa = ownBox([tr.att], kk) || ab2, fd = ownBox([f.def_], kk) || db;
+        KEYS.push([tr.tSel, ...leftOf(boxCam(union(fa, fd), 1.18, 5, 1.0), 150)]);
+      }
       if (tr.brk) {
         // tournament: frame both states completely (whole territories), wheel stays on the right
         const fa = ownBox([tr.att], kk) || ab2, fd = ownBox([f.def_], kk) || db;
