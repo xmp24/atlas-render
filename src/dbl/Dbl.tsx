@@ -5,8 +5,22 @@ import S2 from './s2.json';
 import BR from './br.json';
 import US from './us.json';
 import S3 from './s3.json';
+import X_mx from './mx.json';
+import X_ru from './ru.json';
+import X_ca from './ca.json';
+import X_es from './es.json';
+import X_tvt3 from './tvt3.json';
+import X_tvta from './tvta.json';
+import X_lost from './lost.json';
+import X_sold from './sold.json';
+import X_bought from './bought.json';
+import X_gone from './gone.json';
+import X_back from './back.json';
+import X_split from './split.json';
+import X_ww2 from './ww2.json';
 
-const DATA: Record<string, any> = {s1: S1, s2: S2, br: BR, us: US, s3: S3};
+
+const DATA: Record<string, any> = {s1: S1, s2: S2, br: BR, us: US, s3: S3, mx: X_mx, ru: X_ru, ca: X_ca, es: X_es, tvt3: X_tvt3, tvta: X_tvta, lost: X_lost, sold: X_sold, bought: X_bought, gone: X_gone, back: X_back, split: X_split, ww2: X_ww2};
 export const dblFrames = (v: string) => Math.round((DATA[v] as any).dur * 60);
 const W = 1080, H = 1440;
 

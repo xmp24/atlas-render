@@ -186,7 +186,11 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
       const db = f.tp ? pcsBox(f.tp)! : ownBoxNear(f.defM, kk, dp, 230) || tiny(dp);
       const dc: P = [(db[0] + db[2]) / 2, (db[1] + db[3]) / 2];
       const ab2 = ownBoxNear(f.attM, kk, dc, 320) || tiny(ownerPos(tr.att, kk));
-      KEYS.push([f.tDir, ...leftOf(boxCam(union(ab2, db), HUD.reel ? 1.12 : 1.3, 6, HUD.reel ? 1.6 : 1.4), HUD.reel ? 110 : 200)]);
+      if (tr.brk) {
+        // tournament: frame both states completely (whole territories), wheel stays on the right
+        const fa = ownBox([tr.att], kk) || ab2, fd = ownBox([f.def_], kk) || db;
+        KEYS.push([f.tDir, ...leftOf(boxCam(union(fa, fd), 1.18, 5, 1.0), 150)]);
+      } else KEYS.push([f.tDir, ...leftOf(boxCam(union(ab2, db), HUD.reel ? 1.12 : 1.3, 6, HUD.reel ? 1.6 : 1.4), HUD.reel ? 110 : 200)]);
     });
   });
   if (WIN_T < 1e8) KEYS.push([WIN_T - 0.2, ...((TL.winCam as [number, number, number]) || WORLD)]);
@@ -790,7 +794,8 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
     } else if (tr.kind === 'turn') {
       const f = fightAt(tr, t);
       if (f && t >= f.tVs) return null;
-      if (tr.slot2 && t < tr.tZoom + 0.5) { a = 'SELECTING THE TWO RIVALS...'; b = `${TB ? TB[0][1] : 'SIDE A'} SELECTOR  ·  ${TB ? TB[1][1] : 'SIDE B'} SELECTOR`; }
+      if (tr.brk === 'Q') { if (f && t >= f.tVs) return null; a = tr.title; b = t < tr.tZoom ? 'WHO FIGHTS NEXT?' : tr.sub; }
+      else if (tr.slot2 && t < tr.tZoom + 0.5) { a = 'SELECTING THE TWO RIVALS...'; b = `${TB ? TB[0][1] : 'SIDE A'} SELECTOR  ·  ${TB ? TB[1][1] : 'SIDE B'} SELECTOR`; }
       else if (tr.slot === false) { if (!f) return null; a = tr.title || `${nm(tr.att)} ATTACKS`; b = tr.sub || 'SPINNING TARGET DIRECTION...'; }
       else if (t < tr.tZoom) { a = 'SELECTING ACTIVE ' + (HUD.who || 'COUNTRY') + '...'; b = 'THE SELECTOR IS SPINNING'; }
       else if (t < tr.tWheel) { a = `ACTIVE TURN: ${nm(tr.att)}`; b = 'ZOOMING TO THE SELECTED ' + (HUD.who || 'COUNTRY'); }
@@ -1436,8 +1441,8 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
   // ranking animado (TOP 5 por poder)
   const RankHUD: React.FC<{t: number}> = ({t}) => {
     if (!HUD.rank || t < WAR0 + 0.5 || t > WIN_T + 0.3) return null;
-    if (BR && t >= BR.reveal[0] - 0.3 && t < BR.reveal[1] + 0.3) return null;
-    if (BR && BR.shows.some((s: any) => t >= s[0] - 0.3 && t < s[1] + 0.3)) return null;
+    if (BR && (BR.views || []).some((s: any) => t >= s[0] - 0.3 && t < s[1] + 0.3)) return null;
+    if (BR && BR.tQ !== undefined && t >= BR.tQ - 0.3) return null;
     const trn = turnAt(t);
     if (trn && (trn.kind === 'mont' || trn.kind === 'purge')) return null;
     if (trn && trn.kind === 'turn' && ((trn.slot !== false && t >= trn.tSel - 0.2 && t < trn.tZoom + 0.4) || (trn.action === 'ALLIANCE' && t >= trn.tPick - 0.2 && t < trn.tAlly + 0.4))) return null;
@@ -1621,13 +1626,11 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
   const BR = (TL.bracket || null) as any;
   const BracketHUD: React.FC<{t: number}> = ({t}) => {
     if (!BR) return null;
-    const [r0, r1] = BR.reveal;
-    const show = BR.shows.find((w: any) => t >= w[0] - 0.05 && t < w[1] + 0.25);
-    const inReveal = t >= r0 && t < r1 + 0.25;
-    if (!show && !inReveal) return null;
-    const win0 = inReveal ? [r0, r1] : [show[0], show[1]];
-    const a = lerp(t, win0[0] - 0.05, win0[0] + 0.2, 0, 1) * lerp(t, win0[1], win0[1] + 0.25, 1, 0);
-    const focus = show && !inReveal ? show[2] : -1;
+    const view = (BR.views || []).find((w: any) => t >= w[0] - 0.05 && t < w[1] + 0.25);
+    if (!view) return null;
+    const r0 = view[0], r1 = view[1];
+    const a = lerp(t, r0 - 0.05, r0 + 0.2, 0, 1) * lerp(t, r1, r1 + 0.25, 1, 0);
+    const focus = -1;
     // estado de cada casilla
     const slots: {code: string | null; x: number; y: number; w: number; lost: boolean; newAt: number}[][] = [];
     const R16 = BR.slots as string[];
@@ -1641,7 +1644,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
     lists.slice(0, 4).forEach((L, r) => {
       L.forEach((c, i) => {
         const p = r < 3 ? col(r, i, L.length) : {x: 960 - 130, y: i === 0 ? 400 : 600, w: 260};
-        const appearT = r === 0 ? r0 + 0.25 + (i % 8) * 0.07 + (i >= 8 ? 0.1 : 0) : resAt(c, r - 1) + 0.4;
+        const appearT = r === 0 ? Math.max((BR.slotT || [])[i] || 0, r0 + 0.25 + (i % 8) * 0.07 + (i >= 8 ? 0.1 : 0)) : resAt(c, r - 1) + 0.4;
         const known = t >= appearT;
         const lostT = r < 4 ? resAt(c, r) : 1e9;
         const m = r < 4 ? rounds[r]?.matches.find((mm: any) => mm[0] === c || mm[1] === c) : null;
@@ -1670,7 +1673,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
       });
     });
     const champ = t >= WIN_T ? WINNER : null;
-    const rk = focus >= 0 ? rounds.find((rd: any) => rd.matches.some((m: any) => m[3] === focus)) : rounds.slice().reverse().find((rd: any) => t >= rd.t - 0.1) || rounds[0];
+    const rk = {name: view[2]};
     return (
       <AbsoluteFill style={{opacity: a}}>
         <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 45%, rgba(30,58,130,0.92), rgba(6,12,30,0.97))`}} />
@@ -1682,6 +1685,27 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
         </div>
         <div style={{position: 'absolute', left: '50%', top: 40, transform: 'translateX(-50%)', padding: '12px 56px 8px', background: `linear-gradient(180deg, ${GOLD2}, ${GOLD} 55%, #c9930f)`, borderRadius: 16, border: '4px solid #5a3d05', boxShadow: '0 6px 0 #3a2a06, 0 0 30px rgba(255,200,80,0.5)', ...font, fontSize: 52, color: INK, whiteSpace: 'nowrap'}}>{rk ? rk.name : 'TOURNAMENT'}</div>
       </AbsoluteFill>
+    );
+  };
+  const QualHUD: React.FC<{t: number}> = ({t}) => {
+    if (!BR || BR.tQ === undefined || t < BR.tQ + 2.8 || t >= (BR.views?.[1]?.[0] ?? 1e9) - 0.2) return null;
+    if ((BR.views || []).some((s: any) => t >= s[0] - 0.3 && t < s[1] + 0.3)) return null;
+    const q = (BR.slots as string[]).map((c: string, i: number) => [c, BR.slotT[i]] as [string, number]).filter(([, tq]) => tq <= t).sort((x, y) => x[1] - y[1]);
+    const k = popT(t, BR.tQ + 2.8);
+    return (
+      <div style={{position: 'absolute', left: 24, top: 128, width: 300, transform: `scale(${k})`, transformOrigin: 'left top'}}>
+        <Panel style={{padding: '10px 14px 12px'}}>
+          <div style={{display: 'flex', alignItems: 'baseline', gap: 8}}><span style={{...font, fontSize: 40, color: GOLD}}>{q.length}</span><span style={{...font, fontSize: 24, color: '#fff'}}>/ 16 QUALIFIED</span></div>
+          <div style={{display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8}}>
+            {Array.from({length: 16}).map((_, i) => {
+              const it = q[i];
+              const pk = it ? popT(t, it[1], 12) : 1;
+              return <div key={i} style={{width: 60, height: 40, borderRadius: 8, border: `2px solid ${it ? GOLD : 'rgba(245,197,66,0.3)'}`, overflow: 'hidden', transform: `scale(${pk})`, background: 'rgba(13,26,58,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                {it ? <HFlag code={it[0]} w={60} h={40} /> : <span style={{...font, fontSize: 18, color: 'rgba(245,197,66,0.5)'}}>?</span>}</div>;
+            })}
+          </div>
+        </Panel>
+      </div>
     );
   };
   // bocadillos de diálogo de estados: TL.talk = [[t0, t1, code, text], ...]
@@ -1741,7 +1765,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
           <GainPop t={t} cam={cam} />
         </AbsoluteFill>); })()}
         <IntroHUD t={t} cam={cam} />
-        <BracketHUD t={t} />
+        <BracketHUD t={t} /><QualHUD t={t} />
         <Talk t={t} cam={cam} />
         <AliveBox t={t} />
         <Top5 t={t} />

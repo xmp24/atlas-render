@@ -166,6 +166,19 @@ export const RootHW: React.FC = () => (
     <Composition id="V-imp60" component={Indo2} durationInFrames={indoFrames('imp') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'imp'}} />
     <Composition id="V-vs" component={Indo2} durationInFrames={indoFrames('vs')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'vs'}} />
     <Composition id="MJ" component={MJShort} durationInFrames={mjFrames()} fps={60} width={1080} height={1920} defaultProps={{audio: false}} />
+    <Composition id="DblXmx" component={DblShort} durationInFrames={dblFrames('mx')} fps={60} width={1080} height={1440} defaultProps={{v: 'mx', audio: false}} />
+    <Composition id="DblXru" component={DblShort} durationInFrames={dblFrames('ru')} fps={60} width={1080} height={1440} defaultProps={{v: 'ru', audio: false}} />
+    <Composition id="DblXca" component={DblShort} durationInFrames={dblFrames('ca')} fps={60} width={1080} height={1440} defaultProps={{v: 'ca', audio: false}} />
+    <Composition id="DblXes" component={DblShort} durationInFrames={dblFrames('es')} fps={60} width={1080} height={1440} defaultProps={{v: 'es', audio: false}} />
+    <Composition id="DblXtvt3" component={DblShort} durationInFrames={dblFrames('tvt3')} fps={60} width={1080} height={1440} defaultProps={{v: 'tvt3', audio: false}} />
+    <Composition id="DblXtvta" component={DblShort} durationInFrames={dblFrames('tvta')} fps={60} width={1080} height={1440} defaultProps={{v: 'tvta', audio: false}} />
+    <Composition id="DblXlost" component={DblShort} durationInFrames={dblFrames('lost')} fps={60} width={1080} height={1440} defaultProps={{v: 'lost', audio: false}} />
+    <Composition id="DblXsold" component={DblShort} durationInFrames={dblFrames('sold')} fps={60} width={1080} height={1440} defaultProps={{v: 'sold', audio: false}} />
+    <Composition id="DblXbought" component={DblShort} durationInFrames={dblFrames('bought')} fps={60} width={1080} height={1440} defaultProps={{v: 'bought', audio: false}} />
+    <Composition id="DblXgone" component={DblShort} durationInFrames={dblFrames('gone')} fps={60} width={1080} height={1440} defaultProps={{v: 'gone', audio: false}} />
+    <Composition id="DblXback" component={DblShort} durationInFrames={dblFrames('back')} fps={60} width={1080} height={1440} defaultProps={{v: 'back', audio: false}} />
+    <Composition id="DblXsplit" component={DblShort} durationInFrames={dblFrames('split')} fps={60} width={1080} height={1440} defaultProps={{v: 'split', audio: false}} />
+    <Composition id="DblXww2" component={DblShort} durationInFrames={dblFrames('ww2')} fps={60} width={1080} height={1440} defaultProps={{v: 'ww2', audio: false}} />
     <Composition id="DblUS" component={DblShort} durationInFrames={dblFrames('us')} fps={60} width={1080} height={1440} defaultProps={{v: 'us', audio: false}} />
     <Composition id="DblS3" component={DblShort} durationInFrames={dblFrames('s3')} fps={60} width={1080} height={1440} defaultProps={{v: 's3', audio: false}} />
     <Composition id="DblBR" component={DblShort} durationInFrames={dblFrames('br')} fps={60} width={1080} height={1440} defaultProps={{v: 'br', audio: false}} />
