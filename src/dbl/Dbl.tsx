@@ -180,7 +180,8 @@ const Texts: React.FC<{sc: any; t: number; style: string}> = ({sc, t, style}) =>
     const txt = c.kind === 'text' ? c.text : `${c.kind}: ${c.dec !== undefined ? (c.v * eout(p)).toFixed(c.dec) : fmt(c.v * eout(p))}%${c.suf || ''}`;
     const col = c.col || (c.kind === 'Gained' ? '#3de443' : '#e5141d');
     const a = cl((t - c.t0) / 0.08);
-    out.push(<div key="co" style={{position: 'absolute', left: 0, width: W, top: 262, textAlign: 'center', fontFamily: 'Inter', fontWeight: 800, fontSize: 76, color: col, opacity: a,
+    const cfs = Math.min(76, Math.floor(76 * 24 / Math.max(24, [...txt].length)));
+    out.push(<div key="co" style={{position: 'absolute', left: 0, width: W, top: 262, textAlign: 'center', fontFamily: 'Inter', fontWeight: 800, fontSize: cfs, color: col, opacity: a,
       letterSpacing: -0.5, whiteSpace: 'nowrap', textShadow: '0 3px 4px rgba(0,0,0,0.85), 0 0 3px rgba(0,0,0,0.7)', transform: `scale(${0.92 + 0.08 * a})`}}>{txt}</div>);
   }
   if (sc.bigtitle) {
