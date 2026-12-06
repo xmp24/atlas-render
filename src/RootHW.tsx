@@ -34,6 +34,8 @@ import {Thumb5, V5_KEYS} from './ThumbsWorld5';
 import {Thumb6, V6_KEYS} from './ThumbsWorld6';
 import React from 'react';
 import {Composition} from 'remotion';
+import {Torneo3} from './futbol/Torneo3';
+import futT3 from './futbol/torneo3.json';
 import {Miyazawa, MIYA_FRAMES} from './Miya/Video';
 import {MiyaShort, SHORT_FRAMES} from './Miya2/Short';
 import {HWTest} from './HWTest';
@@ -68,6 +70,7 @@ import {ThumbHW} from './ThumbHW';
 export const RootHW: React.FC = () => (
   <>
     {[0,1,2,3].map((v) => <Composition key={v} id={`McThumb${v}`} component={McThumb as any} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{v}} />)}
+    <Composition id="FutTorneo3" component={Torneo3} durationInFrames={(futT3 as any).total} fps={30} width={1920} height={1080} />
     <Composition id="BrandLogo" component={BrandLogo} durationInFrames={1} fps={30} width={800} height={800} />
     <Composition id="BrandBanner" component={BrandBanner} durationInFrames={1} fps={30} width={2560} height={1440} />
     {['alt', 'sue', 'sol', 'los', 'mil', 'last', 'riv', 'ally', 'nav', 'rbx', 'sbx', 'tbl', 'tkt', 'iai', 'bmc', 'pen'].map((v) => <Composition key={v} id={`Num-${v}`} component={NumMap as any} durationInFrames={numFrames(v)} fps={30} width={1920} height={1080} defaultProps={{v}} />)}
