@@ -143,7 +143,7 @@ export const NarHud: React.FC<{D: any; t: number; cam: Cam}> = ({D, t, cam}) => 
     out.push(
       <div key="win" style={{position: 'absolute', left: VW / 2, top: 360, transform: `translate(-50%,-50%) scale(${s})`, opacity: a, zIndex: 35, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14}}>
         <BallTalk k={k} d={190} t={t} talking={false} />
-        <div style={{background: GOLD, border: `6px solid ${INK}`, borderRadius: 20, padding: '10px 40px 2px', ...F, fontSize: 80, color: INK, whiteSpace: 'nowrap', boxShadow: `0 10px 0 ${INK}`}}>🏆 {NM(k)} RULES THE WORLD</div>
+        <div style={{background: GOLD, border: `6px solid ${INK}`, borderRadius: 20, padding: '10px 40px 2px', ...F, fontSize: 80, color: INK, whiteSpace: 'nowrap', boxShadow: `0 10px 0 ${INK}`}}>🏆 {N.winText || `${NM(k)} RULES THE WORLD`}</div>
         {talk && talk[2] !== 'N' && <div style={{background: '#fff', border: `5px solid ${INK}`, borderRadius: 20, padding: '8px 26px 4px', ...F, fontSize: 44, color: INK, whiteSpace: 'nowrap', boxShadow: '0 6px 0 rgba(0,0,0,0.35)', transform: `scale(${pop(t, talk[0], 11)})`}}>💬 "{talk[3]}"</div>}
       </div>);
   }
