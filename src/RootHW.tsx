@@ -37,6 +37,8 @@ import {Composition} from 'remotion';
 import {Torneo3} from './futbol/Torneo3';
 import {BR4} from './futbol/BR4';
 import {BR5} from './futbol/BR5';
+import {BR6} from './futbol/BR6';
+import br6 from './futbol/br6.json';
 import br5 from './futbol/br5.json';
 import br4 from './futbol/br4.json';
 import futT3 from './futbol/torneo3.json';
@@ -74,6 +76,7 @@ import {ThumbHW} from './ThumbHW';
 export const RootHW: React.FC = () => (
   <>
     {[0,1,2,3].map((v) => <Composition key={v} id={`McThumb${v}`} component={McThumb as any} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{v}} />)}
+    <Composition id="FutBR6" component={BR6} durationInFrames={(br6 as any).total} fps={30} width={1920} height={1080} />
     <Composition id="FutBR5" component={BR5} durationInFrames={(br5 as any).total} fps={30} width={1920} height={1080} />
     <Composition id="FutBR4" component={BR4} durationInFrames={(br4 as any).total} fps={30} width={1920} height={1080} />
     <Composition id="FutTorneo3" component={Torneo3} durationInFrames={(futT3 as any).total} fps={30} width={1920} height={1080} />
