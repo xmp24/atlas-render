@@ -828,6 +828,7 @@ const MatchScene: React.FC<{k: string; t0: number}> = ({k, t0}) => {
         <div style={{fontFamily: ANTON, fontSize: 34, color: '#fff'}}>MINUTO</div>
         <div style={{fontFamily: ANTON, fontSize: 84, color: YEL, lineHeight: 1}}>{Math.round(F[IM])}'</div></div></div>;
   }
+  if ((m.cards as any[]).some((c: any) => f - c.f >= -10 && f - c.f < 1.9 * FPS)) mincard = null;   // no tapar ¡PRÓRROGA! / ¡PENALTIS!
   if (ph === 6 && F[ICUT]) fade = 1;
   for (let q = 1; q <= 4; q++) if (ph === 6 && FR[Math.max(0, f - q)][ICUT]) fade = Math.max(fade, 1 - q / 5);
   for (let q = 1; q <= 4; q++) if (ph === 6 && FR[Math.min(FR.length - 1, f + q)][ICUT]) fade = Math.max(fade, 1 - q / 5);
@@ -842,7 +843,7 @@ const MatchScene: React.FC<{k: string; t0: number}> = ({k, t0}) => {
     const c = team(x.by); const cu = (u0 - 0.6) / 1.9;
     if (x.kind !== 'inj' && cu >= 0 && cu < 1) {
       const red = x.kind === 'r';
-      banners.push(<div key={'cd' + x.f} style={{position: 'absolute', top: 285, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: clamp((1 - cu) * 6)}}>
+      banners.push(<div key={'cd' + x.f} style={{position: 'absolute', top: 345, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: clamp((1 - cu) * 6)}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 22, ...PANEL, padding: '12px 30px', transform: `scale(${outBack(clamp(cu / 0.1))})`}}>
           <div style={{width: 80, height: 112, borderRadius: 10, background: red ? '#e63946' : '#ffd23f', border: '4px solid #fff', transform: `rotate(${-10 + 6 * Math.sin(cu * 20)}deg)`, boxShadow: '0 6px 0 rgba(0,0,0,.3)'}} />
           <div><div style={{fontFamily: ANTON, fontSize: 64, color: red ? '#ff6b6b' : YEL, lineHeight: 1}}>{red ? '¡ROJA DIRECTA!' : 'AMARILLA'}</div>
@@ -851,7 +852,7 @@ const MatchScene: React.FC<{k: string; t0: number}> = ({k, t0}) => {
     }
     if (x.kind === 'inj') {
       const iu = (u0 - 0.5) / 2.0;
-      if (iu >= 0 && iu < 1) banners.push(<React.Fragment key={'in' + x.f}>{pill('✚ LESIÓN', '#e63946', '#fff', iu, 230)}</React.Fragment>);
+      if (iu >= 0 && iu < 1) banners.push(<React.Fragment key={'in' + x.f}>{pill('✚ LESIÓN', '#e63946', '#fff', iu, 300)}</React.Fragment>);
     }
   }
   // camilla sobre el césped (lesión)
