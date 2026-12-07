@@ -300,51 +300,74 @@ const IntroShadows: React.FC<{t0: number}> = ({t0}) => {
   const stops = I.stops as any[];
   const els: JSX.Element[] = [];
   let ball: [number, number, number] | null = null;
+  const spots: JSX.Element[] = [];
   stops.forEach((st: any, i: number) => {
     if (t < st.appear) return;
-    const [sx, sy] = toS(st.x, st.y); const pop = outBack(clamp((t - st.appear) / 0.3)); const r = 46 * pop;
+    const [sx, sy] = toS(st.x, st.y); const pop = outBack(clamp((t - st.appear) / 0.35));
     const active = t < st.kick + 0.25;
-    const fade = active ? 1 : clamp(1 - (t - st.kick - 0.25) / 0.7);
-    if (fade > 0) els.push(<g key={'s' + i} transform={`translate(${sx} ${sy})`} opacity={fade}>
-      <ellipse cx={0} cy={r + 8} rx={r * 0.9} ry={r * 0.25} fill="rgba(0,0,0,.45)" />
-      <circle r={r + 10} fill="none" stroke={YEL} strokeWidth={4} opacity={active ? 0.7 + 0.3 * Math.sin(t * 8) : 0} />
-      <circle r={r} fill="#0b0f1c" stroke="#000" strokeWidth={3} />
-      <circle r={r} fill="url(#shg)" />
-      <ellipse cx={-r * 0.3} cy={-r * 0.15} rx={r * 0.13} ry={r * 0.17} fill="#fff" /><ellipse cx={r * 0.3} cy={-r * 0.15} rx={r * 0.13} ry={r * 0.17} fill="#fff" />
-      <circle cx={-r * 0.27} cy={-r * 0.12} r={r * 0.06} fill="#000" /><circle cx={r * 0.33} cy={-r * 0.12} r={r * 0.06} fill="#000" />
-      <g transform={`translate(0 ${r + 34})`} opacity={pop}>
-        <rect x={-120} y={-24} width={240} height={46} rx={14} fill={INK} stroke="#fff" strokeWidth={3} />
-        <text y={9} textAnchor="middle" fontFamily={F1} fontSize={26} fill="#fff">{st.label}</text></g>
+    const fade = active ? 1 : clamp(1 - (t - st.kick - 0.25) / 0.6);
+    const cc = col(st.c); const nm_ = String(st.label).split(' · ')[0]; const stars = parseInt(String(st.label).split(' · ')[1] || '0');
+    if (fade > 0) spots.push(<circle key={'sp' + i} cx={sx} cy={sy} r={230 * pop} fill={`url(#spot${i})`} opacity={fade * (0.75 + 0.25 * Math.sin(t * 5))} />);
+    // pierna: dos toques suaves y la patada final
+    let leg = 0;
+    if (t >= st.arrive && t < st.kick) {const u = (t - st.arrive) / Math.max(0.01, st.kick - st.arrive); leg = Math.max(0, Math.sin(u * Math.PI * 2 * 2)) * 28;}
+    if (t >= st.kick - 0.12 && t < st.kick + 0.18) {const u = (t - st.kick + 0.12) / 0.3; leg = Math.sin(u * Math.PI) * 75;}
+    const sc = 2.2 * pop; const bob = Math.sin(t * 7 + i) * 3;
+    if (fade > 0) els.push(<g key={'s' + i} transform={`translate(${sx} ${sy + bob}) scale(${sc})`} opacity={fade}>
+      <ellipse cx={0} cy={46} rx={34} ry={9} fill="rgba(0,0,0,.5)" />
+      <g stroke={cc} strokeWidth={4} strokeLinecap="round" fill="none" opacity={0.95}>
+        <line x1={-6} y1={8} x2={-14} y2={44} />
+        <line x1={6} y1={8} x2={6 + Math.sin(leg * Math.PI / 180) * 38} y2={8 + Math.cos(leg * Math.PI / 180) * 36} />
+      </g>
+      <g stroke="#05070d" strokeWidth={10} strokeLinecap="round" fill="none">
+        <line x1={-6} y1={8} x2={-14} y2={44} />
+        <line x1={6} y1={8} x2={6 + Math.sin(leg * Math.PI / 180) * 38} y2={8 + Math.cos(leg * Math.PI / 180) * 36} />
+        <line x1={-12} y1={-26} x2={-30} y2={-2 - leg * 0.15} /><line x1={12} y1={-26} x2={30} y2={-8 + leg * 0.1} />
+      </g>
+      <path d="M -15 -34 Q 0 -40 15 -34 L 11 10 L -11 10 Z" fill="#05070d" stroke={cc} strokeWidth={3} />
+      <circle cx={0} cy={-50} r={13} fill="#05070d" stroke={cc} strokeWidth={3} />
+      <g transform="translate(0 -96)" opacity={pop}>
+        <rect x={-118} y={-26} width={236} height={50} rx={16} fill={INK} stroke="#fff" strokeWidth={3} />
+        <circle cx={-90} cy={-1} r={17} fill="#fff" /><image href={fu(st.c)} x={-105} y={-16} width={30} height={30} clipPath="url(#cpf2)" preserveAspectRatio="xMidYMid slice" />
+        <text x={14} y={-3} textAnchor="middle" fontFamily={F1} fontSize={24} fill="#fff">{nm_}</text>
+        <text x={14} y={18} textAnchor="middle" fontSize={15} fill={YEL}>{'★'.repeat(stars)}</text></g>
     </g>);
-    // dos toques
+    // dos toques: el balón sube del pie y vuelve
     if (t >= st.arrive && t < st.kick) {
-      const u = (t - st.arrive) / Math.max(0.01, st.kick - st.arrive); const z = Math.abs(Math.sin(u * Math.PI * 2)) * 70;
-      ball = [sx + r * 0.6, sy - r * 0.2 - z, z];
+      const u = (t - st.arrive) / Math.max(0.01, st.kick - st.arrive); const z = Math.abs(Math.sin(u * Math.PI * 2)) * 62 * sc;
+      ball = [sx + 22 * sc, sy + 30 * sc - z, z];
     }
-    // vuelo hasta la siguiente sombra
     const nx = stops[i + 1];
     if (nx && t >= st.kick && t < nx.arrive) {
       const u = (t - st.kick) / (nx.arrive - st.kick); const e = ease(u);
       const [ax, ay] = toS(st.x, st.y); const [bx2, by2] = toS(nx.x, nx.y);
-      const h = Math.sin(u * Math.PI) * Math.min(260, Math.hypot(bx2 - ax, by2 - ay) * 0.45);
-      ball = [ax + (bx2 - ax) * e, ay + (by2 - ay) * e - h, h];
+      const h = Math.sin(u * Math.PI) * Math.min(300, Math.hypot(bx2 - ax, by2 - ay) * 0.5);
+      ball = [ax + 22 + (bx2 - ax) * e, ay + 30 + (by2 - ay) * e - h, h];
     }
   });
-  if (!ball && stops.length) {const last = stops[stops.length - 1]; if (t >= last.kick) {const [lx, ly] = toS(last.x, last.y); ball = [lx, ly - 60 - (t - last.kick) * 900, 200];}}
+  if (!ball && stops.length) {const last = stops[stops.length - 1]; if (t >= last.kick) {const [lx, ly] = toS(last.x, last.y); ball = [lx + 22, ly + 30 - (t - last.kick) * 1100, 260];}}
   const trail: JSX.Element[] = [];
+  if (ball && ball[2] > 20) for (let q = 1; q <= 5; q++) trail.push(<circle key={'tr' + q} cx={ball[0] - 0} cy={ball[1] + q * 0} r={12 - q * 1.6} fill="#fff" opacity={0} />);
+  const ttl = (I.title as any[])[0]; const tu = ttl ? (t - ttl.t) : -1;
   return <AbsoluteFill>
     <MapCanvas t={t} />
-    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 40%, rgba(0,10,30,.55) 100%)'}} />
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 30%, rgba(0,10,30,.7) 100%)'}} />
     <svg width={W} height={H} style={{position: 'absolute'}}>
-      <defs><radialGradient id="shg" cx="35%" cy="30%"><stop offset="0" stopColor="rgba(255,255,255,.25)" /><stop offset="1" stopColor="rgba(255,255,255,0)" /></radialGradient></defs>
-      {els}{trail}
+      <defs><radialGradient id="shg" cx="35%" cy="30%"><stop offset="0" stopColor="rgba(255,255,255,.25)" /><stop offset="1" stopColor="rgba(255,255,255,0)" /></radialGradient>
+        <clipPath id="cpf2"><circle cx={-90} cy={-1} r={15} /></clipPath>
+        {stops.map((st: any, i: number) => <radialGradient key={i} id={`spot${i}`}><stop offset="0" stopColor="rgba(255,244,200,.55)" /><stop offset=".45" stopColor={col(st.c) + '55'} /><stop offset="1" stopColor="rgba(0,0,0,0)" /></radialGradient>)}</defs>
+      {spots}{els}{trail}
       {ball && <g transform={`translate(${ball[0]} ${ball[1]})`}>
         <ellipse cx={0} cy={ball[2] * 0.6 + 14} rx={14} ry={5} fill="rgba(0,0,0,.35)" />
         <g transform={`rotate(${t * 720}) scale(${1 + ball[2] / 400})`}><circle r={14} fill="#fff" stroke="#111" strokeWidth={2} /><polygon points="0,-5 4.8,-1.5 3,4.2 -3,4.2 -4.8,-1.5" fill="#111" /></g></g>}
     </svg>
-    {(I.title as any[]).map((tt: any, i: number) => {const u = (t - tt.t) / tt.d; if (u < 0 || u > 1) return null;
-      return <div key={i} style={{position: 'absolute', top: 70, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: clamp(Math.min(u * 8, (1 - u) * 8))}}>
-        <div style={{...PANEL, fontFamily: F1, fontSize: 60, color: YEL, padding: '4px 34px', transform: `scale(${outBack(clamp(u * 6))})`}}>{tt.txt}</div></div>;})}
+    {ttl && tu >= 0 && tu < ttl.d && <>
+      {Object.keys(TEAMS).filter(c => (D as any).teams[c] && (D as any).teams[c].sq).map((c, k) => {const a = k * 2.4 + 0.3; const r = 120 + tu * (520 + (k % 5) * 60); const op = clamp(1.4 - tu / ttl.d * 1.4);
+        return <div key={c} style={{position: 'absolute', left: W / 2 + Math.cos(a) * r - 26, top: H / 2 + Math.sin(a) * r * 0.62 - 26, opacity: op, transform: `rotate(${tu * 200 * (k % 2 ? 1 : -1)}deg)`}}><Flag c={c} size={52} border={3} /></div>;})}
+      <div style={{position: 'absolute', top: 360, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: clamp(Math.min(tu * 6, (ttl.d - tu) * 6)), transform: `scale(${outBack(clamp(tu * 3))})`}}>
+        <div style={{fontFamily: F1, fontSize: 150, color: YEL, ...stroke(16), lineHeight: 1}}>EL MUNDIAL</div>
+        <div style={{fontFamily: F1, fontSize: 150, color: '#fff', ...stroke(16), lineHeight: 1}}>MÁS LOCO</div>
+        <div style={{...PANEL, fontFamily: F1, fontSize: 44, color: '#fff', marginTop: 18, padding: '2px 30px'}}>32 SELECCIONES · 1 COPA</div></div></>}
   </AbsoluteFill>;
 };
 
@@ -609,7 +632,7 @@ const MatchScene: React.FC<{k: string; t0: number}> = ({k, t0}) => {
   if (tense) {shx += Math.sin(t * 31) * 1.2; shy += Math.cos(t * 27) * 1.2;}
   const rip = [0, 0];
   for (const g of goals) {const u = (f - g.f) / FPS; if (u >= 0 && u < 1.2) {const s = g.side === 0 ? 1 : 0; rip[s] = Math.max(rip[s], Math.exp(-u * 3.2) * Math.cos(u * 17));}}
-  for (const p of (m.pens || []) as any[]) {const u = (f - p.f) / FPS + 0.3; if (p.ok && u >= 0 && u < 1.2) rip[1] = Math.max(rip[1], Math.exp(-u * 3.2) * Math.cos(u * 17));}
+  for (const p of (m.pens || []) as any[]) {const u = (f - (p.kf ?? p.f)) / FPS - 0.2; if (p.ok && u >= 0 && u < 1.2) rip[1] = Math.max(rip[1], Math.exp(-u * 3.2) * Math.cos(u * 17));}
   const others = ['BR', 'AR', 'MX', 'ES', 'US', 'FR', 'DE', 'GB', 'UY', 'CO'].filter(c => c !== A && c !== B);
   const fans = SEATS.map((s_, i) => s_.x < 850 ? A : B); void others;
   const danger = clamp(1 - (Math.min(Math.abs(F[IB] - X0), Math.abs(F[IB] - X1)) - 150) / 400);
@@ -900,15 +923,16 @@ const MatchScene: React.FC<{k: string; t0: number}> = ({k, t0}) => {
       <div style={{display: 'inline-block', fontFamily: ANTON, fontSize: 40, color: INK, background: YEL, borderRadius: 12, padding: '4px 22px', border: '3px solid #fff'}}>{nm(A).toUpperCase()} {sA} - {sB} {nm(B).toUpperCase()}</div></div>);}
   let penHud = null;
   if (ph === 6 || (ph === 4 && pens.length)) {
-    const done = pens.filter(p => p.f <= f);
+    const done = pens.filter(p => (p.kf ?? p.f) + 7 <= f);
     const row = (side: number) => {const arr = pens.filter(p => p.side === side); const n = Math.max(5, arr.length);
       return <div style={{display: 'flex', alignItems: 'center', gap: 10}}><Flag c={side === 0 ? A : B} size={44} border={2} />
-        {Array.from({length: n}).map((_, q) => {const p = arr[q]; const sh = p && p.f <= f;
+        {Array.from({length: n}).map((_, q) => {const p = arr[q]; const sh = p && (p.kf ?? p.f) + 7 <= f;
           return <div key={q} style={{width: 34, height: 34, borderRadius: 17, border: '3px solid #fff', background: !sh ? 'rgba(255,255,255,.15)' : p.ok ? '#2fbf63' : '#e63946', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: ANTON, fontSize: 22, color: '#fff'}}>{sh ? (p.ok ? '✓' : '✕') : ''}</div>;})}</div>;};
     penHud = <div style={{position: 'absolute', top: 120, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
       <div style={{...PANEL, padding: '12px 24px', display: 'flex', flexDirection: 'column', gap: 10}}>{row(0)}{row(1)}</div></div>;
     const last = done[done.length - 1];
-    if (last && (f - last.f) / FPS < 1.1 && ph === 6) banners.push(<React.Fragment key={'pr' + last.f}>{pill(last.ok ? '¡GOL!' : '¡PARADA!', last.ok ? '#2fbf63' : '#e63946', '#fff', (f - last.f) / FPS / 1.1, 330)}</React.Fragment>);
+    {const pk_ = (m.pens as any[]).filter((p: any) => (p.kf ?? p.f) + 7 <= f).slice(-1)[0]; const u_ = pk_ ? (f - (pk_.kf ?? pk_.f) - 7) / FPS : 9;
+    if (pk_ && u_ < 1.3 && ph === 6) banners.push(<React.Fragment key={'pr' + pk_.f}>{pill(pk_.ok ? '¡GOL!' : pk_.how === 'wide' ? '¡FUERA!' : '¡PARADA!', pk_.ok ? '#2fbf63' : '#e63946', '#fff', u_ / 1.3, 330)}</React.Fragment>);}
   }
   // final del partido
   let post = null; let confetti = null;
