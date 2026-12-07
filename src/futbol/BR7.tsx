@@ -502,7 +502,7 @@ const Bracket: React.FC<{stage: number}> = ({stage}) => {
 const X0 = 100, X1 = 1600, Y0 = 220, Y1 = 960, YM = 590, GH = 72, R = 22, RB = 9;
 const IP = 0, IH = 44, IB = 66, IC = 70, IM = 73, ISA = 74, ISB = 75, IPH = 76, ISL = 77, ICUT = 78, IDN = 79, ICAR = 80;
 const DORSAL = [1, 2, 4, 5, 3, 8, 6, 10, 7, 9, 11];
-const SEATS = Array.from({length: 26}, (_, i) => ({x: 440 + (i % 13) * 68 + (i < 13 ? 0 : 34), y: i < 13 ? 70 : 140}));
+const SEATS = Array.from({length: 66}, (_, i) => ({x: 140 + (i % 22) * 68 + (Math.floor(i / 22) % 2 ? 34 : 0), y: 40 + Math.floor(i / 22) * 58}));
 const rnd = (s: number) => {const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x);};
 const Goals: React.FC<{rip: number[]}> = ({rip}) => {
   const goal = (gx: number, s: number, r: number) => {
@@ -533,12 +533,14 @@ const Face: React.FC<{r: number; mood: string; t: number}> = ({r, mood, t}) => {
     {mood === 'sad' && <path d={`M ${r * 0.42} ${-r * 0.05} q ${r * 0.08} ${r * 0.16} 0 ${r * 0.2} q ${-r * 0.08} ${-r * 0.04} 0 ${-r * 0.2}`} fill="#7fd0ff" />}
   </g>;
 };
-const Token: React.FC<{c: string; i: number; head: number; carrier: boolean; kick: number; kang: number; dorsal: number; down: boolean; booked: string; fresh: number; t: number; lose: boolean}> =
-  ({c, i, head, carrier, kick, kang, dorsal, down, booked, fresh, t, lose}) => {
+const Token: React.FC<{c: string; i: number; head: number; carrier: boolean; kick: number; kang: number; dorsal: number; down: boolean; booked: string; fresh: number; t: number; lose: boolean; star?: boolean}> =
+  ({c, i, head, carrier, kick, kang, dorsal, down, booked, fresh, t, lose, star}) => {
   const gk = i % 11 === 0; const ring = gk ? '#ffb300' : col(c); const rd = dark(ring, 0.4);
   const light = ring.toLowerCase() === '#f2f2f2' || ring.toLowerCase() === '#ffffff';
   const kx = Math.cos(kang) * 4 * kick, ky = Math.sin(kang) * 4 * kick;
   const body = <>
+    {star && <g><circle r={R + 15 + 2 * Math.sin(t * 6)} fill="rgba(255,210,63,.28)" /><circle r={R + 10} fill="none" stroke="#ffd23f" strokeWidth={3} strokeDasharray="6 7" transform={`rotate(${t * 90})`} />
+      {[0, 1, 2].map(q => {const a = t * 2.2 + q * 2.09; return <path key={q} transform={`translate(${Math.cos(a) * (R + 13)} ${Math.sin(a) * (R + 13)}) scale(.55)`} d="M0 -9 L2.6 -2.6 L9 0 L2.6 2.6 L0 9 L-2.6 2.6 L-9 0 L-2.6 -2.6 Z" fill="#fff6c2" />;})}</g>}
     {carrier && <circle r={R + 9} fill="none" stroke="rgba(255,255,255,.75)" strokeWidth={2.5} />}
     {fresh > 0 && <circle r={R + 8 + 4 * Math.sin(t * 9)} fill="none" stroke="#3ddc84" strokeWidth={3} opacity={fresh} />}
     {kick > 0.02 && <circle r={R + 4 + 14 * (1 - kick)} fill="none" stroke="white" strokeWidth={3.5 * kick} opacity={kick} />}
@@ -587,6 +589,9 @@ const MatchScene: React.FC<{k: string; t0: number}> = ({k, t0}) => {
   const firstPost = FR.findIndex(x => x[IPH] === 4);
   const winSide = m.win === A ? 0 : 1;
   // ---- estado derivado ----
+  const subbed = (i: number) => (m.subs as any[]).some((s: any) => s.i === i && s.f <= f);
+  const pname = (i: number) => {const sq = i < 11 ? m.sqA : m.sqB; return subbed(i) || !sq ? '#' + dorsalOf(i) : sq[i % 11];};
+  const isStar = (i: number) => {const st = i < 11 ? m.starA : m.starB; return st !== undefined && !subbed(i) && st === i % 11;};
   const dorsalOf = (i: number) => {let d = DORSAL[i % 11]; for (const s of m.subs as any[]) if (s.i === i && s.f <= f) d = s.inn; return d;};
   const freshOf = (i: number) => {for (const s of m.subs as any[]) if (s.i === i && f >= s.f) {const nextG = realGoals.find(g => g.f > s.f); const end = nextG ? nextG.f + 60 : s.f + 400; if (f < end) return 0.9;} return 0;};
   const bookedOf = (i: number) => {let b = ''; for (const x of m.fouls as any[]) if (x.by === i && x.f + 40 <= f) b = x.kind === 'r' ? 'r' : (x.kind === 'y' ? 'y' : b); return b;};
@@ -606,7 +611,7 @@ const MatchScene: React.FC<{k: string; t0: number}> = ({k, t0}) => {
   for (const g of goals) {const u = (f - g.f) / FPS; if (u >= 0 && u < 1.2) {const s = g.side === 0 ? 1 : 0; rip[s] = Math.max(rip[s], Math.exp(-u * 3.2) * Math.cos(u * 17));}}
   for (const p of (m.pens || []) as any[]) {const u = (f - p.f) / FPS + 0.3; if (p.ok && u >= 0 && u < 1.2) rip[1] = Math.max(rip[1], Math.exp(-u * 3.2) * Math.cos(u * 17));}
   const others = ['BR', 'AR', 'MX', 'ES', 'US', 'FR', 'DE', 'GB', 'UY', 'CO'].filter(c => c !== A && c !== B);
-  const fans = SEATS.map((_, i) => (i % 13 === 6 && i < 13) ? '' : i % 5 === 4 ? others[i % others.length] : (i % 2 === 0 ? A : B));
+  const fans = SEATS.map((s_, i) => s_.x < 850 ? A : B); void others;
   const danger = clamp(1 - (Math.min(Math.abs(F[IB] - X0), Math.abs(F[IB] - X1)) - 150) / 400);
   const atk = Math.abs(F[IB] - X1) < Math.abs(F[IB] - X0) ? A : B;
   const wavePos = big && (ph === 1 || ph === 3) ? ((t % 9) / 2.2) : -9;
@@ -662,6 +667,7 @@ const MatchScene: React.FC<{k: string; t0: number}> = ({k, t0}) => {
       <Goals rip={replay ? [0, 0] : rip} />
       {[[X0, Y0], [X1, Y0], [X0, Y1], [X1, Y1]].map(([x, y], i) => <g key={'cf' + i} transform={`translate(${x} ${y})`}>
         <line x1={0} y1={0} x2={0} y2={-30} stroke="#fff" strokeWidth={2.5} /><path d={`M 0 -30 L ${16 + Math.sin(t * 6 + i) * 3} -24 L 0 -18 Z`} fill={YEL} stroke="#000" strokeWidth={0.8} /></g>)}
+      {!replay && <g opacity={0.55}><rect x={X0} y={8} width={750} height={176} rx={18} fill={col(A)} /><rect x={850} y={8} width={750} height={176} rx={18} fill={col(B)} /><rect x={X0} y={8} width={1500} height={176} rx={18} fill="url(#standShade)" /></g>}
       {!replay && fans.map((c, i) => c ? <g key={i} transform={`translate(${SEATS[i].x} ${SEATS[i].y - 8 + fanY(c, i)})`}>
         <ellipse cx={0} cy={26 - fanY(c, i)} rx={16} ry={5} fill="rgba(0,0,0,.35)" />
         <image href={fu(c)} x={-19} y={-19} width={38} height={38} clipPath="url(#cpf)" preserveAspectRatio="xMidYMid slice" />
@@ -687,9 +693,9 @@ const MatchScene: React.FC<{k: string; t0: number}> = ({k, t0}) => {
         const dv = replay ? null : (m.dives as any[]).find((d: any) => d[1] === i && f >= d[0] && f - d[0] < 22);
         if (dv) {const u = (f - dv[0]) / 22; const st = Math.sin(Math.min(1, u * 1.6) * Math.PI / 2) * (1 - Math.max(0, u - 0.7) / 0.3 * 0.6);
           return <g key={i} transform={`translate(${x} ${y}) rotate(${dv[2]}) scale(${1 + 0.45 * st} ${1 - 0.3 * st}) rotate(${-dv[2]})`}>
-            <Token c={team(i)} i={i} head={dv[2]} carrier={false} kick={0} kang={0} dorsal={dorsalOf(i)} down={false} booked={bookedOf(i)} fresh={0} t={t} lose={false} /></g>;}
+            <Token c={team(i)} i={i} head={dv[2]} carrier={false} kick={0} kang={0} dorsal={dorsalOf(i)} down={false} booked={bookedOf(i)} fresh={0} t={t} lose={false} star={isStar(i)} /></g>;}
         return <g key={i} transform={`translate(${x} ${y - (replay ? 0 : hop(i))})`}>
-          <Token c={team(i)} i={i} head={FF[IH + i]} carrier={!replay && i === carrier} kick={kk ? kk[0] : 0} kang={kk ? kk[1] : 0} dorsal={dorsalOf(i)}
+          <Token c={team(i)} i={i} head={FF[IH + i]} carrier={!replay && i === carrier} kick={kk ? kk[0] : 0} kang={kk ? kk[1] : 0} dorsal={dorsalOf(i)} star={isStar(i)}
             down={((FF[IDN] >> i) & 1) === 1} booked={bookedOf(i)} fresh={replay ? 0 : freshOf(i)} t={t} lose={!replay && lose(i)} /></g>;})}
       {trail}
       {!replay && (m.impacts as any[]).filter((d: any) => f >= d[0] && f - d[0] < 12).map((d: any) => {const u = (f - d[0]) / 12;
@@ -712,7 +718,7 @@ const MatchScene: React.FC<{k: string; t0: number}> = ({k, t0}) => {
         </g></>}
     </g>;
   };
-  const defs = <defs><clipPath id="cpi"><circle r={R - 3} /></clipPath><clipPath id="cpf"><circle r={19} /></clipPath><clipPath id="cpc"><circle r={21} /></clipPath>
+  const defs = <defs><linearGradient id="standShade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="rgba(0,0,0,.55)" /><stop offset="1" stopColor="rgba(0,0,0,.05)" /></linearGradient><clipPath id="cpi"><circle r={R - 3} /></clipPath><clipPath id="cpf"><circle r={19} /></clipPath><clipPath id="cpc"><circle r={21} /></clipPath>
     <pattern id="net" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="rgba(255,255,255,.08)" /><path d="M0 0 L8 8 M8 0 L0 8" stroke="rgba(255,255,255,.55)" strokeWidth="1" /></pattern>
     <linearGradient id="wet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="rgba(40,70,110,.35)" /><stop offset=".5" stopColor="rgba(160,200,255,.12)" /><stop offset="1" stopColor="rgba(40,70,110,.35)" /></linearGradient></defs>;
   // ---- VAR: repetición con la línea ----
@@ -770,9 +776,9 @@ const MatchScene: React.FC<{k: string; t0: number}> = ({k, t0}) => {
   const pens = (m.pens || []) as any[];
   const scoreboard = <div style={{position: 'absolute', left: 36, top: 30, display: 'flex', alignItems: 'stretch', borderRadius: 18, overflow: 'hidden', border: '4px solid #fff', boxShadow: '0 10px 0 rgba(0,0,0,.3)', transform: tense ? `translate(${Math.sin(t * 40) * 1.5}px, 0)` : undefined}}>
     <div style={{display: 'flex', alignItems: 'center', gap: 12, background: INK, padding: '8px 16px'}}>
-      <Flag c={A} size={44} border={2} /><div style={{fontFamily: ANTON, fontSize: 36, color: 'white'}}>{nm(A).slice(0, 3).toUpperCase()}</div>
+      <Flag c={A} size={44} border={2} /><div style={{fontFamily: ANTON, fontSize: 36, color: 'white'}}>{(D.teams as any)[A].code || nm(A).slice(0, 3).toUpperCase()}</div>
       <div style={{fontFamily: ANTON, fontSize: 44, color: INK, background: YEL, borderRadius: 8, padding: '0 14px', margin: '0 4px', transform: `scale(${pop})`}}>{sA} - {sB}</div>
-      <div style={{fontFamily: ANTON, fontSize: 36, color: 'white'}}>{nm(B).slice(0, 3).toUpperCase()}</div><Flag c={B} size={44} border={2} />
+      <div style={{fontFamily: ANTON, fontSize: 36, color: 'white'}}>{(D.teams as any)[B].code || nm(B).slice(0, 3).toUpperCase()}</div><Flag c={B} size={44} border={2} />
     </div>
     <div style={{fontFamily: ANTON, fontSize: 32, color: 'white', background: ph === 6 ? '#0a7a3a' : minute > 90 ? '#7b2cbf' : '#e63946', display: 'flex', alignItems: 'center', padding: '0 16px', minWidth: 90, justifyContent: 'center'}}>{ph === 6 ? 'PENALTIS' : clock}</div>
   </div>;
@@ -795,7 +801,7 @@ const MatchScene: React.FC<{k: string; t0: number}> = ({k, t0}) => {
       <Flag c={c} size={110} border={6} /><div style={{fontFamily: ANTON, fontSize: 150, color: YEL, ...stroke(14), textShadow: '0 10px 0 rgba(0,0,0,.35)'}}>¡GOOOL!</div></div>
       {!g.nul && <div style={{position: 'absolute', left: 0, bottom: 150, display: 'flex', alignItems: 'stretch', transform: `translateX(${(1 - ease(clamp(u / 0.15))) * -900}px)`, opacity: clamp(Math.min(o, (f - g.f) / FPS / 0.1))}}>
         <div style={{background: col(c), width: 26}} /><div style={{background: INK, padding: '12px 30px', display: 'flex', alignItems: 'center', gap: 18}}>
-          <Flag c={c} size={60} border={3} /><div style={{fontFamily: ANTON, fontSize: 50, color: 'white'}}>GOL DE {nm(c).toUpperCase()}</div><div style={{fontFamily: ANTON, fontSize: 50, color: YEL}}>{g.m}'</div>
+          <Flag c={c} size={60} border={3} /><div style={{fontFamily: ANTON, fontSize: 50, color: 'white'}}>GOL DE {pname(g.pl).toUpperCase()}</div><div style={{fontFamily: ANTON, fontSize: 50, color: YEL}}>{g.m}'</div>
           <div style={{fontFamily: ANTON, fontSize: 34, color: INK, background: '#fff', borderRadius: 10, padding: '0 12px'}}>#{dorsalOf(g.pl)}</div></div></div>}</>;
   }}
   // cámara del míster tras un gol
@@ -840,7 +846,7 @@ const MatchScene: React.FC<{k: string; t0: number}> = ({k, t0}) => {
         <div style={{display: 'flex', alignItems: 'center', gap: 22, ...PANEL, padding: '12px 30px', transform: `scale(${outBack(clamp(cu / 0.1))})`}}>
           <div style={{width: 80, height: 112, borderRadius: 10, background: red ? '#e63946' : '#ffd23f', border: '4px solid #fff', transform: `rotate(${-10 + 6 * Math.sin(cu * 20)}deg)`, boxShadow: '0 6px 0 rgba(0,0,0,.3)'}} />
           <div><div style={{fontFamily: ANTON, fontSize: 64, color: red ? '#ff6b6b' : YEL, lineHeight: 1}}>{red ? '¡ROJA DIRECTA!' : 'AMARILLA'}</div>
-            <div style={{display: 'flex', alignItems: 'center', gap: 12, marginTop: 6}}><Flag c={c} size={46} border={3} /><div style={{fontFamily: ANTON, fontSize: 36, color: '#fff'}}>{nm(c).toUpperCase()} · #{dorsalOf(x.by)}</div></div>
+            <div style={{display: 'flex', alignItems: 'center', gap: 12, marginTop: 6}}><Flag c={c} size={46} border={3} /><div style={{fontFamily: ANTON, fontSize: 36, color: '#fff'}}>{pname(x.by).toUpperCase()} · {(D.teams as any)[c].code || nm(c)}</div></div>
             {red && <div style={{fontFamily: F2, fontWeight: 700, fontSize: 26, color: '#fff', marginTop: 4}}>Se queda con 10</div>}</div></div></div>);
     }
     if (x.kind === 'inj') {
@@ -951,6 +957,70 @@ const Ask: React.FC = () => {
   </AbsoluteFill>;
 };
 
+
+const Scorers: React.FC<{title: string; rows: any[]}> = ({title, rows}) => {
+  const f = useCurrentFrame(); const t = f / FPS;
+  return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 35%, #3a2a05 0%, #1b1404 50%, #090600 100%)', overflow: 'hidden'}}>
+    {[0, 1, 2, 3].map(k => <div key={k} style={{position: 'absolute', left: 200 + k * 460, top: -200, width: 220, height: 1500, transformOrigin: '50% 0', transform: `rotate(${(k % 2 ? -1 : 1) * (12 + 6 * Math.sin(t * 0.9 + k))}deg)`, background: 'linear-gradient(180deg, rgba(255,214,90,.20), rgba(255,214,90,0) 75%)', filter: 'blur(10px)'}} />)}
+    <div style={{position: 'absolute', top: 50, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${outBack(clamp(t / 0.35))})`}}>
+      <div style={{fontSize: 92, lineHeight: 1}}>👟</div>
+      <div style={{fontFamily: F1, fontSize: 92, color: YEL, ...stroke(12), lineHeight: 1}}>BOTA DE ORO</div>
+      <div style={{fontFamily: F2, fontWeight: 700, fontSize: 32, color: '#fff', ...stroke(6), marginTop: 6}}>{title}</div></div>
+    <div style={{position: 'absolute', top: 330, left: 460, width: 1000}}>
+      {rows.map((r: any, i: number) => {const u = outBack(clamp((t - 0.25 - i * 0.12) / 0.3)); const first = i === 0;
+        return <div key={i} style={{display: 'flex', alignItems: 'center', height: 118, marginBottom: 14, transform: `translateX(${(1 - u) * 600}px)`, opacity: clamp(u * 2),
+          background: first ? 'linear-gradient(90deg, rgba(255,210,63,.55), rgba(20,33,61,.95) 55%)' : 'rgba(20,33,61,.92)', border: `4px solid ${first ? YEL : '#fff'}`, borderRadius: 22, boxShadow: '0 8px 0 rgba(0,0,0,.35)'}}>
+          <div style={{width: 100, textAlign: 'center', fontFamily: F1, fontSize: 58, color: first ? YEL : '#fff'}}>{i + 1}</div>
+          <Flag c={r.c} size={76} border={4} />
+          <div style={{flex: 1, paddingLeft: 26, fontFamily: F1, fontSize: 52, color: '#fff'}}>{String(r.n).toUpperCase()}</div>
+          <div style={{width: 210, textAlign: 'center', fontFamily: F1, fontSize: 60, color: YEL}}>{r.g} <span style={{fontSize: 34, color: '#fff'}}>{r.g === 1 ? 'GOL' : 'GOLES'}</span></div></div>;})}
+    </div>
+  </AbsoluteFill>;
+};
+
+const Cine: React.FC = () => {
+  const f = useCurrentFrame(); const t = f / FPS; const C = (D as any).cine; if (!C) return null;
+  const actA = t >= C.showA && t < C.showB ? 1 : 0, actB = t >= C.showB && t < C.vs ? 1 : 0, both = t >= C.vs ? 1 : 0;
+  const boomU = clamp((t - C.boom) / 0.6);
+  const zoom = 1.02 + 0.06 * Math.sin(t * 0.25) + 0.05 * boomU;
+  const shk = t > C.boom && t < C.boom + 0.5 ? Math.sin(t * 90) * 10 * (1 - (t - C.boom) / 0.5) : 0;
+  const side = (c: string, rows: any[], times: number[], show: number, left: boolean, act: number) => {
+    const u = outBack(clamp((t - show + 0.2) / 0.45)); const on = t >= show - 0.2;
+    const dim = both ? 1 : act ? 1 : (on ? 0.35 : 0.12);
+    return <div style={{position: 'absolute', top: 150, [left ? 'left' : 'right']: 70, width: 760, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: dim, transition: 'none'}}>
+      <div style={{transform: `scale(${on ? u : 0.6})`, position: 'relative'}}>
+        <div style={{position: 'absolute', inset: -40, borderRadius: '50%', background: `radial-gradient(circle, ${col(c)}aa 0%, rgba(0,0,0,0) 70%)`, filter: 'blur(6px)', opacity: 0.6 + 0.4 * Math.sin(t * 3)}} />
+        <Flag c={c} size={260} border={8} /></div>
+      <div style={{fontFamily: F1, fontSize: 86, color: '#fff', ...stroke(12), marginTop: 14}}>{nm(c).toUpperCase()}</div>
+      <div style={{marginTop: 18, width: 640}}>
+        {rows.map((r: any, i: number) => {const ru = outBack(clamp((t - (times[i] ?? 999)) / 0.35));
+          return <div key={i} style={{display: 'flex', alignItems: 'center', height: 74, marginBottom: 10, opacity: clamp(ru * 2), transform: `translateX(${(1 - ru) * (left ? -300 : 300)}px)`,
+            ...PANEL, borderRadius: 16, padding: '0 18px'}}>
+            <div style={{width: 170, fontFamily: F1, fontSize: 30, color: YEL}}>{r.st}</div>
+            <Flag c={r.riv} size={50} border={3} />
+            <div style={{flex: 1, paddingLeft: 14, fontFamily: F1, fontSize: nm(r.riv).length > 9 ? 27 : 34, color: '#fff', whiteSpace: 'nowrap'}}>{nm(r.riv).toUpperCase()}</div>
+            <div style={{fontFamily: F1, fontSize: 36, color: '#fff'}}>{r.s}</div></div>;})}
+      </div></div>;
+  };
+  return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 30%, #1d2b4f 0%, #0b1226 55%, #03050c 100%)', overflow: 'hidden'}}>
+    <AbsoluteFill style={{transform: `translate(${shk}px, 0) scale(${zoom})`}}>
+      {[0, 1, 2, 3, 4, 5].map(k => <div key={k} style={{position: 'absolute', left: 80 + k * 330, top: -250, width: 200, height: 1600, transformOrigin: '50% 0', transform: `rotate(${(k % 2 ? -1 : 1) * (10 + 7 * Math.sin(t * 0.7 + k))}deg)`, background: 'linear-gradient(180deg, rgba(220,235,255,.16), rgba(220,235,255,0) 75%)', filter: 'blur(12px)'}} />)}
+      {Array.from({length: 40}, (_, k) => {const x = (k * 197) % 1920, y = 1080 - ((t * (30 + (k % 7) * 9) + k * 61) % 1180); return <div key={k} style={{position: 'absolute', left: x, top: y, width: 4 + (k % 3) * 2, height: 4 + (k % 3) * 2, borderRadius: '50%', background: 'rgba(255,230,150,.6)'}} />;})}
+      {side(C.A, C.pathA, C.rowsA, C.showA, true, actA)}
+      {side(C.B, C.pathB, C.rowsB, C.showB, false, actB)}
+      <div style={{position: 'absolute', left: 960 - 140, top: 330 - 60 * both, width: 280, display: 'flex', justifyContent: 'center', opacity: 0.35 + 0.65 * both, transform: `scale(${1 + 0.25 * both})`}}>
+        <img src={staticFile('hw/icons/trophy-cup.svg')} style={{width: 220, filter: `drop-shadow(0 0 ${30 + 20 * Math.sin(t * 4)}px rgba(255,210,63,.9)) sepia(1) saturate(6) hue-rotate(5deg) brightness(1.15)`}} /></div>
+      {both > 0 && <div style={{position: 'absolute', left: 0, right: 0, top: 640, display: 'flex', justifyContent: 'center', transform: `scale(${outBack(clamp((t - C.vs) / 0.4)) * (1 + 0.15 * boomU)})`}}>
+        <div style={{fontFamily: F1, fontSize: 150, color: YEL, ...stroke(16)}}>VS</div></div>}
+      {t >= C.boom && <div style={{position: 'absolute', left: 0, right: 0, top: 830, display: 'flex', justifyContent: 'center', transform: `scale(${outBack(boomU)})`}}>
+        <div style={{...PANEL, fontFamily: F1, fontSize: 70, color: '#fff', padding: '4px 40px'}}>LA GRAN FINAL</div></div>}
+    </AbsoluteFill>
+    {t < C.showA && <div style={{position: 'absolute', top: 60, left: 0, right: 0, textAlign: 'center', fontFamily: F1, fontSize: 64, color: '#fff', ...stroke(10), opacity: clamp(t / 0.5) * clamp((C.showA - t) / 0.3)}}>EL CAMINO A LA FINAL</div>}
+    <AbsoluteFill style={{background: '#fff', opacity: t > C.boom ? clamp(1 - (t - C.boom) / 0.35) * 0.85 : 0}} />
+    <AbsoluteFill style={{boxShadow: 'inset 0 0 260px rgba(0,0,0,.85)'}} />
+  </AbsoluteFill>;
+};
+
 export const br7Frames = () => D.total as number;
 export const BR7: React.FC = () => {
   const f = useCurrentFrame(); const t = f / FPS;
@@ -963,6 +1033,8 @@ export const BR7: React.FC = () => {
       else if (s.kind === 'intro') el = <IntroShadows t0={s.t0} />;
       else if (s.kind === 'table') el = <GroupTable g={s.g} mode={s.mode} note={s.note} />;
       else if (s.kind === 'ask') el = <Ask />;
+      else if (s.kind === 'scorers') el = <Scorers title={s.title} rows={s.rows} />;
+      else if (s.kind === 'cine') el = <Cine />;
       return <Sequence key={i} from={s.f0} durationInFrames={s.nf}>{el}</Sequence>;
     })}
     {(D.scenes as any[]).some(s => s.kind === 'ask' && f >= s.f0) ? null : <Captions t={t} />}
