@@ -171,13 +171,13 @@ const MapCanvas: React.FC<{t: number}> = ({t}) => {
         ctx.globalAlpha = a; ctx.lineWidth = 4 / s; ctx.strokeStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 14; ctx.stroke(PATHS[hk]); ctx.restore();
         const [sx, sy] = toS(G[hk].c[0], G[hk].c[1]);
         const pop = outBack((t - du.t0 - 0.1 * j) / 0.35); if (pop <= 0) return;
-        const r = clamp(G[hk].r * s * 0.55, 40, 92) * pop;
+        const r = clamp(G[hk].r * s * 0.55, 40, 92) * pop; if (r < 9) return;
         let mood: any = 'angry';
         if (du.res && t >= du.res) mood = c === du.win ? 'happy' : 'sad';
         ctx.save(); ctx.globalAlpha = a;
         // bola con la bandera
         ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowOffsetY = 7; ctx.shadowBlur = 0; ctx.fillStyle = '#fff'; ctx.fill(); ctx.shadowColor = 'transparent';
-        ctx.save(); ctx.beginPath(); ctx.arc(sx, sy, r - 5, 0, Math.PI * 2); ctx.clip(); const fl = FLAG[c]; if (fl) ctx.drawImage(fl, sx - (r - 5) * 1.33, sy - (r - 5), (r - 5) * 2.66, (r - 5) * 2); ctx.restore();
+        ctx.save(); ctx.beginPath(); ctx.arc(sx, sy, Math.max(1, r - 5), 0, Math.PI * 2); ctx.clip(); const fl = FLAG[c]; if (fl) ctx.drawImage(fl, sx - (r - 5) * 1.33, sy - (r - 5), (r - 5) * 2.66, (r - 5) * 2); ctx.restore();
         drawFace(ctx, sx, sy + r * 0.05, r * 0.62, mood, 0, t, j * 7 + 3);
         // etiqueta
         ctx.font = `${Math.round(30 * pop)}px Lilita`; const txt = nm(c).toUpperCase(); const tw = ctx.measureText(txt).width;
