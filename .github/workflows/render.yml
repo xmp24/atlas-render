@@ -28,6 +28,9 @@ on:
       start:
         description: Primer fotograma (para renderizar solo un tramo)
         default: '0'
+      key:
+        description: Clave pública con la que se cifran los segmentos
+        default: 'render_pub.pem'
 
 permissions:
   contents: write
@@ -114,7 +117,7 @@ jobs:
           [ "$n" = "$(( E - S + 1 ))" ] || { echo "::error::el tramo tiene $n fotogramas"; exit 1; }
           # cifrado: solo quien tiene la clave privada puede abrir el vídeo
           openssl rand -hex 32 > k.txt
-          openssl pkeyutl -encrypt -pubin -inkey render_pub.pem -in k.txt -out k.enc
+          openssl pkeyutl -encrypt -pubin -inkey "${{ inputs.key || 'render_pub.pem' }}" -in k.txt -out k.enc
           openssl enc -aes-256-cbc -pbkdf2 -pass file:k.txt -in seg.mp4 -out seg.bin
           rm -f k.txt seg.mp4
           mkdir -p out/seg-$I && mv seg.bin k.enc out/seg-$I/ && echo "$S $E" > out/seg-$I/range.txt
