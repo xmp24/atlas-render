@@ -277,7 +277,7 @@ const LigaCard: React.FC<{c: any; t: number}> = ({c, t}) => {
 };
 const RulesScene: React.FC<{steps: any[]}> = ({steps}) => {
   const f = useCurrentFrame(); const t = f / FPS;
-  const cur = [...steps].reverse().find((s: any) => t >= s.t) || steps[0]; const lt = t - cur.t; const u = outBack(clamp(lt / 0.35));
+  const cur = [...steps].reverse().find((s: any) => t >= s.t) || steps[0]; const lt = Math.max(0, t - cur.t); const u = outBack(clamp(lt / 0.35));
   const TT = D.liga.teams as string[];
   let body: JSX.Element | null = null;
   if (cur.k === 'rr') {
@@ -1076,13 +1076,13 @@ const MatchScene: React.FC<{k: string; t0: number}> = ({k, t0}) => {
     post = <div style={{position: 'absolute', top: 320, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${u})`}}>
       <div style={{fontFamily: ANTON, fontSize: 64, color: 'white', ...stroke(10)}}>FINAL DEL PARTIDO</div>
       <div style={{display: 'flex', alignItems: 'center', gap: 30}}>
-        <Flag c={A} size={120} border={6} style={{filter: Wn === A ? 'none' : 'grayscale(1) brightness(.7)'}} />
+        <Flag c={A} size={120} border={6} style={{filter: !Wn || Wn === A ? 'none' : 'grayscale(1) brightness(.7)'}} />
         <div style={{fontFamily: ANTON, fontSize: 150, color: YEL, ...stroke(14), textShadow: '0 10px 0 rgba(0,0,0,.35)'}}>{sA} - {sB}</div>
-        <Flag c={B} size={120} border={6} style={{filter: Wn === B ? 'none' : 'grayscale(1) brightness(.7)'}} /></div>
+        <Flag c={B} size={120} border={6} style={{filter: !Wn || Wn === B ? 'none' : 'grayscale(1) brightness(.7)'}} /></div>
       {pr && <div style={{fontFamily: ANTON, fontSize: 44, color: INK, background: YEL, borderRadius: 12, padding: '0 20px', border: '3px solid #fff'}}>PENALTIS {pr[0]} - {pr[1]}</div>}
-      <div style={{fontFamily: ANTON, fontSize: 46, color: '#fff', background: col(Wn), border: '4px solid #fff', borderRadius: 14, padding: '0 22px', marginTop: 10, ...stroke(6)}}>¡PASA {nm(Wn).toUpperCase()}!</div></div>;
+      <div style={{fontFamily: ANTON, fontSize: 46, color: '#fff', background: Wn ? col(Wn) : '#6b7a99', border: '4px solid #fff', borderRadius: 14, padding: '0 22px', marginTop: 10, ...stroke(6)}}>{Wn ? `¡GANA ${nm(Wn).toUpperCase()}!` : '¡EMPATE!'}</div></div>;
     const conf = Array.from({length: 70}, (_, i) => {const x = (i * 271) % 1920 + Math.sin(t4 * 3 + i) * 30, y = ((t4 * (220 + (i * 37) % 200) + i * 53) % 1200) - 120;
-      return <rect key={i} x={x} y={y} width={13} height={8} fill={[col(Wn), YEL, '#fff'][i % 3]} transform={`rotate(${i * 40 + t4 * 200} ${x} ${y})`} />;});
+      return <rect key={i} x={x} y={y} width={13} height={8} fill={[Wn ? col(Wn) : '#9fb4dd', YEL, '#fff'][i % 3]} transform={`rotate(${i * 40 + t4 * 200} ${x} ${y})`} />;});
     confetti = <svg width={1920} height={1080} style={{position: 'absolute'}}>{conf}</svg>;
   }
   // salida al campo / himnos
