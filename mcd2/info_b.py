@@ -59,8 +59,17 @@ V3 = {
    hs='#bigmac #mcdonalds #mapas #paises #curiosidades #ElMapaCurioso',
    tags='big mac, índice big mac, precio big mac, cuánto cuesta un big mac, big mac en cada país, horas de trabajo big mac, sueldo mínimo, mcdonalds, países sin mcdonalds, big mac argentina, big mac venezuela, big mac suiza, big mac líbano, precios en el mundo, mapa del mundo, mapas curiosos, curiosidades del mundo, 197 países, countryballs, el mapa curioso'),
 }
+V4 = {
+ 'pen': dict(ch='El Mapa Curioso', folder='La pena maxima en cada pais', name='LA PENA MÁXIMA EN CADA PAÍS', hook='La pena máxima en cada país',
+   t=['La PENA MÁXIMA en cada país del mundo (los 197)', 'En Noruega 21 AÑOS… en Arabia Saudí te DECAPITAN: la pena máxima en cada país', 'Estos 33 países todavía EJECUTAN: la pena máxima en cada país'],
+   th=['miniatura-1 (Noruega 21 años vs Arabia Saudí)', 'miniatura-4 (21 años por el peor atentado)', 'miniatura-2 (MUERTE en 33 países)'],
+   d='En Noruega, por el peor atentado de su historia, la pena máxima fue de 21 años. En Arabia Saudí todavía decapitan con espada. Y en el Vaticano ni siquiera existe la cadena perpetua. Recorremos los 197 países, uno por uno: dónde el máximo son unos pocos años, dónde hay cadena perpetua, dónde existe la pena de muerte pero no se usa… y dónde todavía se ejecuta, y cómo.\n\n¿Te parece justa la pena de tu país? ¡Déjalo en los comentarios!\n\nVídeo informativo basado en datos públicos; no muestra imágenes de ejecuciones.',
+   src='Pena de muerte: informes anuales de Amnistía Internacional y Wikipedia (Capital punishment by country), con el año de la última ejecución conocida. Rojo = ejecuciones en los últimos 10 años; naranja = existe en la ley pero sin ejecuciones en más de 10 años. Cadena perpetua y máximos de años: códigos penales de cada país y Wikipedia (Life imprisonment). Situación a diciembre de 2026.',
+   hs='#penademuerte #cadenaperpetua #mapas #paises #curiosidades #ElMapaCurioso',
+   tags='pena máxima en cada país, pena de muerte en el mundo, países con pena de muerte, cadena perpetua, países sin cadena perpetua, noruega 21 años, arabia saudí decapitación, prisión permanente revisable, pena de muerte estados unidos, china ejecuciones, corea del norte, vaticano, leyes del mundo, mapa del mundo, mapas curiosos, curiosidades del mundo, 197 países, countryballs, el mapa curioso'),
+}
 import sys
-VV = V3 if 'd' in sys.argv else V2 if 'c' in sys.argv else V
+VV = V4 if 'e' in sys.argv else V3 if 'd' in sys.argv else V2 if 'c' in sys.argv else V
 for k, v in VV.items():
     T = json.load(open(R + f'src/num/{k}.json')); C = {c['c']: c for c in T['C']}
     S = json.load(open(R + f'mcd2/{k}_script.json'))
