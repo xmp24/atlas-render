@@ -205,7 +205,7 @@ const MapScene: React.FC<{t0: number}> = ({t0}) => {
   const bump = lastE ? 1 + 0.16 * clamp(1 - (t - lastE.t) / 0.15) : 1;
   const tick = (D.tick as number[][]).find(w => t >= w[0] && t <= w[1] + 1.2);
   const cards = (D.cards as any[]).filter(c => t >= c.t && t < c.t + c.d);
-  const big = cards.some(c => c.kind === 'grid' || c.kind === 'top16' || c.kind === 'champ' || c.kind === 'title' || c.kind === 'talk');
+  const big = cards.some(c => c.kind === 'grid' || c.kind === 'top16' || c.kind === 'champ' || c.kind === 'title' || c.kind === 'talk' || c.kind === 'mres' || c.kind === 'mnews' || c.kind === 'mtable');
   const beams = [0, 1].map(s => {const ang = (s ? -1 : 1) * (18 + 10 * Math.sin(t * 0.6 + s * 2));
     return <div key={'bm' + s} style={{position: 'absolute', top: -120, [s ? 'right' : 'left']: 80, width: 260, height: 1500, transformOrigin: '50% 0', transform: `rotate(${ang}deg)`,
       background: 'linear-gradient(180deg, rgba(255,250,220,.22) 0%, rgba(255,250,220,0) 85%)', filter: 'blur(6px)'}} />;});
@@ -232,7 +232,7 @@ const MapScene: React.FC<{t0: number}> = ({t0}) => {
         </div>;
       })}
     </div>}
-    {cards.map((c, i) => D.liga && c.kind === 'talk' ? <TalkCard key={i} c={c} t={t} /> : D.liga && ['drop', 'title', 'team'].includes(c.kind) ? <LigaCard key={i} c={c} t={t} /> : <MapCard key={i} c={c} t={t} />)}
+    {cards.map((c, i) => D.liga && ['mres', 'mnews', 'mtable', 'trip'].includes(c.kind) ? <LigaMap key={i} c={c} t={t} /> : D.liga && c.kind === 'talk' ? <TalkCard key={i} c={c} t={t} /> : D.liga && ['drop', 'title', 'team'].includes(c.kind) ? <LigaCard key={i} c={c} t={t} /> : <MapCard key={i} c={c} t={t} />)}
   </AbsoluteFill>;
 };
 
@@ -373,12 +373,16 @@ const Ball: React.FC<{c: string; size: number; open: number; t: number; mood?: s
 };
 const TalkCard: React.FC<{c: any; t: number}> = ({c, t}) => {
   const lt = t - c.t; const o = clamp(Math.min(lt / 0.3, (c.d - lt) / 0.3)); const toS = toSAt(t);
-  const pos = [0, 1].map(k => {const [x, y] = toS(c.x[k], c.y[k]); return [Math.max(220, Math.min(1700, x)), Math.max(330, Math.min(760, y))];});
+  const pos = [0, 1].map(k => {const [x, y] = toS(c.x[k], c.y[k]); return [Math.max(220, Math.min(1700, x)), Math.max(c.net ? 440 : 330, Math.min(760, y))];});
   if (Math.abs(pos[0][0] - pos[1][0]) < 520) {const mid = (pos[0][0] + pos[1][0]) / 2; pos[0][0] = mid - 300; pos[1][0] = mid + 300;}
   return <AbsoluteFill style={{opacity: o, background: 'rgba(5,15,35,.25)'}}>
+    {c.net && <div style={{position: 'absolute', top: 30, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${outBack(clamp(lt / 0.35))})`}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 14, background: '#075e54', border: '4px solid #fff', borderRadius: 20, padding: '6px 28px', boxShadow: '0 6px 0 rgba(0,0,0,.3)'}}>
+        <span style={{fontSize: 46}}>📱</span><span style={{fontFamily: F1, fontSize: 46, color: '#fff'}}>PIQUE EN REDES</span>
+        <Flag c={c.A} size={46} border={3} /><span style={{fontFamily: F1, fontSize: 36, color: YEL}}>VS</span><Flag c={c.B} size={46} border={3} /></div></div>}
     {[c.A, c.B].map((q: string, k: number) => {
       const b = (c.bub as any[]).filter(x => x.c === q && t >= c.t + (x.t - c.t) && t < x.t + x.d + 0.6).slice(-1)[0];
-      const speaking = b && t < b.t + b.d; const open = speaking ? 0.3 + 0.7 * Math.abs(Math.sin(t * 14 + k)) : 0.15;
+      const speaking = b && !c.net && t < b.t + b.d; const open = speaking ? 0.3 + 0.7 * Math.abs(Math.sin(t * 14 + k)) : 0.15;
       const pop = outBack(clamp((lt - k * 0.15) / 0.35)); const [x, y] = pos[k];
       return <React.Fragment key={q}>
         <div style={{position: 'absolute', left: x - 90, top: y - 90 + (speaking ? -Math.abs(Math.sin(t * 7)) * 8 : 0), transform: `scale(${pop})`}}><Ball c={q} size={180} open={open} t={t} /></div>
@@ -388,6 +392,117 @@ const TalkCard: React.FC<{c: any; t: number}> = ({c, t}) => {
           <div style={{width: 0, height: 0, marginLeft: Math.max(40, Math.min(500, x - Math.max(30, Math.min(1890 - 560, x - 280)) - 20)), borderLeft: '22px solid transparent', borderRight: '22px solid transparent', borderTop: `30px solid ${INK}`}} /></div>}
       </React.Fragment>;})}
   </AbsoluteFill>;
+};
+
+const relax = (pts: number[][], w: number, h: number, it = 60) => {
+  const p = pts.map(q => [q[0], q[1]]);
+  for (let k = 0; k < it; k++) for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) {
+    const dx = p[j][0] - p[i][0], dy = p[j][1] - p[i][1];
+    if (Math.abs(dx) < w && Math.abs(dy) < h) {
+      const py = (h - Math.abs(dy)) / 2 + 0.5, sy = dy >= 0 ? 1 : -1; p[i][1] -= sy * py; p[j][1] += sy * py;
+      if (Math.abs(dy) < 4) {p[i][0] -= 6; p[j][0] += 6;}
+    }
+  }
+  return p.map(q => [Math.max(w / 2 + 20, Math.min(W - w / 2 - 20, q[0])), Math.max(h / 2 + 140, Math.min(H - h / 2 - 70, q[1]))]);
+};
+const LigaMap: React.FC<{c: any; t: number}> = ({c, t}) => {
+  const lt = t - c.t; const o = clamp(Math.min(lt / 0.3, (c.d - lt) / 0.3)); const toS = toSAt(t); const TM = D.teams as any;
+  if (c.kind === 'trip') {
+    const [ax, ay] = toS(c.a[0], c.a[1]), [bx, by] = toS(c.b[0], c.b[1]);
+    const mx = (ax + bx) / 2, my = Math.min(ay, by) - 120 - Math.abs(ax - bx) * 0.15;
+    const u = ease(clamp((lt - 0.15) / 1.3)); const q = (v: number, a: number, m: number, b: number) => (1 - v) * (1 - v) * a + 2 * (1 - v) * v * m + v * v * b;
+    const px = q(u, ax, mx, bx), py = q(u, ay, my, by);
+    const path = Array.from({length: 31}).map((_, i) => {const v = i / 30 * u; return `${i ? 'L' : 'M'}${q(v, ax, mx, bx).toFixed(1)},${q(v, ay, my, by).toFixed(1)}`;}).join(' ');
+    const arr = clamp((lt - 1.45) / 0.4);
+    return <AbsoluteFill style={{opacity: o}}>
+      <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
+        <path d={path} fill="none" stroke="#fff" strokeWidth={7} strokeDasharray="18 14" strokeLinecap="round" opacity={0.9} />
+        {arr > 0 && <circle cx={bx} cy={by} r={30 + 70 * arr} fill="none" stroke={YEL} strokeWidth={8} opacity={1 - arr} />}</svg>
+      <div style={{position: 'absolute', left: px - 36, top: py - 36 - Math.abs(Math.sin(u * Math.PI)) * 10, transform: `rotate(${u * 360}deg)`}}><Flag c={c.A} size={72} border={4} /></div>
+      <div style={{position: 'absolute', top: 182, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${outBack(clamp(lt / 0.35))})`}}>
+        <div style={{...PANEL, display: 'flex', alignItems: 'center', gap: 14, padding: '6px 24px', fontFamily: F1, fontSize: 36, color: '#fff'}}>
+          <span>✈️</span><Flag c={c.A} size={44} border={3} /><span>{nm(c.A).toUpperCase()}</span><span style={{color: YEL}}>VIAJA A</span><span>{nm(c.B).toUpperCase()}</span><Flag c={c.B} size={44} border={3} /></div></div>
+    </AbsoluteFill>;
+  }
+  if (c.kind === 'mres') {
+    const raw = (c.games as any[]).map(g => {const a = toS(g.a[0], g.a[1]), b = toS(g.b[0], g.b[1]); return {a, b, m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]};});
+    const pos = relax(raw.map(r => r.m), 270, 74);
+    const hb = lt >= c.tbig && lt < c.ttop + 0.3;
+    return <AbsoluteFill style={{opacity: o}}>
+      <div style={{position: 'absolute', top: 26, left: 0, right: 0, textAlign: 'center', transform: `scale(${outBack(clamp(lt / 0.3))})`}}>
+        <div style={{display: 'inline-block', ...PANEL, padding: '4px 30px'}}>
+          <div style={{fontFamily: F1, fontSize: 28, color: INK, background: YEL, borderRadius: 8, padding: '0 14px', display: 'inline-block'}}>⏪ EN EL EPISODIO ANTERIOR</div>
+          <div style={{fontFamily: F1, fontSize: 56, color: '#fff', lineHeight: 1.05}}>JORNADA {c.j}</div></div></div>
+      <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
+        {raw.map((r, i) => {const v = clamp((lt - 0.3 - i * 0.12) / 0.3); if (v <= 0) return null;
+          return <g key={i} opacity={0.75 * v * (hb && i !== c.big ? 0.15 : 1)}>{[r.a, r.b].map((p, k) => <g key={k}><line x1={pos[i][0]} y1={pos[i][1]} x2={p[0]} y2={p[1]} stroke="#fff" strokeWidth={3} strokeDasharray="8 6" />
+            <circle cx={p[0]} cy={p[1]} r={7} fill="#fff" stroke={INK} strokeWidth={3} /></g>)}</g>;})}</svg>
+      {(c.games as any[]).map((g: any, i: number) => {const v = outBack(clamp((lt - 0.3 - i * 0.12) / 0.3)); if (v <= 0) return null;
+        const wA = g.sA > g.sB, wB = g.sB > g.sA; const isB = i === c.big && hb; const dim = hb && !isB ? 0.15 : 1; const pul = isB ? 1.25 + 0.06 * Math.sin(t * 9) : 1;
+        return <div key={i} style={{position: 'absolute', left: pos[i][0] - 125, top: pos[i][1] - 32, width: 250, height: 64, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6,
+          ...PANEL, borderRadius: 16, padding: '0 10px', borderColor: isB ? YEL : '#fff', transform: `scale(${v * pul})`, opacity: dim, zIndex: isB ? 5 : 1, boxShadow: isB ? '0 0 40px rgba(255,210,63,.9)' : PANEL.boxShadow}}>
+          <Flag c={g.A} size={46} border={3} style={{filter: wB ? 'grayscale(.85) brightness(.75)' : 'none'}} />
+          <div style={{fontFamily: F1, fontSize: 22, color: '#fff'}}>{TM[g.A].code}</div>
+          <div style={{fontFamily: F1, fontSize: 32, color: INK, background: YEL, borderRadius: 8, padding: '0 8px'}}>{g.sA}-{g.sB}</div>
+          <div style={{fontFamily: F1, fontSize: 22, color: '#fff'}}>{TM[g.B].code}</div>
+          <Flag c={g.B} size={46} border={3} style={{filter: wA ? 'grayscale(.85) brightness(.75)' : 'none'}} /></div>;})}
+      {lt >= c.ttop - 0.1 && <div style={{position: 'absolute', left: 36, top: 190, width: 470, ...PANEL, padding: '12px 16px', transform: `translateX(${(1 - outBack(clamp((lt - c.ttop + 0.1) / 0.35))) * -600}px)`}}>
+        <div style={{fontFamily: F1, fontSize: 30, color: YEL, marginBottom: 6}}>ARRIBA DE LA TABLA</div>
+        {(c.top as any[]).map((r: any, i: number) => <div key={r.c} style={{display: 'flex', alignItems: 'center', gap: 10, height: 56, marginBottom: 5, padding: '0 10px', borderRadius: 12, background: i < 4 ? 'rgba(255,210,63,.18)' : 'rgba(255,255,255,.05)', border: i < 4 ? `3px solid ${YEL}` : '3px solid transparent'}}>
+          <div style={{width: 30, fontFamily: F1, fontSize: 30, color: i < 4 ? YEL : '#fff'}}>{i + 1}</div><Flag c={r.c} size={40} border={3} />
+          <div style={{flex: 1, fontFamily: F1, fontSize: 28, color: '#fff'}}>{nm(r.c).toUpperCase()}</div><div style={{fontFamily: F1, fontSize: 34, color: YEL}}>{r.pts}</div></div>)}</div>}
+    </AbsoluteFill>;
+  }
+  if (c.kind === 'mnews') {
+    const at = c.at as number[]; let k = -1; at.forEach((a, i) => {if (lt >= a - 0.1) k = i;});
+    const n = k >= 0 ? c.items[k] : null; const ln = k >= 0 ? lt - at[k] + 0.1 : 0;
+    const p = n ? toS(n.p[0], n.p[1]) : [0, 0];
+    return <AbsoluteFill style={{opacity: o}}>
+      <div style={{position: 'absolute', top: 30, left: 0, right: 0, height: 96, background: '#e63946', display: 'flex', alignItems: 'center', gap: 24, padding: '0 50px', boxShadow: '0 8px 0 rgba(0,0,0,.25)', transform: `translateX(${(1 - easeOut(clamp(lt / 0.35))) * -1920}px)`}}>
+        <div style={{fontFamily: F1, fontSize: 56, color: '#fff', ...stroke(8)}}>📺 NOTICIERO DE LA LIGA</div>
+        <div style={{fontFamily: F1, fontSize: 34, color: YEL}}>ANTES DE LA JORNADA {c.j}</div>
+        <div style={{marginLeft: 'auto', fontFamily: F1, fontSize: 36, color: '#fff', background: INK, borderRadius: 12, padding: '0 16px', opacity: Math.sin(t * 5) > 0 ? 1 : 0.6}}>● EN VIVO</div></div>
+      {n && <>
+        {[0, 1].map(r => {const u = ((ln * 0.9 + r * 0.5) % 1); return <div key={r} style={{position: 'absolute', left: p[0] - 60 - 120 * u, top: p[1] - 60 - 120 * u, width: 120 + 240 * u, height: 120 + 240 * u, borderRadius: '50%', border: `8px solid ${k === 0 ? YEL : n.tag === 'CRISIS' ? '#ff5a5a' : '#fff'}`, opacity: 1 - u}} />;})}
+        <div style={{position: 'absolute', left: p[0] - 44, top: p[1] - 44 - Math.abs(Math.sin(ln * 4)) * 12, transform: `scale(${outBack(clamp(ln / 0.3))})`}}><Flag c={n.c} size={88} border={5} /></div>
+        <div style={{position: 'absolute', left: 0, right: 0, bottom: 110, display: 'flex', justifyContent: 'center'}}>
+          <div style={{display: 'flex', alignItems: 'center', gap: 24, ...PANEL, padding: '14px 34px', borderColor: k === 0 ? YEL : '#fff', transform: `translateY(${(1 - outBack(clamp(ln / 0.35))) * 300}px)`}}>
+            <div style={{fontSize: 70}}>{n.icon}</div><Flag c={n.c} size={96} border={5} />
+            <div><div style={{display: 'inline-block', fontFamily: F1, fontSize: 28, color: INK, background: YEL, borderRadius: 8, padding: '0 12px'}}>{n.tag}</div>
+              <div style={{fontFamily: F1, fontSize: 50, color: '#fff', lineHeight: 1.05}}>{n.txt}</div></div></div></div></>}
+      <div style={{position: 'absolute', bottom: 0, left: 0, right: 0, height: 56, background: YEL, display: 'flex', alignItems: 'center', overflow: 'hidden'}}>
+        <div style={{whiteSpace: 'nowrap', fontFamily: F1, fontSize: 30, color: INK, transform: `translateX(${1920 - lt * 260}px)`}}>LIGA DE NACIONES · LATINOAMÉRICA · JORNADA {c.j} · 16 SELECCIONES · 1 CORONA · FINAL FOUR PARA LOS 4 PRIMEROS ·</div></div>
+    </AbsoluteFill>;
+  }
+  if (c.kind === 'mtable') {
+    const rows = c.rows as any[]; const N = rows.length; const prev = c.prev as string[];
+    const raw = rows.map(r => toS(r.p[0], r.p[1])); const pos = relax(raw, 62, 62);
+    const ap = (i: number) => 0.3 + (N - 1 - i) * 0.11;
+    return <AbsoluteFill style={{opacity: o}}>
+      <div style={{position: 'absolute', top: 26, left: 560, right: 0, textAlign: 'center'}}>
+        <div style={{display: 'inline-block', fontFamily: F1, fontSize: 64, color: '#fff', ...stroke(10), transform: `scale(${outBack(clamp(lt / 0.3))})`}}>{c.title}</div></div>
+      <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
+        {rows.map((r, i) => {const v = clamp((lt - ap(i)) / 0.25); if (v <= 0 || Math.hypot(pos[i][0] - raw[i][0], pos[i][1] - raw[i][1]) < 8) return null;
+          return <line key={i} x1={pos[i][0]} y1={pos[i][1]} x2={raw[i][0]} y2={raw[i][1]} stroke="#fff" strokeWidth={3} opacity={0.7 * v} />;})}</svg>
+      {rows.map((r, i) => {const v = outBack(clamp((lt - ap(i)) / 0.3)); if (v <= 0) return null;
+        const gold = i < 4, last = i === N - 1; const bg = gold ? YEL : last ? '#e63946' : '#fff'; const fg = gold ? INK : last ? '#fff' : INK;
+        const pul = gold && lt > ap(0) + 0.4 ? 1 + 0.08 * Math.sin(t * 6 + i) : 1;
+        return <React.Fragment key={r.c}>
+          {gold && lt > ap(0) + 0.4 && <div style={{position: 'absolute', left: raw[i][0] - 50, top: raw[i][1] - 50, width: 100, height: 100, borderRadius: 50, border: `6px solid ${YEL}`, boxShadow: '0 0 30px rgba(255,210,63,.9)', transform: `scale(${pul})`}} />}
+          <div style={{position: 'absolute', left: pos[i][0] - 29, top: pos[i][1] - 29, width: 58, height: 58, borderRadius: 29, background: bg, border: `4px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontFamily: F1, fontSize: 30, color: fg, transform: `scale(${v * pul})`, boxShadow: '0 5px 0 rgba(0,0,0,.3)'}}>{i + 1}</div></React.Fragment>;})}
+      <div style={{position: 'absolute', left: 30, top: 26, width: 500, ...PANEL, padding: '10px 14px', transform: `translateX(${(1 - outBack(clamp(lt / 0.4))) * -600}px)`}}>
+        {rows.map((r, i) => {const v = clamp((lt - ap(i)) / 0.25); const pi = prev.indexOf(r.c); const dlt = pi < 0 ? 0 : pi - i;
+          return <div key={r.c} style={{display: 'flex', alignItems: 'center', gap: 8, height: 52, marginBottom: 2, padding: '0 8px', borderRadius: 10, opacity: 0.25 + 0.75 * v,
+            background: i < 4 ? 'rgba(255,210,63,.2)' : i === N - 1 ? 'rgba(230,57,70,.25)' : 'transparent', border: i < 4 ? `2px solid ${YEL}` : '2px solid transparent'}}>
+            <div style={{width: 30, fontFamily: F1, fontSize: 26, color: i < 4 ? YEL : '#fff'}}>{i + 1}</div><Flag c={r.c} size={36} border={2} />
+            <div style={{flex: 1, fontFamily: F1, fontSize: 24, color: '#fff', whiteSpace: 'nowrap'}}>{nm(r.c).toUpperCase()}</div>
+            <div style={{width: 40, fontFamily: F1, fontSize: 22, textAlign: 'center', color: dlt > 0 ? '#7ee08f' : dlt < 0 ? '#ff8a8a' : '#8aa0c8'}}>{dlt > 0 ? `▲${dlt}` : dlt < 0 ? `▼${-dlt}` : '='}</div>
+            <div style={{width: 46, textAlign: 'right', fontFamily: F1, fontSize: 30, color: YEL}}>{r.pts}</div></div>;})}
+        <div style={{fontFamily: F1, fontSize: 22, color: YEL, textAlign: 'center', marginTop: 4}}>🏆 TOP 4 → FINAL FOUR</div></div>
+    </AbsoluteFill>;
+  }
+  return null;
 };
 const Recap: React.FC<{j: number; games: any[]; top: any[]}> = ({j, games, top}) => {
   const f = useCurrentFrame(); const t = f / FPS;
