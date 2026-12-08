@@ -68,8 +68,17 @@ V4 = {
    hs='#penademuerte #cadenaperpetua #mapas #paises #curiosidades #ElMapaCurioso',
    tags='pena máxima en cada país, pena de muerte en el mundo, países con pena de muerte, cadena perpetua, países sin cadena perpetua, noruega 21 años, arabia saudí decapitación, prisión permanente revisable, pena de muerte estados unidos, china ejecuciones, corea del norte, vaticano, leyes del mundo, mapa del mundo, mapas curiosos, curiosidades del mundo, 197 países, countryballs, el mapa curioso'),
 }
+V5 = {
+ 'alc': dict(ch='El Mapa Curioso', folder='Cuanto alcohol bebe cada pais', name='¿CUÁNTO ALCOHOL BEBE CADA PAÍS?', hook='¿Cuánto alcohol bebe cada país?',
+   t=['¿Cuánto ALCOHOL bebe cada país? (los 197)', 'En Rumanía +1.000 CERVEZAS al año… en Arabia Saudí, CERO: el alcohol en cada país', 'El país que MÁS BEBE del mundo no es el que crees: alcohol en cada país'],
+   th=['miniatura-1 (Rumanía vs Arabia Saudí)', 'miniatura-2 (+1.000 cervezas al año)', 'miniatura-4 (1.020 cervezas por persona)'],
+   d='En Rumanía se bebe el equivalente a más de mil cervezas por persona al año… y en Arabia Saudí, prácticamente cero, porque está prohibido. Recorremos los 197 países, uno por uno, y pasamos el alcohol que se bebe a cervezas para que se entienda.\n\n¿Y en tu país, cuánto se bebe? ¡Déjalo en los comentarios!\n\nVídeo informativo basado en datos de la OMS. Si bebes, hazlo con moderación.',
+   src='Organización Mundial de la Salud (OMS), Global status report on alcohol and health 2024: litros de alcohol puro por persona de 15 años o más (media 2017-2019, consumo registrado + no registrado). Equivalencia: 1 cerveza = 330 ml al 5 % (16,5 ml de alcohol puro). Sin datos de la OMS: San Marino, Mónaco, Liechtenstein, Kosovo, Palestina, Taiwán, Islas Marshall, Palaos, Sudán del Sur y el Vaticano.',
+   hs='#alcohol #cerveza #mapas #paises #curiosidades #ElMapaCurioso',
+   tags='cuánto alcohol bebe cada país, alcohol en el mundo, país que más bebe, rumanía alcohol, cerveza por persona, consumo de alcohol por país, chequia cerveza, países donde está prohibido el alcohol, arabia saudí alcohol, oms alcohol, mapa del mundo, mapas curiosos, curiosidades del mundo, 197 países, countryballs, el mapa curioso'),
+}
 import sys
-VV = V4 if 'e' in sys.argv else V3 if 'd' in sys.argv else V2 if 'c' in sys.argv else V
+VV = V5 if 'f' in sys.argv else V4 if 'e' in sys.argv else V3 if 'd' in sys.argv else V2 if 'c' in sys.argv else V
 for k, v in VV.items():
     T = json.load(open(R + f'src/num/{k}.json')); C = {c['c']: c for c in T['C']}
     S = json.load(open(R + f'mcd2/{k}_script.json'))

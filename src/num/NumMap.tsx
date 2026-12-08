@@ -458,7 +458,7 @@ const Tag: React.FC<{bg: string; children: any; size?: number; color?: string; s
 
 // miniaturas de los vídeos de guerra (inglés): 0 = duelo A vs B · 1 = país protagonista + número gigante
 const WT: Record<string, any> = {
-  alc: {t0: '¿QUIÉN BEBE MÁS?', a: ['RO', 'happy', 'A', '1.020 🍺'], b: ['SA', 'sad', 'E', '0'], c: ['CZ', 'happy', 'A'], big: '+1.000', l1: 'CERVEZAS', l2: 'AL AÑO', ask: '¿Y TU PAÍS?'},
+  alc: {t0: '¿QUIÉN BEBE MÁS?', a: ['RO', 'happy', 'A', '1.020 🍺'], b: ['SA', 'sad', 'E', '0'], c: ['RO', 'happy', 'A'], big: '+1.000', l1: 'CERVEZAS', l2: 'AL AÑO', ask: '¿Y TU PAÍS?'},
   pen: {t0: 'PENA MÁXIMA', a: ['NO', 'happy', 'E', '21 AÑOS'], b: ['SA', 'angry', 'A', 'MUERTE'], c: ['KP', 'angry', 'A'], big: 'MUERTE', l1: 'EN 33', l2: 'PAÍSES', ask: '¿Y EN EL TUYO?'},
   bmc: {t0: '¿CUÁNTO TRABAJAS?', a: ['CH', 'happy', 'E', '18 MIN'], b: ['VE', 'sad', 'A', '9 MESES'], c: ['LB', 'sad', 'B'], big: '480.000', l1: 'LIBRAS POR', l2: 'UN BIG MAC', ask: '¿Y EN TU PAÍS?'},
   tkt: {t0: '¿TIKTOK PROHIBIDO?', a: ['BR', 'happy', 'D', 'SE USA'], b: ['IN', 'sad', 'A', 'PROHIBIDO'], c: ['IN', 'sad', 'A'], big: 'PROHIBIDO', l1: 'TIKTOK', l2: 'EN LA INDIA', ask: '¿Y EN TU PAÍS?'},
