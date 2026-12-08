@@ -42,6 +42,20 @@ import br6 from './futbol/br6.json';
 import {BR7} from './futbol/BR7';
 import {NL} from './futbol/NL';
 import nl1 from './futbol/nl1.json';
+import {NL2} from './futbol/NL2';
+import nl2 from './futbol/nl2.json';
+import {NL3} from './futbol/NL3';
+import nl3 from './futbol/nl3.json';
+import {NL4} from './futbol/NL4';
+import nl4 from './futbol/nl4.json';
+import {NL5} from './futbol/NL5';
+import nl5 from './futbol/nl5.json';
+import {NL6} from './futbol/NL6';
+import nl6 from './futbol/nl6.json';
+import {NL7} from './futbol/NL7';
+import nl7 from './futbol/nl7.json';
+import {NL8} from './futbol/NL8';
+import nl8 from './futbol/nl8.json';
 import br7 from './futbol/br7.json';
 import br5 from './futbol/br5.json';
 import br4 from './futbol/br4.json';
@@ -82,6 +96,13 @@ export const RootHW: React.FC = () => (
     {[0,1,2,3].map((v) => <Composition key={v} id={`McThumb${v}`} component={McThumb as any} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{v}} />)}
     <Composition id="FutBR6" component={BR6} durationInFrames={(br6 as any).total} fps={30} width={1920} height={1080} />
     <Composition id="FutNL1" component={NL} durationInFrames={(nl1 as any).total} fps={30} width={1920} height={1080} />
+    <Composition id="FutNL2" component={NL2} durationInFrames={(nl2 as any).total} fps={30} width={1920} height={1080} />
+    <Composition id="FutNL3" component={NL3} durationInFrames={(nl3 as any).total} fps={30} width={1920} height={1080} />
+    <Composition id="FutNL4" component={NL4} durationInFrames={(nl4 as any).total} fps={30} width={1920} height={1080} />
+    <Composition id="FutNL5" component={NL5} durationInFrames={(nl5 as any).total} fps={30} width={1920} height={1080} />
+    <Composition id="FutNL6" component={NL6} durationInFrames={(nl6 as any).total} fps={30} width={1920} height={1080} />
+    <Composition id="FutNL7" component={NL7} durationInFrames={(nl7 as any).total} fps={30} width={1920} height={1080} />
+    <Composition id="FutNL8" component={NL8} durationInFrames={(nl8 as any).total} fps={30} width={1920} height={1080} />
     <Composition id="FutBR7" component={BR7} durationInFrames={(br7 as any).total} fps={30} width={1920} height={1080} />
     <Composition id="FutBR5" component={BR5} durationInFrames={(br5 as any).total} fps={30} width={1920} height={1080} />
     <Composition id="FutBR4" component={BR4} durationInFrames={(br4 as any).total} fps={30} width={1920} height={1080} />

@@ -205,7 +205,7 @@ const MapScene: React.FC<{t0: number}> = ({t0}) => {
   const bump = lastE ? 1 + 0.16 * clamp(1 - (t - lastE.t) / 0.15) : 1;
   const tick = (D.tick as number[][]).find(w => t >= w[0] && t <= w[1] + 1.2);
   const cards = (D.cards as any[]).filter(c => t >= c.t && t < c.t + c.d);
-  const big = cards.some(c => c.kind === 'grid' || c.kind === 'top16' || c.kind === 'champ' || c.kind === 'title');
+  const big = cards.some(c => c.kind === 'grid' || c.kind === 'top16' || c.kind === 'champ' || c.kind === 'title' || c.kind === 'talk');
   const beams = [0, 1].map(s => {const ang = (s ? -1 : 1) * (18 + 10 * Math.sin(t * 0.6 + s * 2));
     return <div key={'bm' + s} style={{position: 'absolute', top: -120, [s ? 'right' : 'left']: 80, width: 260, height: 1500, transformOrigin: '50% 0', transform: `rotate(${ang}deg)`,
       background: 'linear-gradient(180deg, rgba(255,250,220,.22) 0%, rgba(255,250,220,0) 85%)', filter: 'blur(6px)'}} />;});
@@ -232,7 +232,7 @@ const MapScene: React.FC<{t0: number}> = ({t0}) => {
         </div>;
       })}
     </div>}
-    {cards.map((c, i) => D.liga && ['drop', 'title', 'team'].includes(c.kind) ? <LigaCard key={i} c={c} t={t} /> : <MapCard key={i} c={c} t={t} />)}
+    {cards.map((c, i) => D.liga && c.kind === 'talk' ? <TalkCard key={i} c={c} t={t} /> : D.liga && ['drop', 'title', 'team'].includes(c.kind) ? <LigaCard key={i} c={c} t={t} /> : <MapCard key={i} c={c} t={t} />)}
   </AbsoluteFill>;
 };
 
@@ -358,6 +358,89 @@ const LeagueTable: React.FC<{rows: any[]; prev: string[]; title: string}> = ({ro
         {[r.pj, r.g, r.e, r.p].map((v: number, k: number) => <div key={k} style={{width: 80, textAlign: 'center', color: '#cfe0ff'}}>{v}</div>)}
         <div style={{width: 80, textAlign: 'center', color: dg > 0 ? '#7ee08f' : dg < 0 ? '#ff8a8a' : '#cfe0ff'}}>{(dg > 0 ? '+' : '') + dg}</div>
         <div style={{width: 100, textAlign: 'center', color: YEL, fontSize: 36}}>{r.pts}</div></div>;})}
+  </AbsoluteFill>;
+};
+
+const Ball: React.FC<{c: string; size: number; open: number; t: number; mood?: string}> = ({c, size, open, t, mood}) => {
+  const r = size / 2; const blink = ((t + c.charCodeAt(0) * 0.37) % 3.1) < 0.12;
+  return <div style={{position: 'relative', width: size, height: size}}>
+    <Flag c={c} size={size} border={6} />
+    <svg width={size} height={size} style={{position: 'absolute', left: 0, top: 0}}>
+      {[-1, 1].map(sx => <g key={sx}><ellipse cx={r + sx * r * 0.32} cy={r * 0.82} rx={r * 0.17} ry={blink ? 2 : r * 0.21} fill="#fff" stroke={INK} strokeWidth={4} />
+        {!blink && <circle cx={r + sx * r * 0.32 + Math.sin(t * 1.3) * 3} cy={r * 0.85} r={r * 0.08} fill={INK} />}</g>)}
+      <ellipse cx={r} cy={r * 1.38} rx={r * 0.2} ry={2 + open * r * 0.17} fill="#5a1a1a" stroke={INK} strokeWidth={4} />
+    </svg></div>;
+};
+const TalkCard: React.FC<{c: any; t: number}> = ({c, t}) => {
+  const lt = t - c.t; const o = clamp(Math.min(lt / 0.3, (c.d - lt) / 0.3)); const toS = toSAt(t);
+  const pos = [0, 1].map(k => {const [x, y] = toS(c.x[k], c.y[k]); return [Math.max(220, Math.min(1700, x)), Math.max(330, Math.min(760, y))];});
+  if (Math.abs(pos[0][0] - pos[1][0]) < 520) {const mid = (pos[0][0] + pos[1][0]) / 2; pos[0][0] = mid - 300; pos[1][0] = mid + 300;}
+  return <AbsoluteFill style={{opacity: o, background: 'rgba(5,15,35,.25)'}}>
+    {[c.A, c.B].map((q: string, k: number) => {
+      const b = (c.bub as any[]).filter(x => x.c === q && t >= c.t + (x.t - c.t) && t < x.t + x.d + 0.6).slice(-1)[0];
+      const speaking = b && t < b.t + b.d; const open = speaking ? 0.3 + 0.7 * Math.abs(Math.sin(t * 14 + k)) : 0.15;
+      const pop = outBack(clamp((lt - k * 0.15) / 0.35)); const [x, y] = pos[k];
+      return <React.Fragment key={q}>
+        <div style={{position: 'absolute', left: x - 90, top: y - 90 + (speaking ? -Math.abs(Math.sin(t * 7)) * 8 : 0), transform: `scale(${pop})`}}><Ball c={q} size={180} open={open} t={t} /></div>
+        <div style={{position: 'absolute', left: x - 120, top: y + 98, width: 240, textAlign: 'center', fontFamily: F1, fontSize: 34, color: '#fff', ...stroke(8)}}>{nm(q).toUpperCase()}</div>
+        {b && <div style={{position: 'absolute', left: Math.max(30, Math.min(1890 - 560, x - 280)), top: y - 300, width: 560, transform: `scale(${outBack(clamp((t - b.t) / 0.25))})`, transformOrigin: '50% 100%'}}>
+          <div style={{background: '#fff', border: `5px solid ${INK}`, borderRadius: 26, padding: '16px 22px', fontFamily: F2, fontWeight: 700, fontSize: 34, color: INK, lineHeight: 1.15, boxShadow: '0 8px 0 rgba(0,0,0,.3)'}}>{b.txt}</div>
+          <div style={{width: 0, height: 0, marginLeft: Math.max(40, Math.min(500, x - Math.max(30, Math.min(1890 - 560, x - 280)) - 20)), borderLeft: '22px solid transparent', borderRight: '22px solid transparent', borderTop: `30px solid ${INK}`}} /></div>}
+      </React.Fragment>;})}
+  </AbsoluteFill>;
+};
+const Recap: React.FC<{j: number; games: any[]; top: any[]}> = ({j, games, top}) => {
+  const f = useCurrentFrame(); const t = f / FPS;
+  return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 35%, #1f4f8f 0%, #0d2a55 60%, #061733 100%)'}}>
+    <div style={{position: 'absolute', top: 36, left: 0, right: 0, textAlign: 'center', transform: `scale(${outBack(clamp(t / 0.3))})`}}>
+      <div style={{display: 'inline-block', fontFamily: F1, fontSize: 30, color: INK, background: YEL, borderRadius: 10, padding: '2px 18px'}}>⏪ EN EL EPISODIO ANTERIOR</div>
+      <div style={{fontFamily: F1, fontSize: 80, color: '#fff', ...stroke(12), lineHeight: 1.05}}>JORNADA {j}</div></div>
+    <div style={{position: 'absolute', left: 90, top: 210, width: 980, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14}}>
+      {games.map((g: any, i: number) => {const v = outBack(clamp((t - 0.2 - i * 0.08) / 0.3)); const wA = g.sA > g.sB, wB = g.sB > g.sA;
+        return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 10, ...PANEL, borderRadius: 16, padding: '10px 14px', transform: `scale(${v})`}}>
+          <Flag c={g.A} size={52} border={3} style={{filter: wB ? 'grayscale(.8) brightness(.8)' : 'none'}} /><div style={{flex: 1, fontFamily: F1, fontSize: 26, color: '#fff'}}>{(D.teams as any)[g.A].code}</div>
+          <div style={{fontFamily: F1, fontSize: 36, color: INK, background: YEL, borderRadius: 10, padding: '0 12px'}}>{g.sA}-{g.sB}</div>
+          <div style={{flex: 1, textAlign: 'right', fontFamily: F1, fontSize: 26, color: '#fff'}}>{(D.teams as any)[g.B].code}</div><Flag c={g.B} size={52} border={3} style={{filter: wA ? 'grayscale(.8) brightness(.8)' : 'none'}} /></div>;})}</div>
+    <div style={{position: 'absolute', right: 90, top: 210, width: 660, ...PANEL, padding: '14px 20px', transform: `translateX(${(1 - outBack(clamp((t - 0.8) / 0.35))) * 800}px)`}}>
+      <div style={{fontFamily: F1, fontSize: 34, color: YEL, marginBottom: 8}}>ARRIBA DE LA TABLA</div>
+      {top.map((r: any, i: number) => <div key={r.c} style={{display: 'flex', alignItems: 'center', gap: 12, height: 62, marginBottom: 6, padding: '0 12px', borderRadius: 12, background: i < 4 ? 'rgba(255,210,63,.18)' : 'rgba(255,255,255,.05)', border: i < 4 ? `3px solid ${YEL}` : '3px solid transparent'}}>
+        <div style={{width: 34, fontFamily: F1, fontSize: 32, color: i < 4 ? YEL : '#fff'}}>{i + 1}</div><Flag c={r.c} size={44} border={3} />
+        <div style={{flex: 1, fontFamily: F1, fontSize: 32, color: '#fff'}}>{nm(r.c).toUpperCase()}</div><div style={{fontFamily: F1, fontSize: 38, color: YEL}}>{r.pts}</div></div>)}</div>
+  </AbsoluteFill>;
+};
+const News: React.FC<{j: number; items: any[]; at: number[]}> = ({j, items, at}) => {
+  const f = useCurrentFrame(); const t = f / FPS;
+  return <AbsoluteFill style={{background: 'linear-gradient(180deg, #0b1a33 0%, #132c55 100%)', overflow: 'hidden'}}>
+    <div style={{position: 'absolute', top: 40, left: 0, right: 0, height: 110, background: '#e63946', display: 'flex', alignItems: 'center', gap: 24, padding: '0 60px', transform: `translateX(${(1 - easeOut(clamp(t / 0.35))) * -1920}px)`}}>
+      <div style={{fontFamily: F1, fontSize: 64, color: '#fff', ...stroke(8)}}>📺 NOTICIERO DE LA LIGA</div>
+      <div style={{marginLeft: 'auto', fontFamily: F1, fontSize: 40, color: '#fff', background: INK, borderRadius: 12, padding: '0 18px', opacity: Math.sin(t * 5) > 0 ? 1 : 0.6}}>● EN VIVO</div></div>
+    <div style={{position: 'absolute', top: 210, left: 120, right: 120, display: 'flex', flexDirection: 'column', gap: 26}}>
+      {items.map((n: any, i: number) => {const v = outBack(clamp((t - at[i]) / 0.35)); if (t < at[i]) return null;
+        return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 28, ...PANEL, padding: '18px 30px', transform: `translateX(${(1 - v) * 1400}px)`, borderColor: i === 0 ? YEL : '#fff'}}>
+          <div style={{fontSize: 80}}>{n.icon}</div><Flag c={n.c} size={120} border={5} />
+          <div><div style={{display: 'inline-block', fontFamily: F1, fontSize: 30, color: INK, background: YEL, borderRadius: 8, padding: '0 12px'}}>{n.tag}</div>
+            <div style={{fontFamily: F1, fontSize: 56, color: '#fff', lineHeight: 1.05}}>{n.txt}</div></div></div>;})}</div>
+    <div style={{position: 'absolute', bottom: 0, left: 0, right: 0, height: 60, background: YEL, display: 'flex', alignItems: 'center', overflow: 'hidden'}}>
+      <div style={{whiteSpace: 'nowrap', fontFamily: F1, fontSize: 32, color: INK, transform: `translateX(${1920 - t * 260}px)`}}>LIGA DE NACIONES · LATINOAMÉRICA · JORNADA {j} · 16 SELECCIONES · 1 CORONA · FINAL FOUR PARA LOS 4 PRIMEROS ·</div></div>
+  </AbsoluteFill>;
+};
+const Chat: React.FC<{A: string; B: string; msgs: any[]; at: number[]}> = ({A, B, msgs, at}) => {
+  const f = useCurrentFrame(); const t = f / FPS;
+  return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 40%, #2a1f55 0%, #120d2e 70%)', alignItems: 'center', justifyContent: 'center'}}>
+    <div style={{position: 'absolute', left: 140, top: 380, transform: 'rotate(-8deg)'}}><Ball c={A} size={200} open={0.15} t={t} /></div>
+    <div style={{position: 'absolute', right: 140, top: 380, transform: 'rotate(8deg)'}}><Ball c={B} size={200} open={0.15} t={t} /></div>
+    <div style={{width: 760, height: 960, borderRadius: 60, background: '#0b0b12', border: '10px solid #2b2b3a', padding: 26, transform: `translateY(${(1 - outBack(clamp(t / 0.4))) * 900}px)`}}>
+      <div style={{height: '100%', borderRadius: 38, background: '#ece5dd', overflow: 'hidden', display: 'flex', flexDirection: 'column'}}>
+        <div style={{height: 110, background: '#075e54', display: 'flex', alignItems: 'center', gap: 14, padding: '0 24px'}}>
+          <Flag c={A} size={56} border={3} /><Flag c={B} size={56} border={3} />
+          <div style={{fontFamily: F1, fontSize: 34, color: '#fff'}}>{(D.teams as any)[A].code} vs {(D.teams as any)[B].code} 🔥</div></div>
+        <div style={{flex: 1, padding: 22, display: 'flex', flexDirection: 'column', gap: 18}}>
+          {msgs.map((m: any, i: number) => {const st = at[i]; if (t < st - 0.55) return null; const typing = t < st; const left = m.c === A; const v = outBack(clamp((t - st) / 0.25));
+            return <div key={i} style={{display: 'flex', flexDirection: left ? 'row' : 'row-reverse', alignItems: 'flex-end', gap: 10}}>
+              <Flag c={m.c} size={52} border={3} />
+              <div style={{maxWidth: 500, background: left ? '#fff' : '#dcf8c6', borderRadius: 22, padding: '14px 20px', boxShadow: '0 3px 0 rgba(0,0,0,.15)', transform: `scale(${typing ? 1 : v})`, transformOrigin: left ? '0 100%' : '100% 100%'}}>
+                {typing ? <div style={{fontFamily: F1, fontSize: 40, color: '#888', letterSpacing: 6}}>{'•'.repeat(1 + Math.floor(t * 6) % 3)}</div> :
+                  <><div style={{fontFamily: F1, fontSize: 24, color: col(m.c)}}>{nm(m.c)}</div><div style={{fontFamily: F2, fontWeight: 700, fontSize: 36, color: '#111', lineHeight: 1.15}}>{m.txt}</div></>}</div></div>;})}</div></div></div>
   </AbsoluteFill>;
 };
 const MapCard: React.FC<{c: any; t: number}> = ({c, t}) => {
@@ -1197,6 +1280,9 @@ export const NL: React.FC = () => {
       else if (s.kind === 'scorers') el = <Scorers title={s.title} rows={s.rows} />;
       else if (s.kind === 'cine') el = <Cine />;
       else if (s.kind === 'rules') el = <RulesScene steps={s.steps} />;
+      else if (s.kind === 'recap') el = <Recap j={s.j} games={s.games} top={s.top} />;
+      else if (s.kind === 'news') el = <News j={s.j} items={s.items} at={s.at} />;
+      else if (s.kind === 'chat') el = <Chat A={s.A} B={s.B} msgs={s.msgs} at={s.at} />;
       else if (s.kind === 'fixture') el = <Fixture j={s.j} games={s.games} done={s.done} />;
       else if (s.kind === 'ltable') el = <LeagueTable rows={s.rows} prev={s.prev} title={s.title} />;
       return <Sequence key={i} from={s.f0} durationInFrames={s.nf}>{el}</Sequence>;
