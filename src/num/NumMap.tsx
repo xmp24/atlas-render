@@ -17,10 +17,11 @@ import B5 from './tkt.json';
 import B6 from './iai.json';
 import B7 from './bmc.json';
 import B8 from './pen.json';
+import B9 from './alc.json';
 import G0 from '../mcd/geo.json';
 import {drawFace} from '../mcd/McMap';
 
-const REG: Record<string, any> = {alt: A0, sue: S0, sol: W1, los: W2, mil: W3, last: W4, riv: W5, ally: W6, nav: B1, rbx: B2, sbx: B3, tbl: B4, tkt: B5, iai: B6, bmc: B7, pen: B8};
+const REG: Record<string, any> = {alt: A0, sue: S0, sol: W1, los: W2, mil: W3, last: W4, riv: W5, ally: W6, nav: B1, rbx: B2, sbx: B3, tbl: B4, tkt: B5, iai: B6, bmc: B7, pen: B8, alc: B9};
 export const numFrames = (v: string) => Math.max(30, Math.round(REG[v].dur * 30));
 const G = G0 as Record<string, {d: string; dm: string; bb: number[]; bm: number[]; c: number[]; r: number}>;
 const W = 1920, H = 1080;
@@ -190,6 +191,7 @@ const Flag: React.FC<{c: string; w: number; round?: boolean; style?: React.CSSPr
 );
 const ICONS: Record<string, React.ReactNode> = {
   phone: <g><rect x="26" y="6" width="48" height="88" rx="10" fill="#111" stroke={INK} strokeWidth="6" /><path d="M54 30 v26 a9 9 0 1 1 -8 -9" fill="none" stroke="#25f4ee" strokeWidth="7" strokeLinecap="round" transform="translate(-2 2)" /><path d="M54 30 v26 a9 9 0 1 1 -8 -9" fill="none" stroke="#fe2c55" strokeWidth="7" strokeLinecap="round" transform="translate(2 -1)" /><path d="M54 30 v26 a9 9 0 1 1 -8 -9 M54 30 q2 10 12 11" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" /></g>,
+  beer: <g><rect x="22" y="30" width="44" height="58" rx="6" fill="#ffc533" stroke={INK} strokeWidth="6" /><path d="M66 42 Q84 42 84 58 Q84 74 66 74" fill="none" stroke={INK} strokeWidth="7" /><path d="M18 30 Q18 14 34 18 Q40 8 52 14 Q66 10 70 24 Q74 30 66 32 L22 32 Z" fill="#fff" stroke={INK} strokeWidth="5" strokeLinejoin="round" /><line x1="34" y1="46" x2="34" y2="78" stroke="#fff6d8" strokeWidth="4" strokeLinecap="round" /><line x1="50" y1="46" x2="50" y2="78" stroke="#fff6d8" strokeWidth="4" strokeLinecap="round" /></g>,
   gavel: <g><rect x="18" y="16" width="44" height="22" rx="6" transform="rotate(-35 40 27)" fill="#c98a4b" stroke={INK} strokeWidth="6" /><rect x="34" y="34" width="10" height="46" rx="4" transform="rotate(-35 39 57)" fill="#8a5a2b" stroke={INK} strokeWidth="5" /><rect x="40" y="78" width="48" height="12" rx="5" fill="#c98a4b" stroke={INK} strokeWidth="5" /></g>,
   burger: <g><path d="M14 44 Q14 14 50 14 Q86 14 86 44 Z" fill="#f2a93b" stroke={INK} strokeWidth="6" strokeLinejoin="round" /><ellipse cx="36" cy="28" rx="3" ry="2" fill="#fff6d8" /><ellipse cx="52" cy="22" rx="3" ry="2" fill="#fff6d8" /><ellipse cx="66" cy="30" rx="3" ry="2" fill="#fff6d8" /><path d="M10 50 Q20 44 30 50 T50 50 T70 50 T90 50" fill="none" stroke="#2fbf63" strokeWidth="7" strokeLinecap="round" /><rect x="12" y="55" width="76" height="13" rx="6" fill="#6b3a1e" stroke={INK} strokeWidth="5" /><path d="M14 72 L86 72 L80 78 L20 78 Z" fill="#ffd23f" stroke={INK} strokeWidth="4" strokeLinejoin="round" /><path d="M16 80 L84 80 Q84 92 50 92 Q16 92 16 80 Z" fill="#f2a93b" stroke={INK} strokeWidth="6" strokeLinejoin="round" /></g>,
   robot: <g><rect x="18" y="30" width="64" height="52" rx="12" fill="#7ad7ff" stroke={INK} strokeWidth="6" /><circle cx="38" cy="54" r="8" fill="#fff" stroke={INK} strokeWidth="4" /><circle cx="62" cy="54" r="8" fill="#fff" stroke={INK} strokeWidth="4" /><rect x="38" y="68" width="24" height="6" rx="3" fill={INK} /><line x1="50" y1="30" x2="50" y2="14" stroke={INK} strokeWidth="6" /><circle cx="50" cy="12" r="7" fill="#ee4646" stroke={INK} strokeWidth="4" /><rect x="8" y="46" width="10" height="18" rx="4" fill="#7ad7ff" stroke={INK} strokeWidth="4" /><rect x="82" y="46" width="10" height="18" rx="4" fill="#7ad7ff" stroke={INK} strokeWidth="4" /></g>,
@@ -456,6 +458,7 @@ const Tag: React.FC<{bg: string; children: any; size?: number; color?: string; s
 
 // miniaturas de los vídeos de guerra (inglés): 0 = duelo A vs B · 1 = país protagonista + número gigante
 const WT: Record<string, any> = {
+  alc: {t0: '¿QUIÉN BEBE MÁS?', a: ['RO', 'happy', 'A', '1.020 🍺'], b: ['SA', 'sad', 'E', '0'], c: ['CZ', 'happy', 'A'], big: '+1.000', l1: 'CERVEZAS', l2: 'AL AÑO', ask: '¿Y TU PAÍS?'},
   pen: {t0: 'PENA MÁXIMA', a: ['NO', 'happy', 'E', '21 AÑOS'], b: ['SA', 'angry', 'A', 'MUERTE'], c: ['KP', 'angry', 'A'], big: 'MUERTE', l1: 'EN 33', l2: 'PAÍSES', ask: '¿Y EN EL TUYO?'},
   bmc: {t0: '¿CUÁNTO TRABAJAS?', a: ['CH', 'happy', 'E', '18 MIN'], b: ['VE', 'sad', 'A', '9 MESES'], c: ['LB', 'sad', 'B'], big: '480.000', l1: 'LIBRAS POR', l2: 'UN BIG MAC', ask: '¿Y EN TU PAÍS?'},
   tkt: {t0: '¿TIKTOK PROHIBIDO?', a: ['BR', 'happy', 'D', 'SE USA'], b: ['IN', 'sad', 'A', 'PROHIBIDO'], c: ['IN', 'sad', 'A'], big: 'PROHIBIDO', l1: 'TIKTOK', l2: 'EN LA INDIA', ask: '¿Y EN TU PAÍS?'},
@@ -474,6 +477,7 @@ const WT: Record<string, any> = {
 // 2 = estilo "IS ROBLOX BANNED?" (3 países con estado) · 3 = estilo México con el tema exacto del vídeo
 const OK = '#2fbf63', WARN = '#ffd23f', BAD = '#ee4646';
 const WT2: Record<string, any> = {
+  alc: {q: ['¿CUÁNTO BEBE', 'CADA PAÍS?'], bot: '¿Y EL TUYO?', it: [['RO', 'happy', '1.020', BAD, 'x'], ['ES', 'happy', '680', WARN, 'warn'], ['SA', 'sad', '0', OK, 'ok']]},
   pen: {q: ['LA PENA MÁXIMA', 'EN CADA PAÍS'], bot: '¿Y EN EL TUYO?', it: [['NO', 'happy', '21 AÑOS', OK, 'ok'], ['ES', 'angry', 'PERPETUA', WARN, 'warn'], ['SA', 'sad', 'MUERTE', BAD, 'x']]},
   bmc: {q: ['¿CUÁNTO CUESTA', 'UN BIG MAC?'], bot: '¿EN TU PAÍS?', it: [['CH', 'happy', '18 MIN', OK, 'ok'], ['AR', 'angry', '4 HORAS', WARN, 'warn'], ['VE', 'sad', '9 MESES', BAD, 'x']]},
   tkt: {q: ['¿TIKTOK', 'PROHIBIDO?'], bot: '¿EN TU PAÍS?', it: [['US', 'happy', 'VOLVIÓ', OK, 'ok'], ['AU', 'angry', '-16 AÑOS', WARN, 'warn'], ['IN', 'sad', 'PROHIBIDO', BAD, 'x']]},
@@ -490,6 +494,7 @@ const WT2: Record<string, any> = {
   ally: {q: ['WHO WOULD', 'DEFEND'], bot: 'YOUR COUNTRY?', it: [['PL', 'happy', 'NATO', OK, 'ok'], ['JP', 'happy', 'USA', OK, 'ok'], ['UA', 'sad', 'ALONE', BAD, 'lock']]},
 };
 const WT3: Record<string, any> = {
+  alc: {c: ['RO', 'happy', 'A'], big: '1.020', l1: 'CERVEZAS POR', l2: 'PERSONA', ask: '¿EL N.º 1?'},
   pen: {c: ['NO', 'happy', 'E'], big: '21 AÑOS', l1: 'POR EL PEOR', l2: 'ATENTADO', ask: '¿JUSTO?'},
   bmc: {c: ['AR', 'angry', 'B'], big: 'BIG MAC', l1: '¿CUÁNTO', l2: 'TRABAJAS?', ask: '¿Y TÚ?'},
   tkt: {c: ['AF', 'sad', 'A'], big: 'TIKTOK', l1: '¿DÓNDE ESTÁ', l2: 'PROHIBIDO?', ask: '¿Y TU PAÍS?'},
