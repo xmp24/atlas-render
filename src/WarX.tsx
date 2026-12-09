@@ -194,7 +194,7 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
         // tournament: frame both states completely (whole territories), wheel stays on the right
         const fa = ownBox([tr.att], kk) || ab2, fd = ownBox([f.def_], kk) || db;
         KEYS.push([f.tDir, ...leftOf(boxCam(union(fa, fd), 1.18, 5, 1.0), 150)]);
-      } else KEYS.push([f.tDir, ...leftOf(boxCam(union(ab2, db), HUD.reel ? 1.12 : 1.3, 6, HUD.reel ? 1.6 : 1.4), HUD.reel ? 110 : 200)]);
+      } else KEYS.push([f.tDir, ...leftOf(boxCam(union(ab2, db), HUD.reel ? 1.12 : 1.3, 6, HUD.fmin ?? (HUD.reel ? 1.6 : 1.4)), HUD.reel ? 110 : 200)]);
     });
   });
   if (WIN_T < 1e8) KEYS.push([WIN_T - 0.2, ...((TL.winCam as [number, number, number]) || WORLD)]);
