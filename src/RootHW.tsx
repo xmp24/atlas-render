@@ -220,6 +220,8 @@ export const RootHW: React.FC = () => (
     <Composition id="SH-f30" component={Indo2} durationInFrames={indoFrames('sh_f30')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'sh_f30'}} />
     <Composition id="V-ep1lat60" component={Indo2} durationInFrames={indoFrames('ep1lat') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'ep1lat'}} />
     <Composition id="V-asia60" component={Indo2} durationInFrames={indoFrames('asia') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'asia'}} />
+    <Composition id="V-usa60" component={Indo2} durationInFrames={indoFrames('usa2') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'usa2'}} />
+    <Composition id="V-nuke60" component={Indo2} durationInFrames={indoFrames('nuke') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'nuke'}} />
     <Composition id="V-ecfe60" component={Indo2} durationInFrames={indoFrames('ecfe') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'ecfe'}} />
     <Composition id="V-ecfe" component={Indo2} durationInFrames={indoFrames('ecfe')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'ecfe'}} />
     <Composition id="V-nar60" component={Indo2} durationInFrames={indoFrames('nar') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'nar'}} />

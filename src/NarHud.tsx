@@ -74,12 +74,12 @@ export const NarHud: React.FC<{D: any; t: number; cam: Cam}> = ({D, t, cam}) => 
   // top 3 (arriba der.)
   if (!N.noCnt && top && top.length > 1) out.push(
     <div key="top" style={{position: 'absolute', right: 32, top: 28, zIndex: 30, opacity: hudA, background: DARK, border: `4px solid ${INK}`, borderRadius: 18, padding: '8px 16px 8px', boxShadow: '0 6px 0 rgba(0,0,0,0.35)', width: 340}}>
-      <div style={{...F, fontSize: 22, color: '#cfd6e6', marginBottom: 4}}>👑 BIGGEST EMPIRES</div>
+      <div style={{...F, fontSize: 22, color: '#cfd6e6', marginBottom: 4}}>{N.topLabel || '👑 BIGGEST EMPIRES'}</div>
       {(top.slice(1) as [number, number][]).map(([k, p], i) => (
         <div key={k} style={{display: 'flex', alignItems: 'center', gap: 10, marginTop: 5}}>
           <span style={{...F, fontSize: 26, color: i === 0 ? GOLD : '#fff', width: 20}}>{i + 1}</span><RectFlag k={k} w={44} />
           <span style={{...F, fontSize: 25, color: '#fff', flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{NM(k)}</span>
-          <span style={{...F, fontSize: 25, color: i === 0 ? GOLD : '#fff'}}>{p.toFixed(0)}%</span>
+          <span style={{...F, fontSize: 25, color: i === 0 ? GOLD : '#fff'}}>{N.topFmt === 'raw' ? `${p}${N.topSuf || ''}` : `${p.toFixed(0)}%`}</span>
         </div>))}
     </div>);
   // marcador de países pequeños que caen (para que se vean)
@@ -93,6 +93,35 @@ export const NarHud: React.FC<{D: any; t: number; cam: Cam}> = ({D, t, cam}) => 
         <div style={{position: 'absolute', left: -r, top: -r, width: r * 2, height: r * 2, borderRadius: '50%', border: `5px solid ${won ? RED : GOLD}`, boxShadow: `0 0 0 3px ${INK}, 0 0 22px ${won ? RED : GOLD}`}} />
         <div style={{position: 'absolute', left: 0, top: r + 10, transform: 'translateX(-50%)', display: 'flex', alignItems: 'center', gap: 8, background: INK, borderRadius: 10, padding: '4px 10px 0', whiteSpace: 'nowrap'}}>
           <RectFlag k={won ? A : k} w={34} /><span style={{...F, fontSize: 24, color: '#fff'}}>{NM(k)}{won ? ' ✖' : ''}</span>
+        </div>
+      </div>);
+  }
+  // coalición (arriba der.): rejilla de banderas que crece
+  if (N.coal && t < endT) {
+    const cc = (N.coal as any[]).filter((c: any) => c[0] <= t).slice(-1)[0];
+    if (cc) {
+      const ks = cc[1] as number[]; const tl = cc[0];
+      out.push(
+        <div key="coal" style={{position: 'absolute', right: 32, top: 28, zIndex: 30, opacity: hudA, background: DARK, border: `4px solid ${INK}`, borderRadius: 18, padding: '8px 14px 10px', boxShadow: '0 6px 0 rgba(0,0,0,0.35)', width: 336}}>
+          <div style={{...F, fontSize: 22, color: '#cfd6e6', marginBottom: 6}}>{N.coalLabel || '⚔️ THE COALITION'}</div>
+          <div style={{display: 'flex', flexWrap: 'wrap', gap: 8}}>
+            {ks.map((k: number, i: number) => { const nw = i === ks.length - 1 ? pop(t, tl, 10) : 1; return (
+              <div key={k} style={{transform: `scale(${nw})`}}><RectFlag k={k} w={68} /></div>); })}
+          </div>
+        </div>);
+    }
+  }
+  // etiquetas sobre países: [t0, t1, k, texto, color, anillo]
+  for (const tg of (N.tags || []) as any[]) {
+    const [t0, t1, k, txt, col, ring] = tg; if (t < t0 - 0.05 || t > t1 + 0.3) continue;
+    const c = PIECES_C(k); const [sx0, sy0] = toS(c[0], c[1], cam);
+    const sx = cl(sx0, 140, VW - 140), sy = cl(sy0, 150, VH - 160);
+    const a = fadeW(t, t0, t1 + 0.3, 0.2); const s = pop(t, t0, 11); const r = 36 + 8 * Math.sin(t * 8);
+    out.push(
+      <div key={'tg' + t0 + '_' + k} style={{position: 'absolute', left: sx, top: sy, zIndex: 31, opacity: a, pointerEvents: 'none'}}>
+        {ring ? <div style={{position: 'absolute', left: -r, top: -r, width: r * 2, height: r * 2, borderRadius: '50%', border: `5px solid ${col || GOLD}`, boxShadow: `0 0 0 3px ${INK}, 0 0 22px ${col || GOLD}`}} /> : null}
+        <div style={{position: 'absolute', left: 0, top: ring ? r + 10 : -24, transform: `translateX(-50%) scale(${s})`, display: 'flex', alignItems: 'center', gap: 8, background: INK, border: `3px solid ${col || GOLD}`, borderRadius: 12, padding: '4px 12px 0', whiteSpace: 'nowrap'}}>
+          <RectFlag k={k} w={36} /><span style={{...F, fontSize: 28, color: '#fff'}}>{txt}</span>
         </div>
       </div>);
   }
