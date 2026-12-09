@@ -3,6 +3,7 @@ import {AbsoluteFill, Img, staticFile, useCurrentFrame, Easing, delayRender, con
 import '@fontsource/lilita-one';
 import TL from './timeline3.json';
 import {Ball2, Mood} from '../lava2/Ball2';
+import {LavaGL, useLavaGL} from './LavaGL';
 
 const D: any = TL;
 export const LAVA3_FRAMES: number = D.frames;
@@ -428,7 +429,7 @@ const Scroller: React.FC<{bg: string; t: number; speed: number}> = ({bg, t, spee
 };
 const TINT: Record<string, string> = {warm: 'sepia(0.08) saturate(1.05)', red: 'sepia(0.12) hue-rotate(-6deg)', night: 'brightness(0.9)', dusk: 'sepia(0.1) brightness(0.97)', cool: 'saturate(0.97)', party: 'saturate(1.08)', none: ''};
 
-const World: React.FC<{t: number; sc: any; layers: any[]; f: number}> = ({t, sc, layers}) => {
+const World: React.FC<{t: number; sc: any; layers: any[]; f: number}> = ({t, sc, layers, f}) => {
   const balls: string[] = D.all;
   const cur = D.lines.filter((l: any) => t >= l.t && t < l.t + l.d && l.si === sc.i);
   const speaking: Record<string, any> = {}; for (const l of cur) speaking[l.who] = l;
@@ -443,11 +444,12 @@ const World: React.FC<{t: number; sc: any; layers: any[]; f: number}> = ({t, sc,
       <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>{AMB[sc.bg]?.(t)}</svg>
       <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
         <FX t={t} sc={sc} />
-        {layers.map((L, i) => <LavaLayer key={i} L={L} t={t} id={'lv' + i} />)}
-        {layers.map((L, i) => L.front ? <image key={'fr' + i} href={S3('spr/front.png')} x={L.front[0] - 480} y={L.front[1] - 330 + Math.sin(t * 4) * 6} width={600} height={313} /> : null)}
-        {layers.map((L, i) => <LavaParticles key={'pp' + i} L={L} />)}
       </svg>
       {anyLava && <LavaLight layers={layers} />}
+      {layers.length > 0 && <LavaGL f={f} t={t} flow={layers[0].fv || [0, 0]} />}
+      <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+        {layers.map((L, i) => <LavaParticles key={'pp' + i} L={L} />)}
+      </svg>
       <Props t={t} sc={sc} />
       {items.map(({c, s}, i) => {
         const b = D.balls[c]; const st = b.stone; const stoneP = st ? clamp((t - st[0] - 0.55 * st[1]) / (0.45 * st[1])) : 0;
@@ -487,8 +489,9 @@ const World: React.FC<{t: number; sc: any; layers: any[]; f: number}> = ({t, sc,
 export const LavaHotel3: React.FC = () => {
   const f = useCurrentFrame();
   const ok = useLava();
+  const ok2 = useLavaGL();
   const t = f / FPS;
-  if (!ok || !LAVA) return null;
+  if (!ok || !ok2 || !LAVA) return null;
   const hm = hookMap(t);
   const inHook = !!hm;
   const tS = hm ? hm.tS : t;
