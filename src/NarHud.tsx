@@ -115,6 +115,7 @@ export const NarHud: React.FC<{D: any; t: number; cam: Cam}> = ({D, t, cam}) => 
   for (const tg of (N.tags || []) as any[]) {
     const [t0, t1, k, txt, col, ring] = tg; if (t < t0 - 0.05 || t > t1 + 0.3) continue;
     const c = PIECES_C(k); const [sx0, sy0] = toS(c[0], c[1], cam);
+    if (N.tagsHideOff && (sx0 < 20 || sx0 > VW - 20 || sy0 < 60 || sy0 > VH - 40)) continue;
     const sx = cl(sx0, 140, VW - 140), sy = cl(sy0, 150, VH - 160);
     const a = fadeW(t, t0, t1 + 0.3, 0.2); const s = pop(t, t0, 11); const r = 36 + 8 * Math.sin(t * 8);
     out.push(
