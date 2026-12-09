@@ -644,6 +644,86 @@ const Overlays: React.FC<{t: number; sc: any; pos: Record<string, P>; cur: any}>
   return <>{out}</>;
 };
 
+
+// ---------- 2D cinematic replacements for the 3D shots ----------
+const STAIRS = [[0.40, 0.63], [0.725, 0.335], [0.90, 0.335]].map(([x, y]) => [x * W, y * H]);
+const onPath = (d: number) => { // d in px along STAIRS
+  const a = STAIRS[0], b = STAIRS[1], c = STAIRS[2]; const l1 = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  if (d <= l1) {const k = d / l1; return [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];}
+  const k = clamp((d - l1) / Math.hypot(c[0] - b[0], c[1] - b[1])); return [lerp(b[0], c[0], k), lerp(b[1], c[1], k)];
+};
+const PATHLEN = Math.hypot(STAIRS[1][0] - STAIRS[0][0], STAIRS[1][1] - STAIRS[0][1]) + Math.hypot(STAIRS[2][0] - STAIRS[1][0], 0);
+const RiseLava: React.FC<{t: number; yt: number}> = ({t, yt}) => {
+  const pts: string[] = [];
+  for (let x = -40; x <= W + 40; x += 40) pts.push(`${x},${yt + Math.sin(x * 0.015 + t * 2) * 10}`);
+  return <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+    <LavaSurface d={`M-40 ${H + 60} L${pts.join(' L')} L${W + 40} ${H + 60} Z`} t={t} />
+    <Particles n={30} t={t} x={0} y={yt - 300} w={W} h={320} color="#ffb347" size={4} speed={0.5} seed={3} /></svg>;
+};
+const FallShot: React.FC<{sc: any; t: number}> = ({sc, t}) => {
+  const u = t - sc.t0; const st = stoneOf('CL'); const ts = st ? st[2] - sc.t0 : 7.5; const tf = ts - 1.2;
+  const cast: string[] = (sc.cast || []).filter((c: string) => c !== 'CL');
+  const order = [...cast, 'CL'];
+  const lv = 0.5 + 0.13 * ease(u / 10); const yt = (1.04 - lv * 0.48) * H;
+  // camera: wide, then crash zoom on Chile
+  const [cx0, cy0] = onPath(40 + Math.min(u, tf) * 30);
+  const z = ease((u - tf + 0.3) / 0.5) * (1 - ease((u - ts - 1.6) / 0.6));
+  let camS = 1.12 + 0.03 * u, camX = W * 0.6, camY = H * 0.5;
+  camS = lerp(camS, 1.55, z); camX = lerp(camX, cx0, z); camY = lerp(camY, cy0 - 60, z);
+  camX = clamp(camX, W / 2 / camS, W - W / 2 / camS); camY = clamp(camY, H / 2 / camS, H - H / 2 / camS);
+  const shake = u > tf && u < tf + 1.6 ? Math.sin(u * 70) * 6 : 0;
+  return (
+    <AbsoluteFill style={{transform: `translate(${W / 2 - camX * camS + shake}px, ${H / 2 - camY * camS}px) scale(${camS})`, transformOrigin: '0 0'}}>
+      <Img src={S2('bg/stairs.jpg')} style={{position: 'absolute', width: W, height: H}} />
+      <AbsoluteFill style={{background: 'linear-gradient(transparent 40%, rgba(255,90,0,0.25))'}} />
+      {order.map((c, i) => {
+        const r = 56; const d = 40 + u * 30 + (order.length - 1 - i) * 95; if (d > PATHLEN + 30) return null;
+        let [x, y] = onPath(Math.max(0, d)); let rot = 6, dy = -Math.abs(Math.sin(u * 9 + i)) * 16, mood: Mood = 'scared';
+        let stone = 0;
+        if (c === 'CL') {
+          if (u > tf) { // trip and tumble down
+            const k = clamp((u - tf) / 1.3); const [x0, y0] = onPath(40 + tf * 30);
+            x = lerp(x0, STAIRS[0][0] - 40, ease(k)); y = lerp(y0, yt - 20, ease(k)); dy = -Math.abs(Math.sin(k * Math.PI * 3)) * 60 * (1 - k); rot = -k * 720; mood = 'shock';
+          }
+          if (u > ts) {stone = clamp((u - ts) / 1.2); rot = -720; dy = 0; mood = 'dead';}
+          if (u > tf - 0.6 && u < tf) mood = 'happy';
+        }
+        if (u > ts && c !== 'CL') mood = 'sad';
+        const cur = D.lines.find((l: any) => l.who === c && u + sc.t0 >= l.t && u + sc.t0 < l.t + l.d);
+        const fi = cur ? Math.floor((u + sc.t0 - cur.t) * 30) : -1; const talk = cur && fi < cur.env.length ? cur.env[fi] : 0;
+        return <div key={c} style={{position: 'absolute', left: x - r * 1.5, top: y - r * 2.6 + dy, width: r * 3, height: r * 3.2, transform: `rotate(${rot}deg)`, transformOrigin: '50% 72%'}}>
+          <Ball2 c={c} r={r} t={t} mood={cur ? moodOf(cur.e, cur.f) : mood} talk={talk} stone={stone} seed={i} /></div>;
+      })}
+      {u > ts && u < ts + 1.5 && (() => {const [x, y] = [STAIRS[0][0] - 40, yt - 20]; const k = (u - ts) / 1.5;
+        return <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>{Array.from({length: 18}).map((_, j) => {const a = j / 18 * Math.PI * 2; return <circle key={j} cx={x + Math.cos(a) * 140 * k} cy={y - 60 + Math.sin(a) * 70 * k} r={14 * (1 - k) + 4} fill="#bdb6ad" opacity={1 - k} />;})}</svg>;})()}
+      <RiseLava t={t} yt={yt} />
+    </AbsoluteFill>
+  );
+};
+const TakeoffShot: React.FC<{sc: any; t: number}> = ({sc, t}) => {
+  const u = t - sc.t0; const dur = sc.t1 - sc.t0;
+  const lv = 0.35 + 0.35 * ease(u / dur); const yt = (1.04 - lv * 0.48) * H;
+  const hw = 0.48 * W; const k = ease((u - 0.8) / (dur - 1.5));
+  const hx = lerp(0.52 * W, 1.35 * W, Math.pow(k, 1.6)), hy = lerp(0.80 * H - hw * 0.5, -0.45 * H, k) + Math.sin(u * 2.5) * 6;
+  const hs = lerp(1, 0.45, k); const tilt = -8 * ease((u - 1.5) / 1.5);
+  const camS = 1.06 + 0.04 * u; const pan = -k * 120;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{transform: `translate(${pan}px, ${k * 60}px) scale(${camS})`, transformOrigin: '50% 60%'}}>
+        <Img src={S2('bg/helipad.jpg')} style={{position: 'absolute', width: W, height: H}} />
+        <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}><Eruption t={t} x={0.62 * W} y={0.22 * H} s={0.9} /></svg>
+        <div style={{position: 'absolute', left: 0.17 * W - 90, top: 0.74 * H - 150}}><Ball2 c="NZ" r={60} t={t} mood="dead" stone={1} /></div>
+        <RiseLava t={t} yt={yt} />
+      </AbsoluteFill>
+      <div style={{position: 'absolute', left: hx - hw * hs / 2, top: hy, width: hw * hs, transform: `rotate(${tilt}deg)`}}>
+        <Img src={S2('spr/heli.png')} style={{width: '100%'}} />
+        <svg width={hw * hs} height={60} style={{position: 'absolute', left: 0, top: -6}}><ellipse cx={hw * hs * 0.42} cy={28} rx={hw * hs * 0.42} ry={9 * hs} fill="#cfd6de" opacity={0.55} /><ellipse cx={hw * hs * 0.42} cy={28} rx={hw * hs * 0.42 * Math.abs(Math.sin(t * 40))} ry={6 * hs} fill="#333" opacity={0.6} /></svg>
+      </div>
+      <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>{Array.from({length: 24}).map((_, j) => {const ph = (u * 1.5 + hash(j)) % 1; const x = hx + (hash(j + 2) - 0.5) * hw * hs; return <path key={j} d={`M${x} ${hy + hw * hs * 0.55 + ph * 220} l${(hash(j) - 0.5) * 60} 40`} stroke="#fff" strokeWidth={3} opacity={0.35 * (1 - ph) * (1 - k)} />;})}</svg>
+    </AbsoluteFill>
+  );
+};
+
 // ---------- main ----------
 export const LavaHotel2: React.FC = () => {
   const f = useCurrentFrame();
@@ -681,7 +761,7 @@ export const LavaHotel2: React.FC = () => {
 
   let worldContent: React.ReactNode = null;
   if (sc.kind === '3d' && !HAS3D) {
-    worldContent = <><Img src={S2('bg/' + (sc.clip === 'S1' ? 'stairs' : 'helipad') + '.jpg')} style={{position: 'absolute', width: W, height: H}} /><AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}><Stroke txt={'3D ' + sc.clip} size={140} /></AbsoluteFill></>;
+    worldContent = sc.clip === 'S1' ? <FallShot sc={sc} t={t} /> : <TakeoffShot sc={sc} t={t} />;
   } else if (sc.kind === '3d') {
     worldContent = <Sequence from={Math.round(sc.clip_t0 * D.fps)} layout="none"><OffthreadVideo src={S2('3d/' + sc.clip + '.mp4')} style={{width: W, height: H}} muted /></Sequence>;
   } else if (sc.kind === 'run' || sc.kind === 'cart') {
