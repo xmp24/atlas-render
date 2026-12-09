@@ -102,9 +102,16 @@ import {ThumbRel} from './ThumbsRel';
 import {ThumbTeams} from './ThumbsTeams';
 import REL3TL from './rel3-tl.json';
 import {DefendIN, defendFrames} from './Defend';
+import {EmpRuled, empFrames} from './Emp';
 import REL2TL from './rel2-tl.json';
 export const RootHW: React.FC = () => (
   <>
+    <Composition id="EmpRuled" component={EmpRuled} durationInFrames={empFrames(60)} fps={60} width={1920} height={1080} />
+    <Composition id="DefID" component={DefendIN} durationInFrames={defendFrames(60, 'defid')} fps={60} width={1920} height={1080} defaultProps={{v: 'defid'}} />
+    <Composition id="DefUS" component={DefendIN} durationInFrames={defendFrames(60, 'defus')} fps={60} width={1920} height={1080} defaultProps={{v: 'defus'}} />
+    <Composition id="LovIN" component={DefendIN} durationInFrames={defendFrames(60, 'lovin')} fps={60} width={1920} height={1080} defaultProps={{v: 'lovin'}} />
+    <Composition id="LovID" component={DefendIN} durationInFrames={defendFrames(60, 'lovid')} fps={60} width={1920} height={1080} defaultProps={{v: 'lovid'}} />
+    <Composition id="LovUS" component={DefendIN} durationInFrames={defendFrames(60, 'lovus')} fps={60} width={1920} height={1080} defaultProps={{v: 'lovus'}} />
     <Composition id="DefIN" component={DefendIN} durationInFrames={defendFrames(60)} fps={60} width={1920} height={1080} />
     <Composition id="HWTest" component={HWTest} durationInFrames={1800} fps={30} width={1920} height={1080} />
     <Composition id="SameArmy" component={SameArmy} durationInFrames={SA_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: true}} />

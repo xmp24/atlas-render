@@ -5,6 +5,12 @@ import {PIECES, PIECES_OF, MAINPIECE} from './PolyWorld';
 import {flagBmp, KOF, NK, IMG, COUNTRIES} from './HexWorld';
 const REAL = new Set<number>(COUNTRIES.map((c, i) => (c.cont !== 'XX' ? i : -1)).filter((i) => i >= 0));
 import DJ from './hw/defin.json';
+import J_DID from './hw/defid.json';
+import J_DUS from './hw/defus.json';
+import J_LIN from './hw/lovin.json';
+import J_LID from './hw/lovid.json';
+import J_LUS from './hw/lovus.json';
+const JS: Record<string, any> = {defin: DJ, defid: J_DID, defus: J_DUS, lovin: J_LIN, lovid: J_LID, lovus: J_LUS};
 
 const fh = delayRender('defend-fonts');
 Promise.all([
@@ -15,11 +21,12 @@ Promise.all([
 ]).then((fs) => { fs.forEach((f) => document.fonts.add(f)); continueRender(fh); }).catch(() => continueRender(fh));
 
 type Item = {k: string; n: string; side: 'D' | 'N' | 'A'; why: string; t0: number; tr: number; t1: number; reg: string};
-const D: any = DJ;
-const ITEMS: Item[] = D.items;
+let D: any = DJ;
+let ITEMS: Item[] = D.items;
 const COL = {D: '#27d36a', N: '#c9ced6', A: '#ff3b30'} as const;
 const COLD = {D: '#0f7a3a', N: '#5b6270', A: '#a3150e'} as const;
-const LABEL = {D: 'DEFENDS', N: 'NEUTRAL', A: 'ATTACKS'} as const;
+let LABEL: any = {D: 'DEFENDS', N: 'NEUTRAL', A: 'ATTACKS'};
+let LOVE = false;
 const W = 1920, H = 1080;
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const ease = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
@@ -27,9 +34,15 @@ const back = (u: number) => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.
 const hash = (i: number) => { let x = (i * 2654435761) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; x ^= x >>> 13; return (x >>> 0) / 4294967296; };
 
 // estado por país
-const SIDE = new Map<number, Item>();
-ITEMS.forEach((it) => SIDE.set(KOF[it.k], it));
-const KIN = KOF['IN'];
+let SIDE = new Map<number, Item>();
+let KIN = KOF['IN'];
+let TGT = 'IN';
+let CUR = '';
+const useV = (v: string) => {
+  if (v === CUR) return; CUR = v; D = JS[v]; ITEMS = D.items; SIDE = new Map(); ITEMS.forEach((it) => SIDE.set(KOF[it.k], it));
+  TGT = D.target || 'IN'; KIN = KOF[TGT]; LOVE = D.mode === 'love';
+  LABEL = LOVE ? {D: 'LOVES', N: 'NEUTRAL', A: 'HATES'} : {D: 'DEFENDS', N: 'NEUTRAL', A: 'ATTACKS'};
+};
 // caja de bandera por país = pieza principal; otras piezas usan su caja
 const camAt = (t: number) => {
   const K = D.cam as number[][];
@@ -63,6 +76,7 @@ const drawEyes = (ctx: CanvasRenderingContext2D, x: number, y: number, e: number
     // pupila
     const pr = e * 0.24;
     const px = (look + (side === 'A' ? -sgn * 0.08 : 0)) * e, py = side === 'N' ? e * 0.12 : e * 0.04;
+    if (LOVE && side === 'D') { const hr = e * 0.3; ctx.fillStyle = '#ff2e63'; ctx.beginPath(); ctx.moveTo(px, py + hr * 0.9); ctx.bezierCurveTo(px - hr * 1.6, py - hr * 0.2, px - hr * 0.7, py - hr * 1.4, px, py - hr * 0.5); ctx.bezierCurveTo(px + hr * 0.7, py - hr * 1.4, px + hr * 1.6, py - hr * 0.2, px, py + hr * 0.9); ctx.fill(); ctx.restore(); ctx.restore(); continue; }
     ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2);
     ctx.fillStyle = side === 'A' ? '#d1170c' : side === 'D' ? '#1b3a8a' : side === 'I' ? '#6b3a1a' : '#2b2b2b'; ctx.fill();
     ctx.beginPath(); ctx.arc(px, py, pr * 0.5, 0, Math.PI * 2); ctx.fillStyle = '#000'; ctx.fill();
@@ -184,20 +198,20 @@ const Hud: React.FC<{t: number}> = ({t}) => {
     <AbsoluteFill style={{opacity: hudIn}}>
       {/* barra superior */}
       <div style={{position: 'absolute', top: 18, left: 960 - 430, width: 860, height: 54, display: 'flex', alignItems: 'center', gap: 12}}>
-        <div style={{...F, fontSize: 30, color: COL.A, ...stroke(), width: 150, textAlign: 'right'}}>{pct(n.A)}% ⚔️</div>
+        <div style={{...F, fontSize: 30, color: COL.A, ...stroke(), width: 150, textAlign: 'right'}}>{pct(n.A)}% {LOVE ? '😡' : '⚔️'}</div>
         <div style={{flex: 1, height: 30, borderRadius: 16, border: '4px solid #111', background: COL.N, overflow: 'hidden', position: 'relative', boxShadow: '0 4px 0 #0008'}}>
           <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: `${wA}%`, background: 'linear-gradient(#ff6a5f,#d9180d)'}} />
           <div style={{position: 'absolute', right: 0, top: 0, bottom: 0, width: `${wD}%`, background: 'linear-gradient(#5cf08f,#16a34a)'}} />
         </div>
-        <div style={{...F, fontSize: 30, color: COL.D, ...stroke(), width: 150}}>🛡️ {pct(n.D)}%</div>
+        <div style={{...F, fontSize: 30, color: COL.D, ...stroke(), width: 150}}>{LOVE ? '❤️' : '🛡️'} {pct(n.D)}%</div>
       </div>
-      <div style={{position: 'absolute', top: 74, width: '100%', textAlign: 'center', ...F, fontSize: 24, color: '#fff', ...stroke('#111', 4)}}>WHO WOULD DEFEND INDIA?</div>
+      <div style={{position: 'absolute', top: 74, width: '100%', textAlign: 'center', ...F, fontSize: 24, color: '#fff', ...stroke('#111', 4)}}>{D.hud}</div>
       {/* contadores */}
       <div style={{position: 'absolute', left: 34, bottom: 34, display: 'flex', gap: 16}}>
         {(['D', 'N', 'A'] as const).map((sd) => (
           <div key={sd} style={{width: 118, padding: '8px 0 6px', borderRadius: 16, background: '#111c', border: `4px solid ${COL[sd]}`, textAlign: 'center'}}>
             <div style={{...F, fontSize: 52, color: COL[sd], ...stroke('#000', 4), transform: `scale(${bump(sd)})`}}>{n[sd]}</div>
-            <div style={{...F, fontSize: 19, color: '#fff'}}>{sd === 'D' ? 'DEFEND' : sd === 'N' ? 'NEUTRAL' : 'ATTACK'}</div>
+            <div style={{...F, fontSize: 19, color: '#fff'}}>{LOVE ? (sd === 'D' ? 'LOVE' : sd === 'N' ? 'NEUTRAL' : 'HATE') : (sd === 'D' ? 'DEFEND' : sd === 'N' ? 'NEUTRAL' : 'ATTACK')}</div>
           </div>
         ))}
       </div>
@@ -227,11 +241,11 @@ const Hud: React.FC<{t: number}> = ({t}) => {
             <div style={{display: 'flex', alignItems: 'center', gap: 14, padding: '10px 16px', borderRadius: 18, background: '#0d1628f2', border: `4px solid ${v > 0 ? COL[cur.side] : '#fff6'}`, boxShadow: v > 0 ? `0 0 26px ${COL[cur.side]}88` : 'none'}}>
               <Flag c={cur.k} w={70} />
               <div style={{...F, fontSize: cur.n.length > 16 ? 26 : 32, color: '#fff', flex: 1, whiteSpace: 'nowrap'}}>{cur.n.toUpperCase()}</div>
-              <div style={{...F, fontSize: 26, color: v > 0 ? '#111' : '#fff', background: v > 0 ? COL[cur.side] : '#fff2', padding: '6px 14px', borderRadius: 12, transform: `scale(${v > 0 ? back(v) : 1})`, minWidth: 150, textAlign: 'center'}}>
-                {v > 0 ? (cur.side === 'D' ? '🛡️ DEFENDS' : cur.side === 'A' ? '⚔️ ATTACKS' : '😐 NEUTRAL') : '...'}
+              <div style={{...F, fontSize: 26, color: v > 0 ? '#111' : '#fff', background: v > 0 ? COL[cur.side] : '#fff2', padding: '6px 14px', borderRadius: 12, transform: `scale(${v > 0 ? back(v) : 1})`, minWidth: 150, textAlign: 'center', whiteSpace: 'nowrap'}}>
+                {v > 0 ? (LOVE ? (cur.side === 'D' ? '❤️ LOVES' : cur.side === 'A' ? '😡 HATES' : '😐 NEUTRAL') : (cur.side === 'D' ? '🛡️ DEFENDS' : cur.side === 'A' ? '⚔️ ATTACKS' : '😐 NEUTRAL')) : '...'}
               </div>
-              <div style={{...F, fontSize: 26, color: '#ffb347'}}>INDIA</div>
-              <Flag c="IN" w={56} />
+              <div style={{...F, fontSize: 26, color: '#ffb347'}}>{D.tname}</div>
+              <Flag c={TGT} w={56} />
             </div>
           </div>
         );
@@ -256,11 +270,11 @@ const Intro: React.FC<{t: number}> = ({t}) => {
     <AbsoluteFill style={{opacity: o}}>
       <AbsoluteFill style={{boxShadow: `inset 0 0 220px rgba(255,30,30,${flash})`}} />
       <div style={{position: 'absolute', top: 70, width: '100%', textAlign: 'center'}}>
-        <div style={{...F, fontSize: 104, color: '#fff', ...stroke('#111', 12), transform: `scale(${a})`}}>WHO WOULD DEFEND</div>
-        <div style={{...F, fontSize: 150, color: '#ff9933', ...stroke('#111', 14), transform: `scale(${b})`, marginTop: -16}}>INDIA?</div>
+        <div style={{...F, fontSize: 104, color: '#fff', ...stroke('#111', 12), transform: `scale(${a})`}}>{D.i1}</div>
+        <div style={{...F, fontSize: 150, color: D.c2 || '#ff9933', ...stroke('#111', 14), transform: `scale(${b})`, marginTop: -16}}>{D.i2}</div>
       </div>
       <div style={{position: 'absolute', bottom: 90, width: '100%', textAlign: 'center', opacity: c}}>
-        <span style={{...F, fontSize: 56, color: '#fff', background: '#d9180d', padding: '6px 26px', borderRadius: 14, border: '5px solid #111'}}>⚠️ IF IT WAS ATTACKED ⚠️</span>
+        <span style={{...F, fontSize: 56, color: '#fff', background: '#d9180d', padding: '6px 26px', borderRadius: 14, border: '5px solid #111'}}>{D.isub}</span>
       </div>
     </AbsoluteFill>
   );
@@ -280,15 +294,15 @@ const Outro: React.FC<{t: number}> = ({t}) => {
           {(['D', 'N', 'A'] as const).map((sd, i) => (
             <div key={sd} style={{width: 330, padding: '20px 0', borderRadius: 26, background: '#0d1628f0', border: `7px solid ${COL[sd]}`, textAlign: 'center', transform: `scale(${u(i * 0.3)})`}}>
               <div style={{...F, fontSize: 150, color: COL[sd], ...stroke('#000', 8)}}>{n[sd]}</div>
-              <div style={{...F, fontSize: 46, color: '#fff'}}>{sd === 'D' ? '🛡️ DEFEND' : sd === 'N' ? '😐 NEUTRAL' : '⚔️ ATTACK'}</div>
+              <div style={{...F, fontSize: 46, color: '#fff'}}>{LOVE ? (sd === 'D' ? '❤️ LOVE' : sd === 'N' ? '😐 NEUTRAL' : '😡 HATE') : (sd === 'D' ? '🛡️ DEFEND' : sd === 'N' ? '😐 NEUTRAL' : '⚔️ ATTACK')}</div>
             </div>
           ))}
         </div>
       )}
       {q && (
         <div style={{position: 'absolute', top: 330, width: '100%', textAlign: 'center', transform: `scale(${qu})`}}>
-          <div style={{...F, fontSize: 96, color: '#fff', ...stroke('#111', 12)}}>WOULD YOUR COUNTRY</div>
-          <div style={{...F, fontSize: 120, color: '#27d36a', ...stroke('#111', 14)}}>DEFEND INDIA?</div>
+          <div style={{...F, fontSize: 96, color: '#fff', ...stroke('#111', 12)}}>{D.q1}</div>
+          <div style={{...F, fontSize: 120, color: LOVE ? '#ff4d7a' : '#27d36a', ...stroke('#111', 14)}}>{D.q2}</div>
           <div style={{...F, fontSize: 48, color: '#ffd23f', ...stroke('#111', 6), marginTop: 10}}>👇 COMMENT BELOW 👇</div>
         </div>
       )}
@@ -296,7 +310,8 @@ const Outro: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-export const DefendIN: React.FC = () => {
+export const DefendIN: React.FC<{v?: string}> = ({v = 'defin'}) => {
+  useV(v);
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const t = f / fps;
   return (
@@ -308,4 +323,4 @@ export const DefendIN: React.FC = () => {
     </AbsoluteFill>
   );
 };
-export const defendFrames = (fps: number) => Math.round(D.dur * fps);
+export const defendFrames = (fps: number, v = 'defin') => Math.round(JS[v].dur * fps);
