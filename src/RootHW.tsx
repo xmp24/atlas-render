@@ -223,6 +223,7 @@ export const RootHW: React.FC = () => (
     <Composition id="V-usa60" component={Indo2} durationInFrames={indoFrames('usa2') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'usa2'}} />
     <Composition id="V-nuke60" component={Indo2} durationInFrames={indoFrames('nuke') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'nuke'}} />
     <Composition id="V-y1000" component={Indo2} durationInFrames={indoFrames('y1000') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'y1000'}} />
+    <Composition id="V-rome60" component={Indo2} durationInFrames={indoFrames('rome') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'rome'}} />
     <Composition id="V-ecfe60" component={Indo2} durationInFrames={indoFrames('ecfe') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'ecfe'}} />
     <Composition id="V-ecfe" component={Indo2} durationInFrames={indoFrames('ecfe')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'ecfe'}} />
     <Composition id="V-nar60" component={Indo2} durationInFrames={indoFrames('nar') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'nar'}} />
