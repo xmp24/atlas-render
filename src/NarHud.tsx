@@ -98,15 +98,18 @@ export const NarHud: React.FC<{D: any; t: number; cam: Cam}> = ({D, t, cam}) => 
   }
   // coalición (arriba der.): rejilla de banderas que crece
   if (N.coal && t < endT) {
-    const cc = (N.coal as any[]).filter((c: any) => c[0] <= t).slice(-1)[0];
+    const past = (N.coal as any[]).filter((c: any) => c[0] <= t);
+    const cc = past.slice(-1)[0];
     if (cc) {
       const ks = cc[1] as number[]; const tl = cc[0];
+      const prevN = past.length > 1 ? (past[past.length - 2][1] as number[]).length : 0;
+      const fw = ks.length > 60 ? 22 : ks.length > 30 ? 30 : ks.length > 12 ? 42 : 68;
       out.push(
         <div key="coal" style={{position: 'absolute', right: 32, top: 28, zIndex: 30, opacity: hudA, background: DARK, border: `4px solid ${INK}`, borderRadius: 18, padding: '8px 14px 10px', boxShadow: '0 6px 0 rgba(0,0,0,0.35)', width: 336}}>
           <div style={{...F, fontSize: 22, color: '#cfd6e6', marginBottom: 6}}>{N.coalLabel || '⚔️ THE COALITION'}</div>
-          <div style={{display: 'flex', flexWrap: 'wrap', gap: 8}}>
-            {ks.map((k: number, i: number) => { const nw = i === ks.length - 1 ? pop(t, tl, 10) : 1; return (
-              <div key={k} style={{transform: `scale(${nw})`}}><RectFlag k={k} w={68} /></div>); })}
+          <div style={{display: 'flex', flexWrap: 'wrap', gap: ks.length > 30 ? 4 : 8}}>
+            {ks.map((k: number, i: number) => { const nw = i >= prevN ? pop(t, tl + Math.min(1.2, (i - prevN) * 0.04), 10) : 1; return (
+              <div key={k} style={{transform: `scale(${nw})`}}><RectFlag k={k} w={fw} /></div>); })}
           </div>
         </div>);
     }

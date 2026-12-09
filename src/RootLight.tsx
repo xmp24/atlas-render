@@ -7,5 +7,6 @@ export const LightComps: React.FC = () => (<>
   <Composition id="V-y1000" component={Indo2} durationInFrames={indoFrames('y1000') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'y1000'}} />
   <Composition id="V-same60" component={Indo2} durationInFrames={indoFrames('same') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'same'}} />
   <Composition id="V-amer60" component={Indo2} durationInFrames={indoFrames('amer') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'amer'}} />
+  <Composition id="V-usa360" component={Indo2} durationInFrames={indoFrames('usa3') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'usa3'}} />
   <Composition id="V-rome60" component={Indo2} durationInFrames={indoFrames('rome') * 2} fps={60} width={1920} height={1080} defaultProps={{audio: false, v: 'rome'}} />
 </>);
