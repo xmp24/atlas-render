@@ -276,7 +276,7 @@ export const LavaHotel: React.FC = () => {
       {/* speech */}
       {cur && cur.who !== 'NARR' && cur.who !== 'PILOT' && (() => {
         let x = layout(cur.who, t), y = GROUND - R * 1.6 - 18;
-        if (flying) {const hp = heliPos(t - heliEv.t - 1.2); x = hp.x; y = hp.y - 70;}
+        if (flying) {const hp = heliPos(t - heliEv.t - 1.2); x = hp.x; y = Math.max(330, hp.y - 110);}
         x = W / 2 + (x - W / 2) * camS + (W / 2 - camX) * 0.25 * camS;
         return <Bubble x={x} y={y} txt={cur.txt} prog={(t - cur.t) / (cur.d * 0.82)} />;
       })()}
@@ -303,8 +303,8 @@ export const LavaHotel: React.FC = () => {
 const HAS: Record<string, boolean> = {exterior: true, buffet: true, casino: true, gym: true, helipad: true, karaoke: true, laundry: true, pool: true, stairs: true, kitchen: true, corridor: true, lobby: true};
 
 const heliPos = (u: number) => {
-  const p = clamp(u / 9);
-  return {x: 1250 - 900 * p + Math.sin(u * 1.5) * 20, y: 520 - 330 * p + Math.sin(u * 2.3) * 12, s: 1 - 0.35 * p};
+  const p = clamp(u / 14);
+  return {x: 1250 - 520 * p + Math.sin(u * 1.5) * 20, y: 560 - 140 * p + Math.sin(u * 2.3) * 12, s: 1 - 0.2 * p};
 };
 const Heli: React.FC<{t: number; alive: string[]}> = ({t, alive}) => {
   const {x, y, s} = heliPos(t);
