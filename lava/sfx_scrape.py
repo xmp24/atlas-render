@@ -1,12 +1,17 @@
 import re, os, json, urllib.request, urllib.parse, time, html
 UA={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36'}
 def get(u):
-    try:
-        return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40).read()
-    except Exception as e:
-        print('ERR',u,e); return b''
+    for k in range(5):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40).read()
+        except Exception as e:
+            print('ERR',u,e)
+            if '429' in str(e) or 'Too Many' in str(e): time.sleep(25*(k+1)); continue
+            return b''
+    return b''
 os.makedirs('o/mixkit',exist_ok=True); os.makedirs('o/kenney',exist_ok=True); os.makedirs('o/pages',exist_ok=True)
-terms=['volcano','eruption','explosion','lava','bubbles','boiling','sizzle','fire','fire whoosh','rock','stone','rocks falling','debris','earthquake','rumble','whoosh','swoosh','swish','transition','footsteps','running','cartoon','boing','bounce','jump','pop','bubble pop','ding','bell','elevator','doors','correct','wrong','buzzer','game show','crowd','cheer','gasp','scream','surprise','slot machine','casino','roulette','coins','jackpot','door slam','metal','clang','door knock','rattle','helicopter','extinguisher','spray','splash','water','washing machine','alarm','fire alarm','heartbeat','riser','suspense','impact','cinematic','hit','glass','cart','wheels','wind','microphone','feedback','pouring','liquid','frying','kitchen','typing','crack','crumble','punch','thud','falling','ambience','drone','tension','horror','comedy','funny','sad','fail','win','magic','spin']
+import sys
+terms=os.environ.get('TERMS','').split(',') if os.environ.get('TERMS') else ['volcano','eruption','explosion','lava','bubbles','boiling','sizzle','fire','fire whoosh','rock','stone','rocks falling','debris','earthquake','rumble','whoosh','swoosh','swish','transition','footsteps','running','cartoon','boing','bounce','jump','pop','bubble pop','ding','bell','elevator','doors','correct','wrong','buzzer','game show','crowd','cheer','gasp','scream','surprise','slot machine','casino','roulette','coins','jackpot','door slam','metal','clang','door knock','rattle','helicopter','extinguisher','spray','splash','water','washing machine','alarm','fire alarm','heartbeat','riser','suspense','impact','cinematic','hit','glass','cart','wheels','wind','microphone','feedback','pouring','liquid','frying','kitchen','typing','crack','crumble','punch','thud','falling','ambience','drone','tension','horror','comedy','funny','sad','fail','win','magic','spin']
 slugs=set()
 for t in terms:
     slugs.add(t.replace(' ','-'))
@@ -25,10 +30,10 @@ def scrape(url,tag):
         found[sid]={'id':sid,'url':m.group(0),'title':title,'tags':{tag},'page':url}; n+=1
     return n
 for s in sorted(slugs):
-    for u in [f'https://mixkit.co/free-sound-effects/{s}/', f'https://mixkit.co/free-sound-effects/search/{urllib.parse.quote(s)}/', f'https://mixkit.co/free-sound-effects/search/?q={urllib.parse.quote(s.replace("-"," "))}']:
+    for u in [f'https://mixkit.co/free-sound-effects/{s}/', f'https://mixkit.co/free-sound-effects/search/?q={urllib.parse.quote(s.replace("-"," "))}']:
         n=scrape(u,s); print(s,u,n, flush=True)
         if n: break
-    time.sleep(0.3)
+    time.sleep(4)
 print('mixkit total',len(found))
 for sid,f in found.items():
     p=f'o/mixkit/{sid}.mp3'
