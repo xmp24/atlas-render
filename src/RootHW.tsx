@@ -1,3 +1,4 @@
+import {LavaHotel, LAVA_FRAMES} from './lava/Lava';
 import {Short, shFrames, SH} from './sh/Short';
 import {BrandLogo, BrandBanner} from './mcd/Brand';
 import {McMap, MC_FRAMES, McThumb} from './mcd/McMap';
@@ -209,6 +210,7 @@ export const RootHW: React.FC = () => (
     <Composition id="IndoShort4" component={Indo2} durationInFrames={1314} fps={30} width={1080} height={1920} defaultProps={{audio: false, v: 'd', W: 1080, H: 1920, off: 404.5, zf: 0.8, sdur: 43.8, hook: ["THE FINAL", "BOSS"], cta: ["IT LOOKS LOST...", "HOW DID IT WIN?"]}} />
     <Composition id="Cup" component={Cup} durationInFrames={CUP_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: true}} />
     <Composition id="CupN" component={Cup} durationInFrames={CUP_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: false}} />
+    <Composition id="LavaN" component={LavaHotel} durationInFrames={LAVA_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="IndoD" component={Indo2} durationInFrames={indoFrames('d')} fps={30} width={1920} height={1080} defaultProps={{audio: true, v: 'd'}} />
     <Composition id="IndoDN" component={Indo2} durationInFrames={indoFrames('d')} fps={30} width={1920} height={1080} defaultProps={{audio: false, v: 'd'}} />
     <Composition id="IndoC" component={Indo2} durationInFrames={indoFrames('c')} fps={30} width={1920} height={1080} defaultProps={{audio: true, v: 'c'}} />
