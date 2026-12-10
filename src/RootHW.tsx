@@ -106,11 +106,13 @@ import {EmpRuled, empFrames} from './Emp';
 import {EmpSize, empSizeFrames} from './EmpSize';
 import {FitIndia, fitFrames} from './FitIndia';
 import {FitArg, fitFrames as fitArFrames} from './FitArg';
+import {FitMx, fitFrames as fitMxFrames} from './FitMx';
 import REL2TL from './rel2-tl.json';
 export const RootHW: React.FC = () => (
   <>
     <Composition id="FitIndia" component={FitIndia} durationInFrames={fitFrames(60)} fps={60} width={1920} height={1080} />
     <Composition id="FitArg" component={FitArg} durationInFrames={fitArFrames(60)} fps={60} width={1920} height={1080} />
+    <Composition id="FitMx" component={FitMx} durationInFrames={fitMxFrames(60)} fps={60} width={1920} height={1080} />
     <Composition id="EmpSize" component={EmpSize} durationInFrames={empSizeFrames(60)} fps={60} width={1920} height={1080} />
     <Composition id="EmpRuled" component={EmpRuled} durationInFrames={empFrames(60)} fps={60} width={1920} height={1080} />
     <Composition id="DefID" component={DefendIN} durationInFrames={defendFrames(60, 'defid')} fps={60} width={1920} height={1080} defaultProps={{v: 'defid'}} />

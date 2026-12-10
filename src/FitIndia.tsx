@@ -309,5 +309,36 @@ const Cards: React.FC<{t: number}> = ({t}) => {
   return <AbsoluteFill>{out}</AbsoluteFill>;
 };
 
-export const FitIndia: React.FC = () => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps; return (<AbsoluteFill style={{background: '#4fa3df'}}><MapCanvas t={t} /><Hud t={t} /><Cards t={t} /></AbsoluteFill>); };
+// ---------- quick quiz insert (time-warp: map frozen during the beat) ----------
+const Quiz: React.FC<{q: number; W: any}> = ({q, W}) => {
+  const d = W.d; const fo = 1 - clamp((q - (d - 0.45)) / 0.45);
+  const dim = 0.4 + 0.18 * clamp(q / 0.3) * fo;
+  const u = back(clamp(q / 0.4));
+  const opts: [string, string][] = [['A', '72'], ['B', '96'], ['C', '120']];
+  const cd = W.cd as number[]; let n = 0; for (let i = 0; i < cd.length; i++) if (q >= cd[i]) n = 3 - i;
+  const ci = cd.findIndex((c, i) => q >= c && (i === cd.length - 1 || q < cd[i + 1]));
+  const pulse = ci >= 0 ? back(clamp((q - cd[ci]) / 0.3)) : 0;
+  const wob = Math.sin(q * 5) * 1.2;
+  return (<AbsoluteFill><AbsoluteFill style={{background: `rgba(15,25,45,${dim})`}} />
+    <div style={{position: 'absolute', top: 120, left: '50%', opacity: fo, transform: `translateX(-50%) rotate(${-2 + wob * 0.3}deg) scale(${u})`, padding: '12px 40px 16px', borderRadius: 18, background: '#ffd23f', border: '6px solid #111', boxShadow: '0 8px 0 #111', whiteSpace: 'nowrap'}}>
+      <div style={{...F, fontSize: 70, color: '#111', lineHeight: 1}}>⚡ QUICK QUIZ ⚡</div></div>
+    <div style={{position: 'absolute', top: 265, width: '100%', textAlign: 'center', opacity: fo * clamp((q - 0.25) / 0.3)}}>
+      <div style={{...F, fontSize: 64, color: '#fff', ...stroke('#111', 10)}}>HOW MANY COUNTRIES FIT INSIDE INDIA?</div></div>
+    <div style={{position: 'absolute', top: 400, width: '100%', display: 'flex', justifyContent: 'center', gap: 60, opacity: fo}}>
+      {opts.map(([L, v], i) => { const g = back(clamp((q - W.op[i]) / 0.35)); const hot = n > 0 ? 1 + 0.04 * Math.sin(q * 9 + i * 2) : 1;
+        return (<div key={L} style={{width: 300, padding: '18px 0 24px', borderRadius: 24, background: '#fff', border: '7px solid #111', boxShadow: '0 10px 0 #111', textAlign: 'center', transform: `scale(${g * hot}) rotate(${(i - 1) * 2}deg)`}}>
+          <div style={{...F, fontSize: 48, color: ['#e53935', '#1e63d6', '#2fae3a'][i], lineHeight: 1}}>{L}</div>
+          <div style={{...F, fontSize: 130, color: '#111', lineHeight: 1.05}}>{v}</div></div>); })}
+    </div>
+    {ci >= 0 && <div style={{position: 'absolute', top: 760, width: '100%', textAlign: 'center', opacity: fo}}>
+      <div style={{display: 'inline-block', width: 190, height: 190, borderRadius: 95, background: '#e53935', border: '8px solid #111', boxShadow: '0 10px 0 #111', transform: `scale(${pulse})`}}>
+        <div style={{...F, fontSize: 140, color: '#fff', lineHeight: '178px', ...stroke('#111', 8)}}>{n}</div></div></div>}
+    {ci < 0 && <div style={{position: 'absolute', top: 800, width: '100%', textAlign: 'center', opacity: fo * clamp((q - W.op[2] - 0.6) / 0.4)}}>
+      <div style={{...F, fontSize: 52, color: '#ffd23f', ...stroke('#111', 8)}}>LOCK IN YOUR GUESS! 👇</div></div>}
+  </AbsoluteFill>);
+};
+export const FitIndia: React.FC = () => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); const tr = f / fps; const W = (D as any).warp;
+  let t = tr; let q = -1;
+  if (W) { if (tr >= W.ti + W.d) t = tr - W.d; else if (tr >= W.ti) { t = W.tf; q = tr - W.ti; } }
+  return (<AbsoluteFill style={{background: '#4fa3df'}}><MapCanvas t={t} /><Hud t={t} /><Cards t={t} />{q >= 0 && <Quiz q={q} W={W} />}</AbsoluteFill>); };
 export const fitFrames = (fps: number) => Math.round(D.dur * fps);
