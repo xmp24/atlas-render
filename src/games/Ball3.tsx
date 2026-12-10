@@ -1,7 +1,7 @@
 import React from 'react';
 import {Img, staticFile} from 'remotion';
 
-export type Mood3 = 'neutral' | 'happy' | 'sad' | 'angry' | 'scared' | 'shock' | 'sleep' | 'confused' | 'smug' | 'blush' | 'cry' | 'serious' | 'excited' | 'dead';
+export type Mood3 = 'neutral' | 'happy' | 'sad' | 'angry' | 'scared' | 'shock' | 'sleep' | 'confused' | 'smug' | 'blush' | 'cry' | 'serious' | 'excited' | 'dead' | 'strain' | 'tired' | 'determined' | 'worried' | 'panic';
 
 const MOODMAP: Record<string, Mood3> = {
   excited: 'excited', scared: 'scared', sad: 'sad', angry: 'angry', content: 'smug', sarcastic: 'smug', serious: 'serious',
@@ -39,6 +39,11 @@ export const Ball3: React.FC<Ball3Props> = ({c, r, t, mood, talk = 0, look = 0, 
   if (m === 'confused') {brow = 0;}
   if (m === 'excited') {open = 1.1; pup = 0.36; brow = -10;}
   if (m === 'blush') {lidL = 0.2;}
+  if (m === 'strain') {lidL = 0.6; lidA = 14; brow = 30; pup = 0.36;}
+  if (m === 'tired') {lidL = 0.55; lidA = -10; brow = -16; pup = 0.38; browY = -0.55;}
+  if (m === 'determined') {lidL = 0.3; lidA = 10; brow = 20; pup = 0.4;}
+  if (m === 'worried') {brow = -28; browY = -0.72; pup = 0.32; open = 1.08;}
+  if (m === 'panic') {pup = 0.16; open = 1.3; brow = -26; browY = -0.85;}
   const closedHappy = m === 'happy' && talk < 0.15;
   const sleeping = m === 'sleep' || m === 'dead';
   const isBlink = blink && !sleeping;
@@ -98,11 +103,21 @@ export const Ball3: React.FC<Ball3Props> = ({c, r, t, mood, talk = 0, look = 0, 
       {mouthOpen <= 0.06 && stone < 0.3 && (m === 'happy' || m === 'smug' || m === 'excited') && <path d={`M${-r * 0.16} ${r * 0.38} Q0 ${r * 0.52} ${r * 0.16} ${r * 0.38}`} fill="none" stroke="#111" strokeWidth={r * 0.06} strokeLinecap="round" />}
       {mouthOpen <= 0.06 && stone < 0.3 && (m === 'sad' || m === 'cry' || m === 'scared') && <path d={`M${-r * 0.14} ${r * 0.48} Q0 ${r * 0.36} ${r * 0.14} ${r * 0.48}`} fill="none" stroke="#111" strokeWidth={r * 0.06} strokeLinecap="round" />}
       {mouthOpen <= 0.06 && stone < 0.3 && m === 'shock' && <ellipse cx={0} cy={r * 0.45} rx={r * 0.09} ry={r * 0.12} fill="#5a1a1a" stroke="#111" strokeWidth={r * 0.05} />}
+      {mouthOpen <= 0.06 && stone < 0.3 && m === 'strain' && <g>
+        <rect x={-r * 0.24} y={r * 0.34} width={r * 0.48} height={r * 0.16} rx={r * 0.05} fill="#fff" stroke="#111" strokeWidth={r * 0.05} />
+        {[-0.12, 0, 0.12].map((k) => <path key={k} d={`M${r * k} ${r * 0.34} L${r * k} ${r * 0.5}`} stroke="#111" strokeWidth={r * 0.025} />)}
+        <path d={`M${-r * 0.24} ${r * 0.42} L${r * 0.24} ${r * 0.42}`} stroke="#111" strokeWidth={r * 0.025} /></g>}
+      {mouthOpen <= 0.06 && stone < 0.3 && m === 'tired' && (() => {const o = 0.5 + 0.5 * Math.sin(t * 9 + seed); return <ellipse cx={0} cy={r * 0.44} rx={r * 0.13} ry={r * (0.06 + 0.07 * o)} fill="#5a1a1a" stroke="#111" strokeWidth={r * 0.05} />;})()}
+      {mouthOpen <= 0.06 && stone < 0.3 && m === 'determined' && <path d={`M${-r * 0.14} ${r * 0.44} L${r * 0.14} ${r * 0.41}`} stroke="#111" strokeWidth={r * 0.06} strokeLinecap="round" />}
+      {mouthOpen <= 0.06 && stone < 0.3 && m === 'worried' && <path d={`M${-r * 0.16} ${r * 0.46} q${r * 0.08} ${-r * 0.06} ${r * 0.16} 0 q${r * 0.08} ${r * 0.06} ${r * 0.16} 0`} fill="none" stroke="#111" strokeWidth={r * 0.055} strokeLinecap="round" />}
+      {mouthOpen <= 0.06 && stone < 0.3 && m === 'panic' && <path d={`M${-r * 0.2} ${r * 0.36} Q0 ${r * 0.3} ${r * 0.2} ${r * 0.36} Q${r * 0.18} ${r * 0.66} 0 ${r * 0.68} Q${-r * 0.18} ${r * 0.66} ${-r * 0.2} ${r * 0.36} Z`} fill="#5a1a1a" stroke="#111" strokeWidth={r * 0.05} />}
       {/* extras */}
       {m === 'cry' && [-1, 1].map((s) => <path key={'t' + s} d={`M${s * ex} ${ey + eyeR} q${s * r * 0.04} ${r * 0.3} 0 ${r * 0.62}`} stroke="#7fd3ff" strokeWidth={r * 0.1} strokeLinecap="round" fill="none" opacity={0.9}
         strokeDasharray={`${r * 0.25} ${r * 0.12}`} strokeDashoffset={-t * r * 1.4} />)}
-      {(sweat || m === 'scared') && stone < 0.3 && <path d={`M${r * 0.82} ${-r * 0.6} q${r * 0.13} ${r * 0.24} 0 ${r * 0.33} q${-r * 0.13} ${-r * 0.09} 0 ${-r * 0.33}`} fill="#8fdcff" stroke="#1d6fa3" strokeWidth={r * 0.03}
+      {(sweat || m === 'scared' || m === 'strain' || m === 'tired' || m === 'worried' || m === 'panic') && stone < 0.3 && <path d={`M${r * 0.82} ${-r * 0.6} q${r * 0.13} ${r * 0.24} 0 ${r * 0.33} q${-r * 0.13} ${-r * 0.09} 0 ${-r * 0.33}`} fill="#8fdcff" stroke="#1d6fa3" strokeWidth={r * 0.03}
         transform={`translate(0,${((t * 1.3 + seed * 0.37) % 1) * r * 0.35})`} opacity={1 - ((t * 1.3 + seed * 0.37) % 1) * 0.6} />}
+      {(m === 'strain' || m === 'tired') && stone < 0.3 && <path d={`M${-r * 0.86} ${-r * 0.45} q${-r * 0.11} ${r * 0.2} 0 ${r * 0.28} q${r * 0.11} ${-r * 0.08} 0 ${-r * 0.28}`} fill="#8fdcff" stroke="#1d6fa3" strokeWidth={r * 0.03} transform={`translate(0,${((t * 1.1 + seed * 0.61) % 1) * r * 0.3})`} opacity={1 - ((t * 1.1 + seed * 0.61) % 1) * 0.6} />}
+      {m === 'strain' && stone < 0.3 && [-1, 1].map((s) => <ellipse key={'rc' + s} cx={s * r * 0.52} cy={r * 0.18} rx={r * 0.15} ry={r * 0.07} fill="#ff4040" opacity={0.35} />)}
       {m === 'blush' && [-1, 1].map((s) => <ellipse key={'bl' + s} cx={s * r * 0.5} cy={r * 0.15} rx={r * 0.17} ry={r * 0.08} fill="#ff6b8b" opacity={0.6} />)}
       {m === 'angry' && stone < 0.3 && <g transform={`translate(${r * 0.55},${-r * 0.75}) scale(${r / 60})`} stroke="#d62828" strokeWidth={5} fill="none" strokeLinecap="round">
         <path d="M-12 -4 Q-4 -4 -4 -12" /><path d="M12 -4 Q4 -4 4 -12" /><path d="M-12 4 Q-4 4 -4 12" /><path d="M12 4 Q4 4 4 12" /></g>}
