@@ -40,7 +40,7 @@ jobs:
                       oy,ox=(y0-ya)*4,(x0-xa)*4; h,w=(min(H,y0+T)-y0)*4,(min(W,x0+T)-x0)*4
                       out[:,:,y0*4:y0*4+h,x0*4:x0*4+w]=o[:,:,oy:oy+h,ox:ox+w]
           a=(out[0].clamp(0,1).permute(1,2,0).numpy()*255).astype(np.uint8)
-          big=Image.fromarray(a).resize((2560,1440),Image.LANCZOS)
+          big=Image.fromarray(a) if sys.argv[2].endswith('4x') else Image.fromarray(a).resize((2560,1440),Image.LANCZOS)
           big.save('/tmp/'+sys.argv[2]+'.jpg',quality=94)
           print('ok',big.size)
           P
