@@ -151,7 +151,7 @@ const Howto: React.FC<{t: number}> = ({t}) => {
     const tiles = [[560, 760], [700, 680], [840, 600], [980, 520], [1120, 600], [1260, 680], [1400, 600]];
     const fake = 3;
     tiles.forEach(([x, y], i) => {const cr = step >= 1 && i === fake; body.push(<rect key={i} x={x - 55} y={y - 22} width={110} height={44} rx={8} fill={cr ? '#ff3040' : '#1d3a5a'} stroke={LINE} strokeWidth={4} opacity={cr && step === 2 ? 0.3 : 1} />);});
-    const n = step === 0 ? Math.min(tiles.length - 1, Math.floor(ls / 0.5)) : Math.min(fake, Math.floor(ls / 0.5));
+    const n = Math.max(0, step === 0 ? Math.min(tiles.length - 1, Math.floor(ls / 0.5)) : Math.min(fake, Math.floor(ls / 0.5)));
     const [x, y] = tiles[n]; const f = (ls / 0.5) % 1;
     const fall = step >= 1 && n === fake ? clamp((ls - fake * 0.5) / 0.8) : 0;
     body.push(<Icon key="h" c="GB" x={x} y={y - 50 - Math.sin(f * Math.PI) * 40 * (1 - fall) + fall * 300} r={40} op={1 - fall * 0.7} x2={fall > 0.5} />);
