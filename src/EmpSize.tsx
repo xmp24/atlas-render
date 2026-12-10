@@ -14,6 +14,14 @@ Promise.all([
   new FontFace('Lilita', `url(${staticFile('lilita-ext.woff2')})`, {unicodeRange: 'U+0100-024F'}).load(),
   new FontFace('Fredoka', `url(${staticFile('fredoka700.woff2')})`, {weight: '700'}).load(),
 ]).then((fs) => { fs.forEach((f) => document.fonts.add(f)); continueRender(fh); }).catch(() => continueRender(fh));
+// banderas históricas de cada imperio (public/empflags/<key>.svg) rasterizadas a 900x600 para dibujarlas tipo "cover"
+const EF = new Map<string, HTMLCanvasElement>();
+if (typeof document !== 'undefined') {
+  const hf = delayRender('empsize-flags');
+  Promise.all((DJ as any).items.map((it: any) => new Promise<void>((res) => {
+    const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = 900; c.height = 600; c.getContext('2d')!.drawImage(im, 0, 0, 900, 600); EF.set(it.key, c); res(); }; im.onerror = () => res(); im.src = staticFile(`empflags/${it.key}.svg`);
+  }))).then(() => continueRender(hf));
+}
 type It = {b: number[]; key: string; n: string; y: string; km: number; col: string; rank: number; t0: number; tr: number; tp: number; t1: number; pct: number; c: number[]};
 const D: any = DJ; const ITEMS: It[] = D.items;
 const W = 1920, H = 1080;
@@ -43,6 +51,21 @@ const drawEyes = (ctx: CanvasRenderingContext2D, x: number, y: number, e: number
 };
 const GP = new Map<string, Path2D>();
 const geoPath = (k: string) => { let p = GP.get(k); if (!p && typeof Path2D !== 'undefined') { p = new Path2D((GJ as any)[k].d); GP.set(k, p); } return p!; };
+// componentes grandes de cada imperio (colonias, continentes): cada uno lleva su propia bandera completa
+type Comp = {p: Path2D; b: number[]};
+const GC = new Map<string, Comp[]>();
+const geoComps = (k: string): Comp[] => {
+  let r = GC.get(k); if (r) return r; r = [];
+  if (typeof Path2D === 'undefined') return r;
+  const subs = ((GJ as any)[k].d as string).split('M').filter((x) => x.length > 2);
+  const cs = subs.map((sp) => { const pts = sp.replace('Z', '').split('L').map((q) => q.split(',').map(Number));
+    let a = 0, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (let i = 0; i < pts.length; i++) { const [x, y] = pts[i], [x2, y2] = pts[(i + 1) % pts.length]; a += x * y2 - x2 * y; x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+    return {d: 'M' + sp, a: Math.abs(a / 2), b: [x0, y0, x1, y1]}; });
+  const mx = Math.max(...cs.map((c) => c.a));
+  if (cs.length > 1) r = cs.filter((c) => c.a >= mx * 0.08).sort((p, q) => q.a - p.a).slice(0, 14).map((c) => ({p: new Path2D(c.d), b: c.b}));
+  GC.set(k, r); return r;
+};
 const paintEmpire = (ctx: CanvasRenderingContext2D, it: It, prog: number, alpha: number, S4: number, t: number, isCur: boolean) => {
   if (prog <= 0 || alpha <= 0) return;
   const G = (GJ as any)[it.key]; const p = geoPath(it.key); if (!p) return;
@@ -50,22 +73,21 @@ const paintEmpire = (ctx: CanvasRenderingContext2D, it: It, prog: number, alpha:
   const R = prog * Math.hypot(bx[2] - bx[0], bx[3] - bx[1]) * 1.05 + 1;
   ctx.save(); ctx.globalAlpha = alpha;
   if (prog < 1) { ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip(); }
-  // relleno con degradado y textura de rayas
+  // relleno con la bandera histórica (cover sobre la caja del imperio) + luz suave para dar volumen
   ctx.save(); ctx.clip(p, 'evenodd');
-  const g = ctx.createLinearGradient(bx[0], bx[1], bx[2], bx[3]); g.addColorStop(0, shade(it.col, 0.18)); g.addColorStop(1, shade(it.col, -0.18));
+  ctx.fillStyle = it.col; ctx.fillRect(bx[0] - 2, bx[1] - 2, bx[2] - bx[0] + 4, bx[3] - bx[1] + 4);
+  const fl = EF.get(it.key); if (fl) { drawCover(ctx, fl, bx[0], bx[1], bx[2] - bx[0], bx[3] - bx[1]);
+    for (const c of geoComps(it.key)) { ctx.save(); ctx.clip(c.p); drawCover(ctx, fl, c.b[0], c.b[1], c.b[2] - c.b[0], c.b[3] - c.b[1]); ctx.restore(); } }
+  const g = ctx.createLinearGradient(bx[0], bx[1], bx[2], bx[3]); g.addColorStop(0, 'rgba(255,255,255,0.16)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,0.22)');
   ctx.fillStyle = g; ctx.fillRect(bx[0] - 2, bx[1] - 2, bx[2] - bx[0] + 4, bx[3] - bx[1] + 4);
-  ctx.strokeStyle = shade(it.col, -0.32); ctx.globalAlpha = alpha * 0.28; ctx.lineWidth = 2.4 / S4;
-  const st = 11 / S4; ctx.beginPath(); const h = bx[3] - bx[1];
-  for (let x = bx[0] - h; x < bx[2]; x += st) { ctx.moveTo(x, bx[3]); ctx.lineTo(x + h, bx[1]); }
-  ctx.stroke(); ctx.globalAlpha = alpha;
   // sombra interior para dar volumen
   ctx.lineWidth = 9 / S4; ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.stroke(p);
   ctx.restore();
   // contorno: halo de color + línea clara
   ctx.save(); ctx.lineJoin = 'round';
-  if (isCur) { ctx.shadowColor = it.col; ctx.shadowBlur = 22 + 8 * Math.sin(t * 4); }
-  ctx.lineWidth = (isCur ? 6 : 3.5) / S4; ctx.strokeStyle = shade(it.col, 0.62); ctx.stroke(p);
-  ctx.shadowBlur = 0; ctx.lineWidth = 1.6 / S4; ctx.strokeStyle = '#111a'; ctx.stroke(p);
+  if (isCur) { ctx.shadowColor = shade(it.col, 0.3); ctx.shadowBlur = 24 + 8 * Math.sin(t * 4); ctx.lineWidth = 9 / S4; ctx.strokeStyle = '#111'; ctx.stroke(p); }
+  ctx.lineWidth = (isCur ? 4.5 : 3) / S4; ctx.strokeStyle = isCur ? '#fff' : shade(it.col, 0.62); ctx.stroke(p);
+  ctx.shadowBlur = 0; ctx.lineWidth = 1.4 / S4; ctx.strokeStyle = '#111c'; ctx.stroke(p);
   ctx.restore(); ctx.restore();
 };
 const drawWorld = (ctx: CanvasRenderingContext2D, t: number) => {
@@ -95,8 +117,11 @@ const drawWorld = (ctx: CanvasRenderingContext2D, t: number) => {
   if (ci >= 0) {
     const it = ITEMS[ci]; const u = back(clamp((t - it.tr - it.tp * 0.7) / 0.4)); if (u > 0.01) {
       const x = (it as any).b[0] * s + ox, y = (it as any).b[1] * s + oy; const r = (it.rank <= 3 ? 90 : it.rank <= 13 ? 70 : 52) * u;
-      ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); const gg = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r); gg.addColorStop(0, shade(it.col, 0.45)); gg.addColorStop(1, shade(it.col, -0.2));
-      ctx.fillStyle = gg; ctx.shadowColor = '#000a'; ctx.shadowBlur = 20; ctx.fill(); ctx.shadowBlur = 0; ctx.lineWidth = 5; ctx.strokeStyle = '#111'; ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = it.col; ctx.shadowColor = '#000a'; ctx.shadowBlur = 20; ctx.fill(); ctx.shadowBlur = 0;
+      ctx.save(); ctx.clip(); const fb = EF.get(it.key); if (fb) drawCover(ctx, fb, x - r * 1.0, y - r, r * 2.0, r * 2);
+      const gg = ctx.createRadialGradient(x - r * 0.35, y - r * 0.45, r * 0.05, x, y, r * 1.05); gg.addColorStop(0, 'rgba(255,255,255,0.4)'); gg.addColorStop(0.45, 'rgba(255,255,255,0)'); gg.addColorStop(1, 'rgba(0,0,0,0.38)');
+      ctx.fillStyle = gg; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); ctx.restore();
+      ctx.lineWidth = 5; ctx.strokeStyle = '#111'; ctx.stroke(); ctx.restore();
       drawEyes(ctx, x, y - r * 0.05, r * 0.42, t);
       if (it.rank <= 3) { ctx.font = `${Math.round(r * 1.1)}px Lilita`; ctx.textAlign = 'center'; ctx.fillText('👑', x, y - r * 0.85); }
     }
@@ -133,7 +158,7 @@ const Hud: React.FC<{t: number}> = ({t}) => {
         </div>
         <div style={{marginTop: 8, padding: '14px 20px 16px', borderRadius: 20, background: 'linear-gradient(160deg,#13203aee,#0a1222f2)', border: `5px solid ${it.col}`, boxShadow: `0 0 30px ${it.col}99, inset 0 0 0 2px #ffffff18`}}>
           <div style={{display: 'flex', alignItems: 'center', gap: 12}}>
-            <div style={{width: 30, height: 30, borderRadius: 15, background: it.col, border: '4px solid #111', boxShadow: `0 0 12px ${it.col}`}} />
+            <Img src={staticFile(`empflags/${it.key}.svg`)} style={{width: 57, height: 38, flexShrink: 0, objectFit: 'cover', borderRadius: 6, border: '3px solid #111', boxShadow: `0 0 12px ${it.col}`}} />
             <div style={{...F, fontSize: it.n.length > 24 ? 34 : it.n.length > 18 ? 40 : 48, color: '#fff', lineHeight: 1.05}}>{it.n.toUpperCase()}</div>
           </div>
           <div style={{fontFamily: 'Fredoka', fontWeight: 700, fontSize: 24, color: '#c9d3e3', marginTop: 2}}>📅 {it.y}</div>
@@ -160,6 +185,7 @@ const Hud: React.FC<{t: number}> = ({t}) => {
           {done.map((d, i) => (
             <div key={d.key} style={{display: 'flex', alignItems: 'center', gap: 8, height: 40, marginTop: 6, opacity: 1 - i * 0.14}}>
               <div style={{...F, fontSize: 19, color: '#ffd23f', width: 40}}>#{d.rank}</div>
+              <Img src={staticFile(`empflags/${d.key}.svg`)} style={{width: 33, height: 22, flexShrink: 0, objectFit: 'cover', borderRadius: 3, border: '2px solid #111'}} />
               <div style={{flex: 1, minWidth: 0}}>
                 <div style={{...F, fontSize: 18, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{d.n}</div>
                 <div style={{height: 7, borderRadius: 4, background: '#ffffff1a', overflow: 'hidden'}}><div style={{width: `${Math.max(3, (d.km / D.maxkm) * 100)}%`, height: '100%', background: d.col}} /></div>
