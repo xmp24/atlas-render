@@ -1,0 +1,482 @@
+[
+ {
+  "f": "w/achieve_ding.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "achieve_ding",
+  "t": 0,
+  "heard": "Thanks for watching!",
+  "uncovered": 0.0,
+  "dur": 1.2
+ },
+ {
+  "f": "w/ball_hit.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "ball_hit",
+  "t": 0,
+  "heard": "You",
+  "uncovered": 0.26,
+  "dur": 0.8
+ },
+ {
+  "f": "w/ball_tap.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "ball_tap",
+  "t": 0,
+  "heard": "",
+  "uncovered": 0.0,
+  "dur": 0.6
+ },
+ {
+  "f": "w/bell_alert.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "bell_alert",
+  "t": 0,
+  "heard": "Thank you for watching!",
+  "uncovered": 0.0,
+  "dur": 1.2
+ },
+ {
+  "f": "w/body_sand.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "body_sand",
+  "t": 0,
+  "heard": "Thanks for watching!",
+  "uncovered": 0.0,
+  "dur": 1.33
+ },
+ {
+  "f": "w/bricks.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "bricks",
+  "t": 0,
+  "heard": "Thanks for watching!",
+  "uncovered": 0.62,
+  "dur": 3.0
+ },
+ {
+  "f": "w/buzzer_end.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "buzzer_end",
+  "t": 0,
+  "heard": "AAAAAAAAAAAAAA",
+  "uncovered": 0.03,
+  "dur": 2.5
+ },
+ {
+  "f": "w/crowd_victory.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "crowd_victory",
+  "t": 0,
+  "heard": "Yaaaaaaaaaaaaa!",
+  "uncovered": 3.97,
+  "dur": 6.0
+ },
+ {
+  "f": "w/door_slam.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "door_slam",
+  "t": 0,
+  "heard": "Whoosh",
+  "uncovered": 0.1,
+  "dur": 1.15
+ },
+ {
+  "f": "w/dust_fall.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "dust_fall",
+  "t": 0,
+  "heard": ".",
+  "uncovered": 0.11,
+  "dur": 2.0
+ },
+ {
+  "f": "w/elec_buzz.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "elec_buzz",
+  "t": 0,
+  "heard": "",
+  "uncovered": 0.2,
+  "dur": 1.06
+ },
+ {
+  "f": "w/falling_whistle.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "falling_whistle",
+  "t": 0,
+  "heard": "Ha, ha, ha, ha, ha.",
+  "uncovered": 0.0,
+  "dur": 1.25
+ },
+ {
+  "f": "w/fanfare.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "fanfare",
+  "t": 0,
+  "heard": ".",
+  "uncovered": 0.0,
+  "dur": 2.42
+ },
+ {
+  "f": "w/glass.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "glass",
+  "t": 0,
+  "heard": "",
+  "uncovered": 0.07,
+  "dur": 1.11
+ },
+ {
+  "f": "w/glitch_trans.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "glitch_trans",
+  "t": 0,
+  "heard": "I'll see you next time.",
+  "uncovered": 0.0,
+  "dur": 1.6
+ },
+ {
+  "f": "w/green_light.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "green_light",
+  "t": 0,
+  "heard": "Thank you for watching!",
+  "uncovered": 0.0,
+  "dur": 0.56
+ },
+ {
+  "f": "w/heartbeat2.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "heartbeat2",
+  "t": 0,
+  "heard": "",
+  "uncovered": 1.06,
+  "dur": 4.0
+ },
+ {
+  "f": "w/horror_hit.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "horror_hit",
+  "t": 0,
+  "heard": "Thanks for watching!",
+  "uncovered": 0.0,
+  "dur": 2.0
+ },
+ {
+  "f": "w/impact_2.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "impact_2",
+  "t": 0,
+  "heard": "Thanks for watching!",
+  "uncovered": 0.74,
+  "dur": 3.87
+ },
+ {
+  "f": "w/jumprope.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "jumprope",
+  "t": 0,
+  "heard": "",
+  "uncovered": 0.04,
+  "dur": 1.0
+ },
+ {
+  "f": "w/land_thud.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "land_thud",
+  "t": 0,
+  "heard": "",
+  "uncovered": 0.39,
+  "dur": 0.7
+ },
+ {
+  "f": "w/laser_charge.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "laser_charge",
+  "t": 0,
+  "heard": "Thanks for watching!",
+  "uncovered": 0.0,
+  "dur": 1.09
+ },
+ {
+  "f": "w/laser_hit.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "laser_hit",
+  "t": 0,
+  "heard": "Thanks for watching!",
+  "uncovered": 0.0,
+  "dur": 2.0
+ },
+ {
+  "f": "w/laser_hum.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "laser_hum",
+  "t": 0,
+  "heard": "the",
+  "uncovered": 7.0,
+  "dur": 8.0
+ },
+ {
+  "f": "w/laser_shot.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "laser_shot",
+  "t": 0,
+  "heard": "Thanks for watching!",
+  "uncovered": 0.52,
+  "dur": 2.5
+ },
+ {
+  "f": "w/lock_beep.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "lock_beep",
+  "t": 0,
+  "heard": "BEEP BEEP",
+  "uncovered": 0.09,
+  "dur": 1.2
+ },
+ {
+  "f": "w/mic_hit.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "mic_hit",
+  "t": 0,
+  "heard": "10, 9, 8",
+  "uncovered": 0.72,
+  "dur": 3.0
+ },
+ {
+  "f": "w/mud_fall.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "mud_fall",
+  "t": 0,
+  "heard": "Yoooooo!",
+  "uncovered": 0.65,
+  "dur": 2.0
+ },
+ {
+  "f": "w/power_down.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "power_down",
+  "t": 0,
+  "heard": "And that is it.",
+  "uncovered": 0.0,
+  "dur": 1.5
+ },
+ {
+  "f": "w/quake.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "quake",
+  "t": 0,
+  "heard": "",
+  "uncovered": 5.72,
+  "dur": 7.0
+ },
+ {
+  "f": "w/record_scratch.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "record_scratch",
+  "t": 0,
+  "heard": "You",
+  "uncovered": 0.12,
+  "dur": 0.55
+ },
+ {
+  "f": "w/red_light.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "red_light",
+  "t": 0,
+  "heard": "Thanks for watching!",
+  "uncovered": 0.0,
+  "dur": 1.6
+ },
+ {
+  "f": "w/riser_2.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "riser_2",
+  "t": 0,
+  "heard": "Thanks for watching!",
+  "uncovered": 0.0,
+  "dur": 3.44
+ },
+ {
+  "f": "w/rope_creak.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "rope_creak",
+  "t": 0,
+  "heard": "Aaaaah!",
+  "uncovered": 0.23,
+  "dur": 2.0
+ },
+ {
+  "f": "w/rope_creak2.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "rope_creak2",
+  "t": 0,
+  "heard": "Thanks for watching!",
+  "uncovered": 0.0,
+  "dur": 0.46
+ },
+ {
+  "f": "w/shockwave.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "shockwave",
+  "t": 0,
+  "heard": "Whoosh!",
+  "uncovered": 0.0,
+  "dur": 1.33
+ },
+ {
+  "f": "w/soft_whoosh.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "soft_whoosh",
+  "t": 0,
+  "heard": "Thanks for watching!",
+  "uncovered": 0.0,
+  "dur": 0.28
+ },
+ {
+  "f": "w/soft_whoosh2.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "soft_whoosh2",
+  "t": 0,
+  "heard": "You",
+  "uncovered": 0.0,
+  "dur": 1.2
+ },
+ {
+  "f": "w/sparkle_whoosh.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "sparkle_whoosh",
+  "t": 0,
+  "heard": "Thanks for watching!",
+  "uncovered": 0.0,
+  "dur": 1.6
+ },
+ {
+  "f": "w/splash.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "splash",
+  "t": 0,
+  "heard": "Thanks for watching!",
+  "uncovered": 0.0,
+  "dur": 2.28
+ },
+ {
+  "f": "w/stone_crack_2.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "stone_crack_2",
+  "t": 0,
+  "heard": "Thanks for watching!",
+  "uncovered": 0.0,
+  "dur": 1.17
+ },
+ {
+  "f": "w/swish_fast.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "swish_fast",
+  "t": 0,
+  "heard": "Thanks for watching!",
+  "uncovered": 0.0,
+  "dur": 0.8
+ },
+ {
+  "f": "w/swish_spin.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "swish_spin",
+  "t": 0,
+  "heard": "Whoa!",
+  "uncovered": 0.24,
+  "dur": 1.0
+ },
+ {
+  "f": "w/throw_woosh.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "throw_woosh",
+  "t": 0,
+  "heard": "Thanks for watching!",
+  "uncovered": 0.41,
+  "dur": 0.8
+ },
+ {
+  "f": "w/whoosh_3.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "whoosh_3",
+  "t": 0,
+  "heard": "Thanks for watching!",
+  "uncovered": 0.0,
+  "dur": 1.1
+ },
+ {
+  "f": "w/roomtone.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "roomtone",
+  "t": 0,
+  "heard": "This is the end of the video. You",
+  "uncovered": 12.98,
+  "dur": 40.0
+ },
+ {
+  "f": "w/wind.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "wind",
+  "t": 0,
+  "heard": "That's all for today.",
+  "uncovered": 5.9,
+  "dur": 30.0
+ },
+ {
+  "f": "w/liquid_loop.mp3",
+  "who": "SFX",
+  "txt": "",
+  "e": "liquid_loop",
+  "t": 0,
+  "heard": "",
+  "uncovered": 29.99,
+  "dur": 30.0
+ }
+]
