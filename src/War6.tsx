@@ -140,12 +140,13 @@ const EV = EVENTS.map((e, i) => {
 
 // ================= banderas =================
 const RS = RASTER as Record<string, string>;
-export const FlagSvg: React.FC<{code: string; b: number[]}> = ({code, b}) => {
-  if (RS[code]) return <image href={RS[code]} x={b[0]} y={b[1]} width={Math.max(1, b[2] - b[0])} height={Math.max(1, b[3] - b[1])} preserveAspectRatio="none" />;
+export const FlagSvg: React.FC<{code: string; b: number[]; cover?: boolean}> = ({code, b, cover}) => {
+  if (RS[code]) return <image href={RS[code]} x={b[0]} y={b[1]} width={Math.max(1, b[2] - b[0])} height={Math.max(1, b[3] - b[1])} preserveAspectRatio={cover ? 'xMidYMid slice' : 'none'} />;
   const f = FL[code];
   if (!f) return null;
   const [vx, vy, vw, vh] = f.vb;
   const w = Math.max(1, b[2] - b[0]), h = Math.max(1, b[3] - b[1]);
+  if (cover) { const k = Math.max(w / vw, h / vh); return <g transform={`translate(${b[0] + (w - vw * k) / 2},${b[1] + (h - vh * k) / 2}) scale(${k}) translate(${-vx},${-vy})`} dangerouslySetInnerHTML={{__html: f.body}} />; }
   return <g transform={`translate(${b[0]},${b[1]}) scale(${w / vw},${h / vh}) translate(${-vx},${-vy})`} dangerouslySetInnerHTML={{__html: f.body}} />;
 };
 export const fitFlagBox = (b: number[]) => {

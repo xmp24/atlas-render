@@ -1,9 +1,12 @@
 // Every Empire Ranked by Size — cada imperio pintado en su máxima extensión, de menor a mayor
 import React, {useLayoutEffect, useRef} from 'react';
-import {AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig, delayRender, continueRender} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig, delayRender, continueRender} from 'remotion';
 import {PIECES, PIECES_OF} from './PolyWorld';
 import {flagBmp, KOF, COUNTRIES} from './HexWorld';
 import DJ from './hw/empsize.json';
+import GJ from './hw/empgeo.json';
+import {flagK, drawCover, EXTRA} from './flagfit';
+import {MAINPIECE} from './PolyWorld';
 const REAL = new Set<number>(COUNTRIES.map((c, i) => (c.cont !== 'XX' ? i : -1)).filter((i) => i >= 0));
 const fh = delayRender('empsize-fonts');
 Promise.all([
@@ -11,7 +14,7 @@ Promise.all([
   new FontFace('Lilita', `url(${staticFile('lilita-ext.woff2')})`, {unicodeRange: 'U+0100-024F'}).load(),
   new FontFace('Fredoka', `url(${staticFile('fredoka700.woff2')})`, {weight: '700'}).load(),
 ]).then((fs) => { fs.forEach((f) => document.fonts.add(f)); continueRender(fh); }).catch(() => continueRender(fh));
-type It = {key: string; n: string; y: string; km: number; col: string; paint: [string, number[] | null][]; rank: number; t0: number; tr: number; tp: number; t1: number; pct: number; c: number[]};
+type It = {b: number[]; key: string; n: string; y: string; km: number; col: string; rank: number; t0: number; tr: number; tp: number; t1: number; pct: number; c: number[]};
 const D: any = DJ; const ITEMS: It[] = D.items;
 const W = 1920, H = 1080;
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -38,33 +41,31 @@ const drawEyes = (ctx: CanvasRenderingContext2D, x: number, y: number, e: number
     ctx.restore();
   }
 };
+const GP = new Map<string, Path2D>();
+const geoPath = (k: string) => { let p = GP.get(k); if (!p && typeof Path2D !== 'undefined') { p = new Path2D((GJ as any)[k].d); GP.set(k, p); } return p!; };
 const paintEmpire = (ctx: CanvasRenderingContext2D, it: It, prog: number, alpha: number, S4: number, t: number, isCur: boolean) => {
   if (prog <= 0 || alpha <= 0) return;
-  const cx = it.c[0] / 4, cy = it.c[1] / 4;
-  const R = prog * 2200;
+  const G = (GJ as any)[it.key]; const p = geoPath(it.key); if (!p) return;
+  const cx = it.b[0] / 4, cy = it.b[1] / 4; const bx = G.bbox;
+  const R = prog * Math.hypot(bx[2] - bx[0], bx[3] - bx[1]) * 1.05 + 1;
   ctx.save(); ctx.globalAlpha = alpha;
-  for (const [code, rc] of it.paint) {
-    const k = KOF[code]; if (k === undefined) continue;
-    for (const pi of PIECES_OF[k]) {
-      const p = PIECES[pi]; if (!p.path) continue;
-      ctx.save(); ctx.clip(p.path);
-      if (rc) { ctx.beginPath(); ctx.ellipse((rc[0] + rc[2]) / 2, (rc[1] + rc[3]) / 2, (rc[2] - rc[0]) * 0.6, (rc[3] - rc[1]) * 0.6, 0, 0, Math.PI * 2); ctx.clip(); }
-      if (prog < 1) { ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip(); }
-      const b = p.bbox; ctx.fillStyle = it.col; ctx.fillRect(b[0] / 4 - 2, b[1] / 4 - 2, (b[2] - b[0]) / 4 + 4, (b[3] - b[1]) / 4 + 4);
-      // rayas diagonales suaves
-      ctx.strokeStyle = shade(it.col, -0.25); ctx.globalAlpha = alpha * 0.35; ctx.lineWidth = 3 / S4 * 2;
-      const st = 14 / S4 * 2; ctx.beginPath();
-      for (let x = b[0] / 4 - (b[3] - b[1]) / 4; x < b[2] / 4; x += st) { ctx.moveTo(x, b[3] / 4); ctx.lineTo(x + (b[3] - b[1]) / 4, b[1] / 4); }
-      ctx.stroke(); ctx.globalAlpha = alpha;
-      ctx.restore();
-    }
-  }
-  // contorno brillante
-  ctx.save(); ctx.lineWidth = (isCur ? 3.2 : 2) / S4; ctx.strokeStyle = shade(it.col, 0.55); if (isCur) { ctx.shadowColor = it.col; ctx.shadowBlur = 16 + 6 * Math.sin(t * 5); }
-  for (const [code, rc] of it.paint) {
-    const k = KOF[code]; if (k === undefined) continue;
-    for (const pi of PIECES_OF[k]) { const p = PIECES[pi]; if (!p.path) continue; ctx.save(); if (rc) { ctx.beginPath(); ctx.ellipse((rc[0] + rc[2]) / 2, (rc[1] + rc[3]) / 2, (rc[2] - rc[0]) * 0.6, (rc[3] - rc[1]) * 0.6, 0, 0, Math.PI * 2); ctx.clip(); } if (prog < 1) { ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip(); } ctx.stroke(p.path); ctx.restore(); }
-  }
+  if (prog < 1) { ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip(); }
+  // relleno con degradado y textura de rayas
+  ctx.save(); ctx.clip(p, 'evenodd');
+  const g = ctx.createLinearGradient(bx[0], bx[1], bx[2], bx[3]); g.addColorStop(0, shade(it.col, 0.18)); g.addColorStop(1, shade(it.col, -0.18));
+  ctx.fillStyle = g; ctx.fillRect(bx[0] - 2, bx[1] - 2, bx[2] - bx[0] + 4, bx[3] - bx[1] + 4);
+  ctx.strokeStyle = shade(it.col, -0.32); ctx.globalAlpha = alpha * 0.28; ctx.lineWidth = 2.4 / S4;
+  const st = 11 / S4; ctx.beginPath(); const h = bx[3] - bx[1];
+  for (let x = bx[0] - h; x < bx[2]; x += st) { ctx.moveTo(x, bx[3]); ctx.lineTo(x + h, bx[1]); }
+  ctx.stroke(); ctx.globalAlpha = alpha;
+  // sombra interior para dar volumen
+  ctx.lineWidth = 9 / S4; ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.stroke(p);
+  ctx.restore();
+  // contorno: halo de color + línea clara
+  ctx.save(); ctx.lineJoin = 'round';
+  if (isCur) { ctx.shadowColor = it.col; ctx.shadowBlur = 22 + 8 * Math.sin(t * 4); }
+  ctx.lineWidth = (isCur ? 6 : 3.5) / S4; ctx.strokeStyle = shade(it.col, 0.62); ctx.stroke(p);
+  ctx.shadowBlur = 0; ctx.lineWidth = 1.6 / S4; ctx.strokeStyle = '#111a'; ctx.stroke(p);
   ctx.restore(); ctx.restore();
 };
 const drawWorld = (ctx: CanvasRenderingContext2D, t: number) => {
@@ -77,10 +78,13 @@ const drawWorld = (ctx: CanvasRenderingContext2D, t: number) => {
   for (const p of PIECES) {
     if (p.k === undefined || !p.path || !REAL.has(p.k)) continue;
     const b = p.bbox; if (b[2] < vx0 || b[0] > vx1 || b[3] < vy0 || b[1] > vy1) continue;
-    ctx.fillStyle = '#8f9aa8'; ctx.fill(p.path);
-    const fb = flagBmp(p.k); if (fb) { ctx.save(); ctx.clip(p.path); ctx.globalAlpha = 0.28; ctx.drawImage(fb, b[0] * Q, b[1] * Q, (b[2] - b[0]) * Q, (b[3] - b[1]) * Q); ctx.restore(); }
+    ctx.fillStyle = '#9aa5b3'; ctx.fill(p.path);
+    const ff = flagK(p.k); if (ff) { const mp = PIECES[MAINPIECE[p.k]]; const bb = mp && (mp === p || p.area > mp.area * 0.25) ? mp.bbox : b; ctx.save(); ctx.clip(p.path); ctx.globalAlpha = 0.3; drawCover(ctx, ff, bb[0] * Q, bb[1] * Q, (bb[2] - bb[0]) * Q, (bb[3] - bb[1]) * Q); ctx.restore(); }
     ctx.lineWidth = 1.1 / S4; ctx.strokeStyle = '#2a3140'; ctx.stroke(p.path);
   }
+  for (const xp of EXTRA) { if (!xp.path) continue; const b = xp.bbox; if (b[2] * 4 < vx0 || b[0] * 4 > vx1 || b[3] * 4 < vy0 || b[1] * 4 > vy1) continue;
+    ctx.fillStyle = '#9aa5b3'; ctx.fill(xp.path); const ok = xp.owner ? KOF[xp.owner] : undefined; if (ok !== undefined) { const ff = flagK(ok); if (ff) { ctx.save(); ctx.clip(xp.path); ctx.globalAlpha = 0.3; drawCover(ctx, ff, b[0], b[1], b[2] - b[0], b[3] - b[1]); ctx.restore(); } }
+    ctx.lineWidth = 1.1 / S4; ctx.strokeStyle = '#2a3140'; ctx.stroke(xp.path); }
   const ci = ITEMS.findIndex((it) => t >= it.t0 && t < it.t1);
   // anterior que se desvanece
   const prevI = ci > 0 ? ci - 1 : ci < 0 ? ITEMS.findIndex((it) => t < it.t0) - 1 : -1;
@@ -102,38 +106,65 @@ const MapCanvas: React.FC<{t: number}> = ({t}) => { const ref = useRef<HTMLCanva
 const F = {fontFamily: 'Lilita', letterSpacing: 0.5} as const;
 const stroke = (c = '#111', w = 5) => ({WebkitTextStroke: `${w}px ${c}`, paintOrder: 'stroke fill'} as any);
 const fmt = (v: number) => (v >= 10 ? v.toFixed(1) : v.toFixed(2));
+const REFS: [string, string, number][] = [['FR', 'FRANCE', 0.55], ['EG', 'EGYPT', 1.0], ['MX', 'MEXICO', 1.96], ['IN', 'INDIA', 3.29], ['AU', 'AUSTRALIA', 7.69], ['US', 'THE USA', 9.83], ['RU', 'RUSSIA', 17.1]];
+const compare = (km: number) => { let best = REFS[0]; for (const r of REFS) if (r[2] <= km * 1.15) best = r; const x = km / best[2]; return {c: best[0], n: best[1], x: x < 1.15 ? '≈' : `${x.toFixed(1)}×`}; };
 const Hud: React.FC<{t: number}> = ({t}) => {
-  const it = ITEMS.find((x) => t >= x.t0 && t < x.t1); if (!it || t >= D.final) return null;
-  const u = ease(clamp((t - it.t0) / 0.3)); const o = 1 - clamp((t - (it.t1 - 0.2)) / 0.2);
+  if (t < 3.2 || t >= D.final) return null;
+  const it = ITEMS.find((x) => t >= x.t0 && x.t1 > t) || [...ITEMS].reverse().find((x) => t >= x.t1);
+  if (!it) return null;
+  const live = t >= it.t0 && t < it.t1;
+  const u = ease(clamp((t - it.t0) / 0.3)); const o = live ? 1 - clamp((t - (it.t1 - 0.2)) / 0.2) : 0;
   const pg = ease(clamp((t - it.tr) / it.tp)); const km = it.km * pg; const big = it.rank <= 13; const top = it.rank <= 3;
-  const done = ITEMS.filter((x) => t >= x.t1).slice(-4).reverse();
+  const cmp = compare(it.km); const cv = clamp((t - it.tr - it.tp) / 0.35);
+  const done = ITEMS.filter((x) => t >= x.t1).slice(-5).reverse();
+  const N = ITEMS.length;
   return (
     <AbsoluteFill>
-      <div style={{position: 'absolute', left: 34, top: 34, width: 640, opacity: u * o, transform: `translateX(${(1 - u) * -60}px)`}}>
-        <div style={{display: 'flex', alignItems: 'flex-end', gap: 16}}>
-          <div style={{...F, fontSize: top ? 150 : big ? 120 : 96, lineHeight: 0.9, color: top ? '#ffd23f' : '#fff', ...stroke('#111', 10)}}>#{it.rank}</div>
+      <div style={{position: 'absolute', top: 18, left: 0, width: '100%', textAlign: 'center', ...F, fontSize: 30, color: '#fff', ...stroke('#111', 5)}}>
+        👑 EVERY EMPIRE RANKED BY SIZE <span style={{color: '#ffd23f'}}>· {it.rank} / {N}</span>
+      </div>
+      <div style={{position: 'absolute', left: 300, right: 300, top: 62, height: 10, borderRadius: 5, background: '#ffffff26', border: '2px solid #111'}}>
+        <div style={{width: `${((N - it.rank + pg) / N) * 100}%`, height: '100%', borderRadius: 5, background: 'linear-gradient(90deg,#ffd23f,#ff7a00)'}} />
+      </div>
+      <div style={{position: 'absolute', left: 30, top: 96, width: 650, opacity: u * o, transform: `translateX(${(1 - u) * -70}px)`}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
+          <div style={{...F, fontSize: top ? 150 : big ? 118 : 92, lineHeight: 0.9, color: top ? '#ffd23f' : '#fff', ...stroke('#111', 10)}}>#{it.rank}</div>
+          {top && <div style={{fontSize: 86, transform: `scale(${back(clamp((t - it.t0 - 0.3) / 0.4))})`}}>{it.rank === 1 ? '🥇' : it.rank === 2 ? '🥈' : '🥉'}</div>}
         </div>
-        <div style={{marginTop: 8, padding: '12px 18px', borderRadius: 18, background: '#0d1628ee', border: `5px solid ${it.col}`, boxShadow: `0 0 28px ${it.col}99`}}>
-          <div style={{...F, fontSize: it.n.length > 22 ? 38 : 48, color: '#fff', lineHeight: 1.05}}>{it.n.toUpperCase()}</div>
-          <div style={{fontFamily: 'Fredoka', fontWeight: 700, fontSize: 24, color: '#c9d3e3'}}>{it.y}</div>
-          <div style={{display: 'flex', alignItems: 'baseline', gap: 10, marginTop: 6}}>
-            <div style={{...F, fontSize: 64, color: '#ffd23f', ...stroke('#000', 5)}}>{fmt(km)}M</div>
-            <div style={{...F, fontSize: 28, color: '#fff'}}>km²</div>
+        <div style={{marginTop: 8, padding: '14px 20px 16px', borderRadius: 20, background: 'linear-gradient(160deg,#13203aee,#0a1222f2)', border: `5px solid ${it.col}`, boxShadow: `0 0 30px ${it.col}99, inset 0 0 0 2px #ffffff18`}}>
+          <div style={{display: 'flex', alignItems: 'center', gap: 12}}>
+            <div style={{width: 30, height: 30, borderRadius: 15, background: it.col, border: '4px solid #111', boxShadow: `0 0 12px ${it.col}`}} />
+            <div style={{...F, fontSize: it.n.length > 24 ? 34 : it.n.length > 18 ? 40 : 48, color: '#fff', lineHeight: 1.05}}>{it.n.toUpperCase()}</div>
           </div>
-          <div style={{height: 22, borderRadius: 11, background: '#ffffff22', border: '3px solid #111', overflow: 'hidden', marginTop: 4}}>
-            <div style={{width: `${(km / D.maxkm) * 100}%`, height: '100%', background: `linear-gradient(90deg, ${shade(it.col, 0.3)}, ${it.col})`}} />
+          <div style={{fontFamily: 'Fredoka', fontWeight: 700, fontSize: 24, color: '#c9d3e3', marginTop: 2}}>📅 {it.y}</div>
+          <div style={{display: 'flex', alignItems: 'baseline', gap: 10, marginTop: 8}}>
+            <div style={{...F, fontSize: 70, color: '#ffd23f', ...stroke('#000', 6)}}>{fmt(km)}M</div>
+            <div style={{...F, fontSize: 30, color: '#fff'}}>km²</div>
           </div>
-          <div style={{...F, fontSize: 24, color: '#fff', marginTop: 6}}>🌍 {(it.pct * pg).toFixed(1)}% OF EARTH'S LAND</div>
+          <div style={{position: 'relative', height: 24, borderRadius: 12, background: '#ffffff1f', border: '3px solid #111', overflow: 'hidden', marginTop: 4}}>
+            <div style={{width: `${(km / D.maxkm) * 100}%`, height: '100%', background: `linear-gradient(90deg, ${shade(it.col, 0.35)}, ${it.col})`, boxShadow: `0 0 10px ${it.col}`}} />
+            <div style={{position: 'absolute', right: 8, top: -1, ...F, fontSize: 18, color: '#fff9'}}>#1 = {fmt(D.maxkm)}M</div>
+          </div>
+          <div style={{display: 'flex', gap: 12, marginTop: 10, alignItems: 'center', flexWrap: 'wrap'}}>
+            <div style={{...F, fontSize: 24, color: '#111', background: '#7fdcff', padding: '4px 12px', borderRadius: 10}}>🌍 {(it.pct * pg).toFixed(1)}% OF ALL LAND</div>
+            <div style={{display: 'flex', alignItems: 'center', gap: 8, ...F, fontSize: 24, color: '#111', background: '#ffd23f', padding: '4px 12px', borderRadius: 10, opacity: cv, transform: `scale(${back(cv)})`}}>
+              <Img src={staticFile(`wflags/${cmp.c.toLowerCase()}.svg`)} style={{width: 34, height: 23, objectFit: 'cover', border: '2px solid #111', borderRadius: 3}} />
+              {cmp.x} {cmp.n}
+            </div>
+          </div>
         </div>
       </div>
       {done.length > 0 && !top && (
-        <div style={{position: 'absolute', right: 26, bottom: 30, width: 380}}>
+        <div style={{position: 'absolute', right: 24, bottom: 26, width: 400, padding: '10px 12px', borderRadius: 16, background: '#0a1222cc', border: '3px solid #ffffff22'}}>
+          <div style={{...F, fontSize: 22, color: '#ffd23f', textAlign: 'center', marginBottom: 2}}>ALREADY RANKED</div>
           {done.map((d, i) => (
-            <div key={d.key} style={{display: 'flex', alignItems: 'center', gap: 10, height: 44, marginTop: 8, padding: '0 12px', borderRadius: 12, background: '#0d1628cc', opacity: 1 - i * 0.18}}>
-              <div style={{width: 22, height: 22, borderRadius: 11, background: d.col, border: '3px solid #111'}} />
-              <div style={{...F, fontSize: 20, color: '#ffd23f', width: 40}}>#{d.rank}</div>
-              <div style={{...F, fontSize: 20, color: '#fff', flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{d.n}</div>
-              <div style={{...F, fontSize: 20, color: '#fff'}}>{fmt(d.km)}M</div>
+            <div key={d.key} style={{display: 'flex', alignItems: 'center', gap: 8, height: 40, marginTop: 6, opacity: 1 - i * 0.14}}>
+              <div style={{...F, fontSize: 19, color: '#ffd23f', width: 40}}>#{d.rank}</div>
+              <div style={{flex: 1, minWidth: 0}}>
+                <div style={{...F, fontSize: 18, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{d.n}</div>
+                <div style={{height: 7, borderRadius: 4, background: '#ffffff1a', overflow: 'hidden'}}><div style={{width: `${Math.max(3, (d.km / D.maxkm) * 100)}%`, height: '100%', background: d.col}} /></div>
+              </div>
+              <div style={{...F, fontSize: 18, color: '#fff', width: 58, textAlign: 'right'}}>{fmt(d.km)}M</div>
             </div>
           ))}
         </div>

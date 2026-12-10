@@ -2,7 +2,25 @@
 import React, {useLayoutEffect, useRef} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig, delayRender, continueRender} from 'remotion';
 import {PIECES, PIECES_OF, MAINPIECE} from './PolyWorld';
-import {flagBmp, KOF, NK, IMG, COUNTRIES} from './HexWorld';
+import {flagBmp, KOF, NK, IMG, COUNTRIES, CODE, FLAG_OVR} from './HexWorld';
+// bandera con su proporción real (sin estirar)
+const FN = new Map<number, HTMLCanvasElement>();
+const flagN = (k: number): HTMLCanvasElement | null => {
+  let c = FN.get(k); if (c) return c;
+  const im = IMG['f-' + (FLAG_OVR[k] || CODE[k])]; if (!im) return null;
+  const r = im.naturalWidth > 0 && im.naturalHeight > 0 ? im.naturalHeight / im.naturalWidth : 2 / 3;
+  c = document.createElement('canvas'); c.width = 900; c.height = Math.max(60, Math.round(900 * r));
+  c.getContext('2d')!.drawImage(im, 0, 0, c.width, c.height); FN.set(k, c); return c;
+};
+// rellena la caja sin deformar la bandera más de un 25 % (antes se estiraba a la forma del país)
+const cover = (ctx: CanvasRenderingContext2D, fb: HTMLCanvasElement, x: number, y: number, w: number, h: number) => {
+  let sx = w / fb.width, sy = h / fb.height; const M = 1.25;
+  if (sx > sy * M) sy = sx / M; else if (sy > sx * M) sx = sy / M;
+  const dw = fb.width * sx, dh = fb.height * sy;
+  ctx.drawImage(fb, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+};
+// caja local para piezas que cruzan el antimeridiano (Fiyi, Kiribati, Nueva Zelanda...)
+const lbox = (p: any): number[] => { if (p.bbox[2] - p.bbox[0] < 7000) return p.bbox; const a = Math.sqrt(p.area) * 0.9; return [p.c[0] - a, p.c[1] - a * 0.66, p.c[0] + a, p.c[1] + a * 0.66]; };
 const REAL = new Set<number>(COUNTRIES.map((c, i) => (c.cont !== 'XX' ? i : -1)).filter((i) => i >= 0));
 import DJ from './hw/defin.json';
 import J_DID from './hw/defid.json';
@@ -20,7 +38,7 @@ Promise.all([
   new FontFace('Fredoka', `url(${staticFile('fredoka700-ext.woff2')})`, {weight: '700', unicodeRange: 'U+0100-024F'}).load(),
 ]).then((fs) => { fs.forEach((f) => document.fonts.add(f)); continueRender(fh); }).catch(() => continueRender(fh));
 
-type Item = {k: string; n: string; side: 'D' | 'N' | 'A'; why: string; t0: number; tr: number; t1: number; reg: string};
+type Item = {k: string; n: string; side: 'D' | 'N' | 'A'; why: string; t0: number; tr: number; t1: number; reg: string; say?: string};
 let D: any = DJ;
 let ITEMS: Item[] = D.items;
 const COL = {D: '#27d36a', N: '#c9ced6', A: '#ff3b30'} as const;
@@ -52,7 +70,10 @@ const camAt = (t: number) => {
     const [t0, x, y, s, dur] = K[i];
     if (t < t0) break;
     const u = dur > 0 ? ease(clamp((t - t0) / dur)) : 1;
-    const ls = Math.log(st.s) + (Math.log(s) - Math.log(st.s)) * u;
+    let ls = Math.log(st.s) + (Math.log(s) - Math.log(st.s)) * u;
+    // saltos largos: alejarse a mitad de camino en vez de barrer el mapa con mucho zoom
+    const dist = Math.hypot(x - st.x, y - st.y); const sMid = Math.min(st.s, s, 1500 / Math.max(dist, 1));
+    if (sMid < Math.min(st.s, s)) ls = Math.min(ls, Math.log(sMid) + (Math.log(Math.min(st.s, s)) - Math.log(sMid)) * Math.abs(2 * u - 1));
     st = {x: st.x + (x - st.x) * u, y: st.y + (y - st.y) * u, s: Math.exp(ls)};
     lastEnd = t0 + dur;
   }
@@ -126,12 +147,12 @@ const drawWorld = (ctx: CanvasRenderingContext2D, t: number) => {
     ctx.fillStyle = `rgb(${150 + v},${160 + v},${170 + v})`;
     ctx.fill(p.path);
     if (rev) {
-      const fb = flagBmp(p.k);
+      const fb = flagN(p.k);
       ctx.save(); ctx.clip(p.path);
       if (pr < 1) { const mp = PIECES[MAINPIECE[p.k]]; const r = pr * Math.hypot(mp.bbox[2] - mp.bbox[0], mp.bbox[3] - mp.bbox[1]) * 1.1 + 2; ctx.beginPath(); ctx.arc(mp.c[0] * Q, mp.c[1] * Q, r * Q, 0, Math.PI * 2); ctx.clip(); }
-      const fbx = MAINPIECE[p.k] === i || p.area > PIECES[MAINPIECE[p.k]].area * 0.25 ? PIECES[MAINPIECE[p.k]].bbox : b;
-      const bb = (b[0] >= fbx[0] - 1 && b[2] <= fbx[2] + 1 && b[1] >= fbx[1] - 1 && b[3] <= fbx[3] + 1) ? fbx : b;
-      if (fb) ctx.drawImage(fb, bb[0] * Q, bb[1] * Q, (bb[2] - bb[0]) * Q, (bb[3] - bb[1]) * Q); else { ctx.fillStyle = '#fff'; ctx.fill(p.path); }
+      const fbx = lbox(MAINPIECE[p.k] === i || p.area > PIECES[MAINPIECE[p.k]].area * 0.25 ? PIECES[MAINPIECE[p.k]] : p);
+      const bb = (b[0] >= fbx[0] - 1 && b[2] <= fbx[2] + 1 && b[1] >= fbx[1] - 1 && b[3] <= fbx[3] + 1) ? fbx : lbox(p);
+      if (fb) cover(ctx, fb, bb[0] * Q, bb[1] * Q, (bb[2] - bb[0]) * Q, (bb[3] - bb[1]) * Q); else { ctx.fillStyle = '#fff'; ctx.fill(p.path); }
       ctx.restore();
     }
     ctx.lineWidth = 1.3 / S4; ctx.strokeStyle = '#1a202b'; ctx.stroke(p.path);
@@ -146,25 +167,25 @@ const drawWorld = (ctx: CanvasRenderingContext2D, t: number) => {
   // caras
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const sx = (x: number) => x * s + ox, sy = (y: number) => y * s + oy;
-  const list = ITEMS.filter((it) => t >= it.tr).map((it) => ({k: KOF[it.k], side: it.side as any, tr: it.tr}));
+  const list: any[] = ITEMS.filter((it) => t >= it.tr).map((it: any) => ({k: KOF[it.k], side: it.side as any, tr: it.tr, fx: it.fx, fy: it.fy}));
   list.push({k: KIN, side: 'I', tr: 0});
   for (const f of list) {
     const mp = PIECES[MAINPIECE[f.k]]; if (!mp) continue;
-    const b = mp.bbox; const x = sx(mp.c[0]), y = sy(mp.c[1]);
+    const b = lbox(mp); const x = sx(f.fx ?? mp.c[0]), y = sy(f.fy ?? mp.c[1]);
     if (x < -80 || x > W + 80 || y < -80 || y > H + 80) continue;
     const bw = (b[2] - b[0]) * s, bh = (b[3] - b[1]) * s;
     const pop = f.k === KIN ? 1 : back(clamp((t - f.tr - 0.1) / 0.35));
     if (pop <= 0.01) continue;
     const isCur = f.k === curK;
-    if (Math.min(bw, bh) >= 26) {
+    if (Math.min(bw, bh) >= 26 && f.fx === undefined) {
       const e = clamp(Math.min(bw, bh) * 0.2, 9, f.k === KIN ? 70 : 62) * pop;
       drawEyes(ctx, x, y, e, f.side, t, f.k);
     } else {
       // bolita para países diminutos
-      const r = (isCur ? 26 : 12) * pop;
-      const fb = flagBmp(f.k);
+      const r = (isCur ? 38 : 13) * pop;
+      const fb = flagN(f.k);
       ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.closePath();
-      ctx.save(); ctx.clip(); if (fb) ctx.drawImage(fb, x - r * 1.4, y - r, r * 2.8, r * 2); ctx.restore();
+      ctx.save(); ctx.clip(); if (fb) cover(ctx, fb, x - r, y - r, r * 2, r * 2); ctx.restore();
       ctx.lineWidth = isCur ? 3.5 : 2; ctx.strokeStyle = f.side === 'I' ? '#ffb347' : COL[f.side as 'D']; ctx.stroke(); ctx.restore();
       drawEyes(ctx, x, y - r * 0.05, r * 0.42, f.side, t, f.k);
     }
@@ -188,7 +209,7 @@ const Hud: React.FC<{t: number}> = ({t}) => {
   const n = {D: 0, N: 0, A: 0}; done.forEach((it) => n[it.side]++);
   const tot = Math.max(1, done.length);
   const cur = ITEMS.find((it) => t >= it.t0 && t < it.t1);
-  const hudIn = clamp((t - 2.9) / 0.4);
+  const hudIn = clamp((t - (D.iend || 3.3) + 0.4) / 0.4);
   const fin = t >= D.final;
   const last = done.slice(-5).reverse();
   const pct = (v: number) => Math.round((v / tot) * 100);
@@ -235,8 +256,8 @@ const Hud: React.FC<{t: number}> = ({t}) => {
         const u = ease(clamp((t - cur.t0 - 0.05) / 0.3)); const v = clamp((t - cur.tr) / 0.25); const o = 1 - clamp((t - (cur.t1 - 0.2)) / 0.2);
         return (
           <div style={{position: 'absolute', left: 960 - 380, bottom: 34, width: 760, opacity: u * o, transform: `translateY(${(1 - u) * 40}px)`}}>
-            {cur.why && v > 0 && (
-              <div style={{margin: '0 auto 8px', width: 'fit-content', maxWidth: 740, padding: '6px 18px', borderRadius: 12, background: '#fff', border: `4px solid ${COLD[cur.side]}`, fontFamily: 'Fredoka', fontWeight: 700, fontSize: 25, color: '#111', opacity: v, transform: `scale(${0.8 + 0.2 * v})`}}>{cur.why}</div>
+            {(cur.why || cur.say) && v > 0 && (
+              <div style={{margin: '0 auto 8px', width: 'fit-content', maxWidth: 740, padding: '6px 18px', borderRadius: 12, background: '#fff', border: `4px solid ${COLD[cur.side]}`, fontFamily: 'Fredoka', fontWeight: 700, fontSize: 25, color: '#111', opacity: v, transform: `scale(${0.8 + 0.2 * v})`}}>{cur.say ? `💬 “${cur.say}”` : cur.why}</div>
             )}
             <div style={{display: 'flex', alignItems: 'center', gap: 14, padding: '10px 16px', borderRadius: 18, background: '#0d1628f2', border: `4px solid ${v > 0 ? COL[cur.side] : '#fff6'}`, boxShadow: v > 0 ? `0 0 26px ${COL[cur.side]}88` : 'none'}}>
               <Flag c={cur.k} w={70} />
@@ -262,8 +283,8 @@ const Hud: React.FC<{t: number}> = ({t}) => {
 };
 
 const Intro: React.FC<{t: number}> = ({t}) => {
-  if (t > 3.3) return null;
-  const o = 1 - clamp((t - 2.8) / 0.4);
+  const IE = D.iend || 3.3; if (t > IE) return null;
+  const o = 1 - clamp((t - IE + 0.5) / 0.4);
   const a = back(clamp(t / 0.45)), b = back(clamp((t - 0.35) / 0.45)), c = ease(clamp((t - 0.9) / 0.3));
   const flash = 0.25 + 0.25 * Math.sin(t * 12);
   return (

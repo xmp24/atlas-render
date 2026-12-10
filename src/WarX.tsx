@@ -280,9 +280,11 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
     if (f) {
       const [vx, vy, vw, vh] = f.vb;
       const w = Math.max(1, b[2] - b[0]), h = Math.max(1, b[3] - b[1]);
+      if (HUD.noStretch) { const k = Math.max(w / vw, h / vh); const ox = b[0] + (w - vw * k) / 2, oy = b[1] + (h - vh * k) / 2;
+        return <g transform={`translate(${ox},${oy}) scale(${k}) translate(${-vx},${-vy})`} dangerouslySetInnerHTML={{__html: f.body}} />; }
       return <g transform={`translate(${b[0]},${b[1]}) scale(${w / vw},${h / vh}) translate(${-vx},${-vy})`} dangerouslySetInnerHTML={{__html: f.body}} />;
     }
-    return <FlagSvg code={code} b={b} />;
+    return <FlagSvg code={code} b={b} cover={!!HUD.noStretch} />;
   };
   const HFlag: React.FC<{code: string; w?: number; h?: number; round?: boolean}> = ({code, w = 54, h = 36, round}) => {
     const c = FL(code);
@@ -401,7 +403,9 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
         let b = C ? C.box : l2.reduce((bb, x) => union(bb, x.p.mb), [...l2[0].p.mb]);
         const q = ovQ[o] || 0;
         if (C && q > 0 && fk > k) { const j = cluOf(o, fk, C.codes[0]); const B = j >= 0 ? clustersOf(o, fk)[j].box : b; b = b.map((v, n) => v + (B[n] - v) * q); }
-        return {ci, l2, box: coverBox(b)};
+        const ub = l2.reduce((bb, x) => union(bb, x.p.bbox), [...l2[0].p.bbox]);
+        const out = HUD.noStretch && (ub[0] < b[0] - 8 || ub[1] < b[1] - 8 || ub[2] > b[2] + 8 || ub[3] > b[3] + 8);
+        return {ci, l2, box: coverBox(b), ubox: out ? coverBox(ub) : null};
       });
     };
     const sameSide = (x: string, y: string) => x === y || (tm[x] !== undefined && tm[x] === tm[y]);
@@ -433,12 +437,14 @@ export const makeWarX = (TLJ: any, GEOJ: any) => {
           ))}
         </defs>
         <g transform={`translate(960,540) scale(${s}) translate(${-cx},${-cy})`}>
-          <path d={LAND0} fill={UNCL} />
-          {grey.map((x, i) => <path key={`g${i}`} d={x.d} fill="none" stroke="#9aa3af" strokeWidth={0.9 * inv} strokeLinejoin="round" />)}
+          <path d={LAND0} fill={HUD.neutralFlags ? '#7d8796' : UNCL} />
+          {HUD.neutralFlags && <defs>{grey.map((x, i) => <clipPath key={i} id={`ng-${i}`}><path d={x.d} fillRule="evenodd" /></clipPath>)}</defs>}
+          {HUD.neutralFlags && grey.map((x, i) => <g key={`nf${i}`} clipPath={`url(#ng-${i})`} opacity={0.62}><MapFlag o={x.p.code} b={coverBox(x.p.mb)} /><rect x={x.p.mb[0] - 50} y={x.p.mb[1] - 50} width={x.p.mb[2] - x.p.mb[0] + 100} height={x.p.mb[3] - x.p.mb[1] + 100} fill="#0b1a33" opacity={0.28} /></g>)}
+          {grey.map((x, i) => <path key={`g${i}`} d={x.d} fill="none" stroke={HUD.neutralFlags ? 'rgba(15,25,45,0.75)' : '#9aa3af'} strokeWidth={(HUD.neutralFlags ? 1.3 : 0.9) * inv} strokeLinejoin="round" />)}
           {groups.map((G) => (
             <g key={G.L}>
               <g transform={`translate(${1.6 * inv},${2.4 * inv})`} opacity={0.3}>{[...G.m.values()].flat().map((x, i) => <path key={i} d={x.d} fillRule="evenodd" fill="#06213f" />)}</g>
-              {G.own.map(({o, cl}) => cl.map(({ci, box}) => <g key={`${o}-${ci}`} mask={`url(#ac-${o}-${ci})`}><MapFlag o={o} b={box} /></g>))}
+              {G.own.map(({o, cl}) => cl.map(({ci, box, ubox}) => <g key={`${o}-${ci}`} mask={`url(#ac-${o}-${ci})`}>{ubox && <MapFlag o={o} b={ubox} />}<MapFlag o={o} b={box} /></g>))}
             </g>
           ))}
           {ovl.map(({ov, parts}, i) => (

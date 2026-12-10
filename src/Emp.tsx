@@ -1,9 +1,13 @@
 // Every Empire That Ever Ruled Your Country — mapa con banderas y ojos, país por país
 import React, {useLayoutEffect, useRef} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig, delayRender, continueRender} from 'remotion';
-import {PIECES, MAINPIECE} from './PolyWorld';
+import {PIECES, MAINPIECE as MP0, PIECES_OF} from './PolyWorld';
 import {flagBmp, KOF, COUNTRIES} from './HexWorld';
 import DJ from './hw/emp.json';
+import {flagK, drawCover, EXTRA} from './flagfit';
+// pieza principal: Dinamarca = la península (no Groenlandia)
+const MAINPIECE = MP0.slice();
+{ const dk = KOF['DK']; if (dk !== undefined && PIECES_OF[dk]) { let best = -1, bd = 1e9; for (const i of PIECES_OF[dk]) { const c = PIECES[i].c; const d = Math.abs(c[0] - 4048) + Math.abs(c[1] - 1100); if (d < bd) { bd = d; best = i; } } if (best >= 0) MAINPIECE[dk] = best; } }
 const REAL = new Set<number>(COUNTRIES.map((c, i) => (c.cont !== 'XX' ? i : -1)).filter((i) => i >= 0));
 
 const fh = delayRender('emp-fonts');
@@ -96,13 +100,14 @@ const drawWorld = (ctx: CanvasRenderingContext2D, t: number) => {
     const pr = isHook ? clamp((t - (p.k === KOF['NP'] ? D.hook.np : D.hook.eg)) / 0.35) : it ? clamp((t - it.tr) / 0.35) : 0;
     const v = hash(p.k) * 14;
     ctx.fillStyle = `rgb(${150 + v},${160 + v},${170 + v})`; ctx.fill(p.path);
+    if (!rev || pr < 1) { const ff0 = flagK(p.k); if (ff0) { const bb0 = (MAINPIECE[p.k] === i || p.area > PIECES[MAINPIECE[p.k]].area * 0.25) ? PIECES[MAINPIECE[p.k]].bbox : b; ctx.save(); ctx.clip(p.path); ctx.globalAlpha = 0.22; drawCover(ctx, ff0, bb0[0] * Q, bb0[1] * Q, (bb0[2] - bb0[0]) * Q, (bb0[3] - bb0[1]) * Q); ctx.restore(); } }
     if (rev) {
       const fb = flagBmp(p.k);
       ctx.save(); ctx.clip(p.path);
       if (pr < 1) { const mp = PIECES[MAINPIECE[p.k]]; const r = pr * Math.hypot(mp.bbox[2] - mp.bbox[0], mp.bbox[3] - mp.bbox[1]) * 1.1 + 2; ctx.beginPath(); ctx.arc(mp.c[0] * Q, mp.c[1] * Q, r * Q, 0, Math.PI * 2); ctx.clip(); }
       const fbx = MAINPIECE[p.k] === i || p.area > PIECES[MAINPIECE[p.k]].area * 0.25 ? PIECES[MAINPIECE[p.k]].bbox : b;
       const bb = (b[0] >= fbx[0] - 1 && b[2] <= fbx[2] + 1 && b[1] >= fbx[1] - 1 && b[3] <= fbx[3] + 1) ? fbx : b;
-      if (fb) ctx.drawImage(fb, bb[0] * Q, bb[1] * Q, (bb[2] - bb[0]) * Q, (bb[3] - bb[1]) * Q); else { ctx.fillStyle = '#fff'; ctx.fill(p.path); }
+      const ff = flagK(p.k); if (ff) drawCover(ctx, ff, bb[0] * Q, bb[1] * Q, (bb[2] - bb[0]) * Q, (bb[3] - bb[1]) * Q); else if (fb) ctx.drawImage(fb, bb[0] * Q, bb[1] * Q, (bb[2] - bb[0]) * Q, (bb[3] - bb[1]) * Q); else { ctx.fillStyle = '#fff'; ctx.fill(p.path); }
       ctx.restore();
     }
     ctx.lineWidth = 1.3 / S4; ctx.strokeStyle = '#1a202b'; ctx.stroke(p.path);
@@ -112,6 +117,17 @@ const drawWorld = (ctx: CanvasRenderingContext2D, t: number) => {
       if (isCur) { ctx.shadowColor = COL[bk]; ctx.shadowBlur = 18; }
       ctx.stroke(p.path); ctx.restore();
     }
+  }
+  // territorios que no son país (Groenlandia, Guayana Francesa...): bandera del dueño cuando el dueño ya ha salido; si no, tierra neutra
+  for (const xp of EXTRA) {
+    if (!xp.path) continue; const b = xp.bbox;
+    if (b[2] * 4 < vx0 || b[0] * 4 > vx1 || b[3] * 4 < vy0 || b[1] * 4 > vy1) continue;
+    const ok = xp.owner ? KOF[xp.owner] : undefined; const oit = ok !== undefined ? IT.get(ok) : undefined;
+    const on = !!oit && t >= oit.tr; const pr = on ? clamp((t - oit!.tr) / 0.35) : 0;
+    ctx.fillStyle = xp.owner ? 'rgb(157,167,177)' : 'rgb(205,196,170)'; ctx.fill(xp.path);
+    if (on) { ctx.save(); ctx.globalAlpha = pr; ctx.clip(xp.path); drawCover(ctx, flagK(ok!), b[0], b[1], b[2] - b[0], b[3] - b[1]); ctx.restore(); }
+    ctx.lineWidth = 1.3 / S4; ctx.strokeStyle = '#1a202b'; ctx.stroke(xp.path);
+    if (on) { ctx.save(); ctx.lineWidth = 1.6 / S4; ctx.strokeStyle = COL[bucket(oit!.e.length)]; ctx.globalAlpha = 0.7; ctx.stroke(xp.path); ctx.restore(); }
   }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const sx = (x: number) => x * s + ox, sy = (y: number) => y * s + oy;
@@ -129,7 +145,7 @@ const drawWorld = (ctx: CanvasRenderingContext2D, t: number) => {
     } else {
       const r = (isCur ? 26 : 12) * pop; const fb = flagBmp(f.k);
       ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.closePath();
-      ctx.save(); ctx.clip(); if (fb) ctx.drawImage(fb, x - r * 1.4, y - r, r * 2.8, r * 2); ctx.restore();
+      ctx.save(); ctx.clip(); { const ff = flagK(f.k); if (ff) drawCover(ctx, ff, x - r, y - r, r * 2, r * 2); else if (fb) ctx.drawImage(fb, x - r * 1.4, y - r, r * 2.8, r * 2); } ctx.restore();
       ctx.lineWidth = isCur ? 3.5 : 2; ctx.strokeStyle = COL[f.b]; ctx.stroke(); ctx.restore();
       drawEyes(ctx, x, y - r * 0.05, r * 0.42, f.b, t, f.k);
     }
