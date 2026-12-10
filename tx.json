@@ -1,0 +1,83 @@
+[
+ {
+  "f": "w/HOST_2f3409478e.mp3",
+  "who": "HOST",
+  "txt": "Green li... no. Still red.",
+  "e": "serious",
+  "heard": "Green lie, no, still red.",
+  "uncovered": 0.18,
+  "dur": 3.34
+ },
+ {
+  "f": "w/HOST_fd11413465.mp3",
+  "who": "HOST",
+  "txt": "...It counts.",
+  "e": "serious",
+  "heard": "It counts!",
+  "uncovered": 0.0,
+  "dur": 0.84
+ },
+ {
+  "f": "w/HOST_c427dc9590.mp3",
+  "who": "HOST",
+  "txt": "Not yet.",
+  "e": "serious",
+  "heard": "Not yet.",
+  "uncovered": 0.04,
+  "dur": 0.7
+ },
+ {
+  "f": "w/MX_ca1c87fe1c.mp3",
+  "who": "MX",
+  "txt": "Sorry, Chile! ...Not sorry, USA!",
+  "e": "serious",
+  "heard": "Sorry, Chile. Not sorry, USA.",
+  "uncovered": 0.2,
+  "dur": 2.28
+ },
+ {
+  "f": "w/IN_9c66ab98bd.mp3",
+  "who": "IN",
+  "txt": "Stay calm. Stay calm!",
+  "e": "scared",
+  "heard": "Stay calm. Stay calm.",
+  "uncovered": 0.0,
+  "dur": 1.39
+ },
+ {
+  "f": "w/MX_2c7233eb97.mp3",
+  "who": "MX",
+  "txt": "And USA still can't hit me.",
+  "e": "serious",
+  "heard": "and USAID still can't hit me.",
+  "uncovered": 0.0,
+  "dur": 1.58
+ },
+ {
+  "f": "w/HOST_5d716ce8d6.mp3",
+  "who": "HOST",
+  "txt": "Faster. Or nobody makes it.",
+  "e": "serious",
+  "heard": "faster, or nobody makes it.",
+  "uncovered": 0.01,
+  "dur": 2.28
+ },
+ {
+  "f": "w/HOST_a1cb4ac6d8.mp3",
+  "who": "HOST",
+  "txt": "Tick tock, Italy.",
+  "e": "serious",
+  "heard": "TikTok Italy",
+  "uncovered": 0.0,
+  "dur": 1.07
+ },
+ {
+  "f": "w/IN_822516fef9.mp3",
+  "who": "IN",
+  "txt": "Pull! PULL!",
+  "e": "serious",
+  "heard": "Pull! Pull!",
+  "uncovered": 0.09,
+  "dur": 1.67
+ }
+]
