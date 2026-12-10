@@ -8,6 +8,20 @@ import {flagK, drawCover, EXTRA} from './flagfit';
 // pieza principal: Dinamarca = la península (no Groenlandia)
 const MAINPIECE = MP0.slice();
 { const dk = KOF['DK']; if (dk !== undefined && PIECES_OF[dk]) { let best = -1, bd = 1e9; for (const i of PIECES_OF[dk]) { const c = PIECES[i].c; const d = Math.abs(c[0] - 4048) + Math.abs(c[1] - 1100); if (d < bd) { bd = d; best = i; } } if (best >= 0) MAINPIECE[dk] = best; } }
+const FBOX = new Map<number, number[]>();
+const flagBox = (k: number, i: number) => {
+  const m = MAINPIECE[k]; if (m === undefined || m < 0) return PIECES[i].bbox;
+  let fb = FBOX.get(k);
+  if (!fb) { const mp = PIECES[m]; fb = mp.bbox.slice();
+    if (fb[2] - fb[0] > 2800) { const c = mp.c; fb = [c[0] - 120, c[1] - 90, c[0] + 120, c[1] + 90]; }
+    for (const j of PIECES_OF[k]) { const p = PIECES[j]; if (j === m) continue; if (Math.abs(p.c[0] - mp.c[0]) < 240 && Math.abs(p.c[1] - mp.c[1]) < 180 && p.bbox[2] - p.bbox[0] < 2800) { fb = [Math.min(fb[0], p.bbox[0]), Math.min(fb[1], p.bbox[1]), Math.max(fb[2], p.bbox[2]), Math.max(fb[3], p.bbox[3])]; } }
+    FBOX.set(k, fb); }
+  const p = PIECES[i]; const b = p.bbox;
+  if (b[0] >= fb[0] - 40 && b[2] <= fb[2] + 40 && b[1] >= fb[1] - 40 && b[3] <= fb[3] + 40) return fb;
+  // pieza lejana (Groenlandia, Alaska, islas): caja propia; si cruza el antimeridiano, caja como la principal centrada en la pieza
+  if (b[2] - b[0] > 2800) { const w = fb[2] - fb[0], h = fb[3] - fb[1]; return [p.c[0] - w / 2, p.c[1] - h / 2, p.c[0] + w / 2, p.c[1] + h / 2]; }
+  return b;
+};
 const REAL = new Set<number>(COUNTRIES.map((c, i) => (c.cont !== 'XX' ? i : -1)).filter((i) => i >= 0));
 
 const fh = delayRender('emp-fonts');
@@ -100,13 +114,12 @@ const drawWorld = (ctx: CanvasRenderingContext2D, t: number) => {
     const pr = isHook ? clamp((t - (p.k === KOF['NP'] ? D.hook.np : D.hook.eg)) / 0.35) : it ? clamp((t - it.tr) / 0.35) : 0;
     const v = hash(p.k) * 14;
     ctx.fillStyle = `rgb(${150 + v},${160 + v},${170 + v})`; ctx.fill(p.path);
-    if (!rev || pr < 1) { const ff0 = flagK(p.k); if (ff0) { const bb0 = (MAINPIECE[p.k] === i || p.area > PIECES[MAINPIECE[p.k]].area * 0.25) ? PIECES[MAINPIECE[p.k]].bbox : b; ctx.save(); ctx.clip(p.path); ctx.globalAlpha = 0.22; drawCover(ctx, ff0, bb0[0] * Q, bb0[1] * Q, (bb0[2] - bb0[0]) * Q, (bb0[3] - bb0[1]) * Q); ctx.restore(); } }
+    if (!rev || pr < 1) { const ff0 = flagK(p.k); if (ff0) { const bb0 = flagBox(p.k, i); ctx.save(); ctx.clip(p.path); ctx.globalAlpha = 0.22; drawCover(ctx, ff0, bb0[0] * Q, bb0[1] * Q, (bb0[2] - bb0[0]) * Q, (bb0[3] - bb0[1]) * Q); ctx.restore(); } }
     if (rev) {
       const fb = flagBmp(p.k);
       ctx.save(); ctx.clip(p.path);
       if (pr < 1) { const mp = PIECES[MAINPIECE[p.k]]; const r = pr * Math.hypot(mp.bbox[2] - mp.bbox[0], mp.bbox[3] - mp.bbox[1]) * 1.1 + 2; ctx.beginPath(); ctx.arc(mp.c[0] * Q, mp.c[1] * Q, r * Q, 0, Math.PI * 2); ctx.clip(); }
-      const fbx = MAINPIECE[p.k] === i || p.area > PIECES[MAINPIECE[p.k]].area * 0.25 ? PIECES[MAINPIECE[p.k]].bbox : b;
-      const bb = (b[0] >= fbx[0] - 1 && b[2] <= fbx[2] + 1 && b[1] >= fbx[1] - 1 && b[3] <= fbx[3] + 1) ? fbx : b;
+      const bb = flagBox(p.k, i);
       const ff = flagK(p.k); if (ff) drawCover(ctx, ff, bb[0] * Q, bb[1] * Q, (bb[2] - bb[0]) * Q, (bb[3] - bb[1]) * Q); else if (fb) ctx.drawImage(fb, bb[0] * Q, bb[1] * Q, (bb[2] - bb[0]) * Q, (bb[3] - bb[1]) * Q); else { ctx.fillStyle = '#fff'; ctx.fill(p.path); }
       ctx.restore();
     }
