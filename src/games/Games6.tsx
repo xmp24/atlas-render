@@ -95,7 +95,7 @@ const Bubble: React.FC<{x: number; y: number; line: any; t: number}> = ({x, y, l
   const fs = 40; const txt = line.txt.toUpperCase(); const lines = wrap(txt, fs, 600);
   const bw = Math.max(...lines.map((l) => measure(l.join(' '), fs))) + 56; const bh = lines.length * fs * 1.12 + 30;
   const u = t - line.t; const nWords = txt.split(' ').length; const shown = Math.ceil(nWords * clamp(u / (line.d * 0.9)));
-  const bx = clamp(x - bw / 2, 24, W - bw - 24); const by = clamp(y - bh - 30, 110, H - bh - 40);
+  const bx = clamp(x - bw / 2, 24, W - bw - 24); const by = clamp(y - bh - 30, 150, H - bh - 40);
   const s = pop(u * 6) * (1 - clamp((u - line.d - 0.15) / 0.15)); let k = 0;
   return (
     <div style={{position: 'absolute', left: bx, top: by, width: bw, transform: `scale(${s})`, transformOrigin: `${clamp(x - bx, 30, bw - 30)}px ${bh + 20}px`}}>
