@@ -973,7 +973,7 @@ const World: React.FC<{t: number; sc: any}> = ({t, sc}) => {
     }
     let seatedLand = 0; let sortY = s.y;
     if (sc.game === 'g2') for (const q of stoolsNow) {const top = q.p[1] - (X.g2.h - 4) * q.p[2]; if (Math.abs(s.x - q.p[0]) < 40 && s.y < top + 16 && s.y > top - 60) {seatedLand = 1; sortY = q.p[1] + 0.5; break;}}
-    if (sc.game === 'g2') {const o = D.outs.find((x: any) => x[0] === c); if (o && t > o[1] - 3) sortY = 99999;}
+    if (sc.game === 'g2') {const o = D.outs.find((x: any) => x[0] === c); if (o) {const kf = D.balls[c].kf; let la = -1; for (const k of kf) if (k[5] === 'arc' && k[0] < o[1] && k[0] > o[1] - 12) la = Math.max(la, k[0]); const ta = la > 0 ? Math.min(o[1] - 3, la - 0.6) : o[1] - 3; if (t > ta) sortY = 99999;}}
     let filter: string | undefined;
     if (sc.game === 'g1') {
       const lk = X.g1.lock.find((l: any) => l.who === c && t >= l.t0 - 0.05);
@@ -1117,7 +1117,7 @@ export const ChildrensGames11: React.FC = () => {
       {red2 && <AbsoluteFill style={{boxShadow: `inset 0 0 ${150 + 40 * Math.sin(tS * 5)}px rgba(255,0,0,0.45)`}} />}
       {elim && <AbsoluteFill style={{background: `radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,${0.45 * Math.sin(clamp((tS - elim[1] + 0.2) / 0.65) * Math.PI)}) 100%)`}} />}
       {inHook && !titleShot && <><div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 70, background: '#000'}} /><div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 70, background: '#000'}} /></>}
-      {false && speech.map((l: any) => {const p = ballState(l.who, tS); const sx = (p.x - cx) * s + W / 2 + trX, sy = (p.y - p.r * 2.25 - p.air - cy) * s + H / 2; return <Bubble key={l.t} x={sx} y={sy} line={l} t={t} />;})}
+      {speech.map((l: any) => {const p = ballState(l.who, tS); const sx = (p.x - cx) * s + W / 2 + trX, sy = (p.y - p.r * 2.25 - p.air - cy) * s + H / 2; return <Bubble key={l.t} x={sx} y={sy} line={l} t={t} />;})}
       {false && narr && <div style={{position: 'absolute', left: 200, right: 200, top: inHook ? 90 : 150, textAlign: 'center'}}>
         <div style={{display: 'inline-block', background: 'rgba(15,12,10,0.86)', border: '4px solid #ffb347', borderRadius: 20, padding: '14px 30px', color: '#fff', fontFamily: FONT, fontSize: 42, lineHeight: 1.15}}>{narr.txt.toUpperCase()}</div></div>}
       {false && hostL && !inHook && <div style={{position: 'absolute', left: 260, right: 260, top: 168, textAlign: 'center', transform: `scale(${pop((t - hostL.t) * 5)})`}}>
