@@ -1,0 +1,1552 @@
+[
+ {
+  "f": "w/US_8174f300d3.mp3",
+  "who": "US",
+  "txt": "Where are we? And why is my hat so cool?",
+  "e": "confused",
+  "t": 7.5,
+  "heard": "Where are we in? Why is my hat so cool?",
+  "uncovered": 0.07,
+  "dur": 3.39
+ },
+ {
+  "f": "w/MX_6e482b6877.mp3",
+  "who": "MX",
+  "txt": "Last thing I remember... free tacos. Then darkness.",
+  "e": "scared",
+  "t": 10.987,
+  "heard": "Last thing I remember, free tacos, then darkness.",
+  "uncovered": 0.26,
+  "dur": 3.85
+ },
+ {
+  "f": "w/BR_4fa102f5a7.mp3",
+  "who": "BR",
+  "txt": "Look! A giant TV! Maybe it's a party!",
+  "e": "excited",
+  "t": 14.934,
+  "heard": "Look, a giant chivi, maybe it's a party!",
+  "uncovered": 0.1,
+  "dur": 2.65
+ },
+ {
+  "f": "w/IN_3725136875.mp3",
+  "who": "IN",
+  "txt": "That is not a party. That is a warning.",
+  "e": "serious",
+  "t": 17.586,
+  "heard": "That is not a party. That is a warning.",
+  "uncovered": 0.0,
+  "dur": 3.34
+ },
+ {
+  "f": "w/HOST_3c1384628e.mp3",
+  "who": "HOST",
+  "txt": "SILENCE! Welcome, players. Sixteen countries. One billion dollars.",
+  "e": "angry",
+  "t": 21.528,
+  "heard": "Silence welcome players 16 countries 1 billion dollars",
+  "uncovered": 0.0,
+  "dur": 4.74
+ },
+ {
+  "f": "w/HOST_bd1d7bb9b4.mp3",
+  "who": "HOST",
+  "txt": "Your first game starts now. Red Light, Green Light.",
+  "e": "dramatic",
+  "t": 26.301,
+  "heard": "Your first game starts now. Red light, green light.",
+  "uncovered": 0.1,
+  "dur": 3.02
+ },
+ {
+  "f": "w/HOST_3f79d5a33d.mp3",
+  "who": "HOST",
+  "txt": "Green light... run!",
+  "e": "excited",
+  "t": 29.974,
+  "heard": "Greenlight Run.",
+  "uncovered": 0.09,
+  "dur": 1.39
+ },
+ {
+  "f": "w/HOST_63de111e34.mp3",
+  "who": "HOST",
+  "txt": "Red light... freeze. Move, and the laser finds you.",
+  "e": "dramatic",
+  "t": 32.874,
+  "heard": "Red light freeze move and the laser finds you",
+  "uncovered": 0.0,
+  "dur": 3.76
+ },
+ {
+  "f": "w/HOST_3359cd2b9f.mp3",
+  "who": "HOST",
+  "txt": "Cross the finish line before the time runs out.",
+  "e": "serious",
+  "t": 36.83,
+  "heard": "Cross the finish line before the time runs out.",
+  "uncovered": 0.0,
+  "dur": 2.37
+ },
+ {
+  "f": "w/MX_a1d3a47222.mp3",
+  "who": "MX",
+  "txt": "Here we go... slow and steady.",
+  "e": "serious",
+  "t": 41.93,
+  "heard": "Here we go, slow and steady.",
+  "uncovered": 0.21,
+  "dur": 2.41
+ },
+ {
+  "f": "w/US_373769a943.mp3",
+  "who": "US",
+  "txt": "Slow? I was born fast.",
+  "e": "proud",
+  "t": 44.379,
+  "heard": "Slow? I was born fast.",
+  "uncovered": 0.12,
+  "dur": 2.74
+ },
+ {
+  "f": "w/CA_945d23c12a.mp3",
+  "who": "CA",
+  "txt": "Sorry, robot! I'm frozen! Sorry!",
+  "e": "scared",
+  "t": 49.907,
+  "heard": "Sorry robot, I'm frozen, sorry",
+  "uncovered": 0.3,
+  "dur": 2.28
+ },
+ {
+  "f": "w/MX_936b08585a.mp3",
+  "who": "MX",
+  "txt": "Why am I so slow?! My legs are tacos!",
+  "e": "scared",
+  "t": 52.238,
+  "heard": "Why am I so slow? My legs are tacos.",
+  "uncovered": 0.04,
+  "dur": 2.18
+ },
+ {
+  "f": "w/FR_3fd6d49e24.mp3",
+  "who": "FR",
+  "txt": "Perfect lighting. One quick selfie...",
+  "e": "content",
+  "t": 56.906,
+  "heard": "Perfect lighting. One quick selfie.",
+  "uncovered": 0.18,
+  "dur": 2.28
+ },
+ {
+  "f": "w/IN_6d0e1cd439.mp3",
+  "who": "IN",
+  "txt": "Rule number one: do NOT move.",
+  "e": "scared",
+  "t": 64.0,
+  "heard": "Rule number one, do not move.",
+  "uncovered": 0.0,
+  "dur": 3.76
+ },
+ {
+  "f": "w/BR_6fb659ec3e.mp3",
+  "who": "BR",
+  "txt": "Don't wobble. Don't wobble. Don't... wobble...",
+  "e": "scared",
+  "t": 70.103,
+  "heard": "Don't wobble.",
+  "uncovered": 0.94,
+  "dur": 2.97
+ },
+ {
+  "f": "w/BR_515b52d12f.mp3",
+  "who": "BR",
+  "txt": "...it left. IT LEFT!",
+  "e": "excited",
+  "t": 73.562,
+  "heard": "It left. I .T .L. left.",
+  "uncovered": 0.17,
+  "dur": 2.18
+ },
+ {
+  "f": "w/AR_cee446bb23.mp3",
+  "who": "AR",
+  "txt": "Ah... ah... AAAH-CHOO!",
+  "e": "scared",
+  "t": 78.165,
+  "heard": "A -A -A -H -C -H -O -O",
+  "uncovered": 0.03,
+  "dur": 4.23
+ },
+ {
+  "f": "w/IT_69f411a9e7.mp3",
+  "who": "IT",
+  "txt": "Hey! That was one second!",
+  "e": "angry",
+  "t": 87.999,
+  "heard": "Hey, that was one second",
+  "uncovered": 0.16,
+  "dur": 1.86
+ },
+ {
+  "f": "w/GB_e1ae309e56.mp3",
+  "who": "GB",
+  "txt": "Italy. Hands. Down. Now.",
+  "e": "scared",
+  "t": 89.96,
+  "heard": "Italy. Hands. Down. Now.",
+  "uncovered": 0.12,
+  "dur": 2.93
+ },
+ {
+  "f": "w/HOST_033935aea3.mp3",
+  "who": "HOST",
+  "txt": "Green li... no. Still red.",
+  "e": "sarcastic",
+  "t": 95.105,
+  "heard": "Green line no, still red.",
+  "uncovered": 0.0,
+  "dur": 1.95
+ },
+ {
+  "f": "w/GB_2a01ea14c8.mp3",
+  "who": "GB",
+  "txt": "I didn't move! That was... the wind!",
+  "e": "scared",
+  "t": 97.558,
+  "heard": "I didn't move. That was the wind.",
+  "uncovered": 0.07,
+  "dur": 3.21
+ },
+ {
+  "f": "w/GB_94d7ca71a7.mp3",
+  "who": "GB",
+  "txt": "Phew. Jolly good.",
+  "e": "content",
+  "t": 101.239,
+  "heard": "Phew. Johnny Goode.",
+  "uncovered": 0.0,
+  "dur": 2.18
+ },
+ {
+  "f": "w/CL_06bdcb31dc.mp3",
+  "who": "CL",
+  "txt": "I fell! Does lying down count as frozen?!",
+  "e": "scared",
+  "t": 105.852,
+  "heard": "I fell, thus lying down count as frozen.",
+  "uncovered": 0.08,
+  "dur": 2.41
+ },
+ {
+  "f": "w/HOST_d72af73185.mp3",
+  "who": "HOST",
+  "txt": "...It counts.",
+  "e": "sarcastic",
+  "t": 108.377,
+  "heard": "It counts.",
+  "uncovered": 0.01,
+  "dur": 0.84
+ },
+ {
+  "f": "w/DE_1519bf202b.mp3",
+  "who": "DE",
+  "txt": "Statistically, I should be winning.",
+  "e": "serious",
+  "t": 111.343,
+  "heard": "Statistically, I should be winning.",
+  "uncovered": 0.19,
+  "dur": 1.53
+ },
+ {
+  "f": "w/ES_d69873a4dd.mp3",
+  "who": "ES",
+  "txt": "Statistically, I should be sleeping.",
+  "e": "sad",
+  "t": 112.981,
+  "heard": "Statistically, I should be sleeping.",
+  "uncovered": 0.18,
+  "dur": 1.49
+ },
+ {
+  "f": "w/MX_fe58db368c.mp3",
+  "who": "MX",
+  "txt": "Not me... not me... not me...",
+  "e": "scared",
+  "t": 116.842,
+  "heard": "not me, not me, not me",
+  "uncovered": 0.14,
+  "dur": 1.53
+ },
+ {
+  "f": "w/MX_8a55ad0529.mp3",
+  "who": "MX",
+  "txt": "...it was not me!",
+  "e": "excited",
+  "t": 118.849,
+  "heard": "It was not me.",
+  "uncovered": 0.01,
+  "dur": 1.02
+ },
+ {
+  "f": "w/AU_a4e35757d7.mp3",
+  "who": "AU",
+  "txt": "Mate, my legs are shaking like a kangaroo on coffee.",
+  "e": "scared",
+  "t": 121.605,
+  "heard": "Mate, my legs are shaking like a kangaroo on coffee.",
+  "uncovered": 0.08,
+  "dur": 2.32
+ },
+ {
+  "f": "w/PT_6bc80bd9a0.mp3",
+  "who": "PT",
+  "txt": "Don't talk about coffee. I miss coffee.",
+  "e": "sad",
+  "t": 123.956,
+  "heard": "Don't talk about coffee. I miss coffee.",
+  "uncovered": 0.0,
+  "dur": 2.09
+ },
+ {
+  "f": "w/US_f3598b5711.mp3",
+  "who": "US",
+  "txt": "USA does not sweat. USA does not sweat...",
+  "e": "scared",
+  "t": 128.828,
+  "heard": "USA does not sweat. USA does not sweat.",
+  "uncovered": 0.02,
+  "dur": 2.79
+ },
+ {
+  "f": "w/US_ae0c499a20.mp3",
+  "who": "US",
+  "txt": "...USA is sweating a little.",
+  "e": "sad",
+  "t": 132.062,
+  "heard": "USA is sweating a little.",
+  "uncovered": 0.02,
+  "dur": 1.63
+ },
+ {
+  "f": "w/US_25bff1a53b.mp3",
+  "who": "US",
+  "txt": "Finish line! USA number one!",
+  "e": "excited",
+  "t": 133.715,
+  "heard": "Finish line USA number one.",
+  "uncovered": 0.0,
+  "dur": 1.58
+ },
+ {
+  "f": "w/IE_7939b91077.mp3",
+  "who": "IE",
+  "txt": "Lads... why are we still so far back?",
+  "e": "scared",
+  "t": 136.397,
+  "heard": "lads, why are we still so far back?",
+  "uncovered": 0.0,
+  "dur": 2.55
+ },
+ {
+  "f": "w/HOST_b329d888b5.mp3",
+  "who": "HOST",
+  "txt": "Ten seconds left.",
+  "e": "dramatic",
+  "t": 141.471,
+  "heard": "10 seconds left.",
+  "uncovered": 0.0,
+  "dur": 1.25
+ },
+ {
+  "f": "w/MX_62acc221fc.mp3",
+  "who": "MX",
+  "txt": "TEN?! Brazil, Ireland... RUN!",
+  "e": "scared",
+  "t": 142.824,
+  "heard": "10. Brazil, Ireland, green",
+  "uncovered": 0.31,
+  "dur": 1.72
+ },
+ {
+  "f": "w/MX_931e017134.mp3",
+  "who": "MX",
+  "txt": "WAAAAIT FOR MEEE!",
+  "e": "scared",
+  "t": 146.035,
+  "heard": "W -A -A -A -A -I -T for a me.",
+  "uncovered": 0.0,
+  "dur": 3.16
+ },
+ {
+  "f": "w/MX_469baee0d9.mp3",
+  "who": "MX",
+  "txt": "Zero seconds! ZERO! I almost died!",
+  "e": "scared",
+  "t": 155.635,
+  "heard": "Zero seconds. Zero. I almost died.",
+  "uncovered": 0.19,
+  "dur": 1.72
+ },
+ {
+  "f": "w/US_5f44b3aad6.mp3",
+  "who": "US",
+  "txt": "France got lasered for a selfie.",
+  "e": "sad",
+  "t": 157.359,
+  "heard": "France, I got lasered for a selfie?",
+  "uncovered": 0.26,
+  "dur": 2.28
+ },
+ {
+  "f": "w/BR_b9b069d789.mp3",
+  "who": "BR",
+  "txt": "My heart is STILL running!",
+  "e": "excited",
+  "t": 159.657,
+  "heard": "My heart is still running",
+  "uncovered": 0.04,
+  "dur": 1.72
+ },
+ {
+  "f": "w/HOST_982e0dc055.mp3",
+  "who": "HOST",
+  "txt": "Enough chatting. Game two... Musical Stools.",
+  "e": "angry",
+  "t": 161.88,
+  "heard": "Enough chatting. Game 2. Musical stools.",
+  "uncovered": 0.13,
+  "dur": 3.34
+ },
+ {
+  "f": "w/HOST_4f8c1386f5.mp3",
+  "who": "HOST",
+  "txt": "Walk around while the music plays.",
+  "e": "serious",
+  "t": 165.928,
+  "heard": "walk around while the music plays.",
+  "uncovered": 0.0,
+  "dur": 1.9
+ },
+ {
+  "f": "w/HOST_d601f6bc0b.mp3",
+  "who": "HOST",
+  "txt": "When the music stops... jump on a stool.",
+  "e": "dramatic",
+  "t": 168.828,
+  "heard": "when the music stops, jump on a stool.",
+  "uncovered": 0.08,
+  "dur": 2.37
+ },
+ {
+  "f": "w/HOST_97f0d12ba0.mp3",
+  "who": "HOST",
+  "txt": "No stool... no future.",
+  "e": "dramatic",
+  "t": 171.728,
+  "heard": "No stool. No future.",
+  "uncovered": 0.0,
+  "dur": 3.3
+ },
+ {
+  "f": "w/DE_e48d1fce60.mp3",
+  "who": "DE",
+  "txt": "Thirteen stools, fourteen players. I am calculating the optimal stool.",
+  "e": "serious",
+  "t": 177.518,
+  "heard": "13 stools 14 players. I am calculating the optimal stool",
+  "uncovered": 0.07,
+  "dur": 4.5
+ },
+ {
+  "f": "w/IE_6083630729.mp3",
+  "who": "IE",
+  "txt": "Everybody hop when it stops. Simple.",
+  "e": "serious",
+  "t": 182.126,
+  "heard": "Everybody hop when it stops. Simple.",
+  "uncovered": 0.28,
+  "dur": 2.28
+ },
+ {
+  "f": "w/HOST_d933b2ef03.mp3",
+  "who": "HOST",
+  "txt": "Ha! Not yet.",
+  "e": "sarcastic",
+  "t": 193.443,
+  "heard": "Ah, not yet.",
+  "uncovered": 0.02,
+  "dur": 2.14
+ },
+ {
+  "f": "w/BR_917f24a703.mp3",
+  "who": "BR",
+  "txt": "Samba! Samba! Samba!",
+  "e": "excited",
+  "t": 185.243,
+  "heard": "Samba Samba Samba",
+  "uncovered": 0.0,
+  "dur": 1.67
+ },
+ {
+  "f": "w/US_4e33409cb8.mp3",
+  "who": "US",
+  "txt": "I'm watching that stool. That one's mine.",
+  "e": "serious",
+  "t": 187.443,
+  "heard": "I'm watching that stool. That one's mine.",
+  "uncovered": 0.02,
+  "dur": 2.32
+ },
+ {
+  "f": "w/DE_f6430f9b38.mp3",
+  "who": "DE",
+  "txt": "Calculating... calculating...",
+  "e": "serious",
+  "t": 200.643,
+  "heard": "Calculating",
+  "uncovered": 0.42,
+  "dur": 2.79
+ },
+ {
+  "f": "w/DE_39d68d1ea5.mp3",
+  "who": "DE",
+  "txt": "...the calculation took too long.",
+  "e": "sad",
+  "t": 206.093,
+  "heard": "The calculation took too long.",
+  "uncovered": 0.05,
+  "dur": 1.67
+ },
+ {
+  "f": "w/DE_167c30de5f.mp3",
+  "who": "DE",
+  "txt": "My math was correct. The music was wrong.",
+  "e": "angry",
+  "t": 207.849,
+  "heard": "My math was correct. The music was wrong.",
+  "uncovered": 0.03,
+  "dur": 3.21
+ },
+ {
+  "f": "w/ES_00ebee3547.mp3",
+  "who": "ES",
+  "txt": "This game is easy. I'm a professional at sitting.",
+  "e": "content",
+  "t": 214.508,
+  "heard": "This game is easy. I'm a professional at sitting.",
+  "uncovered": 0.04,
+  "dur": 2.65
+ },
+ {
+  "f": "w/HOST_e97c287a71.mp3",
+  "who": "HOST",
+  "txt": "Last round. And this time... one stool has legs.",
+  "e": "dramatic",
+  "t": 217.219,
+  "heard": "Last round and this time one stool has legs",
+  "uncovered": 0.0,
+  "dur": 4.23
+ },
+ {
+  "f": "w/ES_c6823a58c4.mp3",
+  "who": "ES",
+  "txt": "Siesta stool, here I come!",
+  "e": "excited",
+  "t": 232.314,
+  "heard": "Siesta Stool, here I come!",
+  "uncovered": 0.04,
+  "dur": 1.16
+ },
+ {
+  "f": "w/ES_3497b14d8d.mp3",
+  "who": "ES",
+  "txt": "My stool! Come back! I chose you!",
+  "e": "angry",
+  "t": 237.764,
+  "heard": "My stool, come back. I'll show you.",
+  "uncovered": 0.1,
+  "dur": 2.37
+ },
+ {
+  "f": "w/GB_8f0d2fdf69.mp3",
+  "who": "GB",
+  "txt": "Spain is chasing a stool. This is the best day of my life.",
+  "e": "excited",
+  "t": 241.28,
+  "heard": "Spain is chasing a stool. This is the best day of my life.",
+  "uncovered": 0.03,
+  "dur": 4.23
+ },
+ {
+  "f": "w/GB_d8dba3a0d8.mp3",
+  "who": "GB",
+  "txt": "A stool ran away from Spain. I have now seen everything.",
+  "e": "confused",
+  "t": 248.488,
+  "heard": "I still ran away from Spain, I have now seen everything",
+  "uncovered": 0.16,
+  "dur": 3.11
+ },
+ {
+  "f": "w/MX_4ed1c88821.mp3",
+  "who": "MX",
+  "txt": "Next game, I'm hiding behind someone big.",
+  "e": "scared",
+  "t": 251.609,
+  "heard": "Next game, I'm hiding behind someone big.",
+  "uncovered": 0.03,
+  "dur": 1.86
+ },
+ {
+  "f": "w/CL_f2f8f07aa7.mp3",
+  "who": "CL",
+  "txt": "Hey Mexico... I'm not that big, right?",
+  "e": "confused",
+  "t": 253.423,
+  "heard": "Hey Mexico, I'm not that big, right?",
+  "uncovered": 0.03,
+  "dur": 2.69
+ },
+ {
+  "f": "w/HOST_08edbadf09.mp3",
+  "who": "HOST",
+  "txt": "Silence. Game three... Dodgeball.",
+  "e": "angry",
+  "t": 256.527,
+  "heard": "Silence. Game 3. Dodgeball.",
+  "uncovered": 0.22,
+  "dur": 3.3
+ },
+ {
+  "f": "w/HOST_01aa83cf84.mp3",
+  "who": "HOST",
+  "txt": "Three against three. Throw the balls across the line.",
+  "e": "serious",
+  "t": 260.513,
+  "heard": "Free against three. Throw the balls across the line.",
+  "uncovered": 0.0,
+  "dur": 3.16
+ },
+ {
+  "f": "w/HOST_2d843de022.mp3",
+  "who": "HOST",
+  "txt": "Jump, duck... or catch it.",
+  "e": "dramatic",
+  "t": 263.917,
+  "heard": "jump, duck, or catch it.",
+  "uncovered": 0.08,
+  "dur": 1.39
+ },
+ {
+  "f": "w/HOST_c1621ba344.mp3",
+  "who": "HOST",
+  "txt": "Get hit... and you're out. Then the next six play.",
+  "e": "dramatic",
+  "t": 266.817,
+  "heard": "Get hit, and you're out, then the next six play.",
+  "uncovered": 0.03,
+  "dur": 2.6
+ },
+ {
+  "f": "w/HOST_ccbf108a2e.mp3",
+  "who": "HOST",
+  "txt": "Round one. Begin!",
+  "e": "angry",
+  "t": 271.917,
+  "heard": "Round one, begin!",
+  "uncovered": 0.16,
+  "dur": 2.04
+ },
+ {
+  "f": "w/BR_6e98c7fcb0.mp3",
+  "who": "BR",
+  "txt": "Samba dodge!",
+  "e": "excited",
+  "t": 275.819,
+  "heard": "Samba dodge",
+  "uncovered": 0.0,
+  "dur": 1.11
+ },
+ {
+  "f": "w/IT_d5c7214781.mp3",
+  "who": "IT",
+  "txt": "Mamma mia! I caught it!",
+  "e": "excited",
+  "t": 277.719,
+  "heard": "Mamma mia, I cut it",
+  "uncovered": 0.04,
+  "dur": 1.58
+ },
+ {
+  "f": "w/GB_0b836cc35c.mp3",
+  "who": "GB",
+  "txt": "Duck, chaps! DUCK!",
+  "e": "scared",
+  "t": 280.319,
+  "heard": "Duckchaps, do you sick?",
+  "uncovered": 0.11,
+  "dur": 1.49
+ },
+ {
+  "f": "w/US_99f00e927c.mp3",
+  "who": "US",
+  "txt": "Mexico! This one has your name on it!",
+  "e": "excited",
+  "t": 282.719,
+  "heard": "Mexico. This one has your name on it.",
+  "uncovered": 0.16,
+  "dur": 2.41
+ },
+ {
+  "f": "w/MX_0812d5fe62.mp3",
+  "who": "MX",
+  "txt": "Missed me!",
+  "e": "excited",
+  "t": 286.248,
+  "heard": "Missed me.",
+  "uncovered": 0.05,
+  "dur": 0.6
+ },
+ {
+  "f": "w/MX_3cd12e46dc.mp3",
+  "who": "MX",
+  "txt": "Missed me again!",
+  "e": "excited",
+  "t": 288.248,
+  "heard": "Missed me again.",
+  "uncovered": 0.0,
+  "dur": 1.07
+ },
+ {
+  "f": "w/US_b8ad60fc27.mp3",
+  "who": "US",
+  "txt": "Hold. Still.",
+  "e": "angry",
+  "t": 289.648,
+  "heard": "Hold. Still.",
+  "uncovered": 0.06,
+  "dur": 1.49
+ },
+ {
+  "f": "w/CL_c196e2c273.mp3",
+  "who": "CL",
+  "txt": "Why is it ALWAYS me?!",
+  "e": "angry",
+  "t": 292.387,
+  "heard": "Why is it always me?",
+  "uncovered": 0.0,
+  "dur": 1.49
+ },
+ {
+  "f": "w/MX_e9e61e1a07.mp3",
+  "who": "MX",
+  "txt": "Sorry, Chile! ...Not sorry, USA!",
+  "e": "sarcastic",
+  "t": 295.487,
+  "heard": "Sorry, Chile, not sorry, USA.",
+  "uncovered": 0.28,
+  "dur": 2.28
+ },
+ {
+  "f": "w/HOST_9ba28f16bd.mp3",
+  "who": "HOST",
+  "txt": "Next six. Round two!",
+  "e": "angry",
+  "t": 297.84,
+  "heard": "Next 6. Round 2.",
+  "uncovered": 0.15,
+  "dur": 2.28
+ },
+ {
+  "f": "w/AU_259fc33eff.mp3",
+  "who": "AU",
+  "txt": "Kangaroo jump, mate!",
+  "e": "excited",
+  "t": 304.842,
+  "heard": "Kangaroo jumpnite",
+  "uncovered": 0.0,
+  "dur": 0.98
+ },
+ {
+  "f": "w/IN_5a6ef5bc84.mp3",
+  "who": "IN",
+  "txt": "Calm hands. Calm mind.",
+  "e": "serious",
+  "t": 307.342,
+  "heard": "Calm hands, calm mind.",
+  "uncovered": 0.0,
+  "dur": 2.14
+ },
+ {
+  "f": "w/HOST_8416ba33d7.mp3",
+  "who": "HOST",
+  "txt": "Too slow. Faster! THROW!",
+  "e": "angry",
+  "t": 308.942,
+  "heard": "TOO SLOW, FASTER, THROW",
+  "uncovered": 0.11,
+  "dur": 2.46
+ },
+ {
+  "f": "w/PT_e2e01f98a0.mp3",
+  "who": "PT",
+  "txt": "Too many balls! TOO MANY BALLS!",
+  "e": "scared",
+  "t": 313.088,
+  "heard": "Too many balls, too many balls.",
+  "uncovered": 0.1,
+  "dur": 2.74
+ },
+ {
+  "f": "w/IN_4da4ac4ad2.mp3",
+  "who": "IN",
+  "txt": "Stay calm. Stay... AAAH!",
+  "e": "scared",
+  "t": 315.688,
+  "heard": "Stay calm. Stay. A -A -A -A -A -A.",
+  "uncovered": 0.16,
+  "dur": 2.83
+ },
+ {
+  "f": "w/CA_ae59ba9692.mp3",
+  "who": "CA",
+  "txt": "Excuse me, sorry, is it my turn?",
+  "e": "confused",
+  "t": 322.898,
+  "heard": "Excuse me, sorry, is it my turn?",
+  "uncovered": 0.4,
+  "dur": 2.09
+ },
+ {
+  "f": "w/AU_4c3d745945.mp3",
+  "who": "AU",
+  "txt": "Sorry, Canada!",
+  "e": "scared",
+  "t": 326.257,
+  "heard": "Sorry, Canada.",
+  "uncovered": 0.14,
+  "dur": 0.79
+ },
+ {
+  "f": "w/CA_be00e030fe.mp3",
+  "who": "CA",
+  "txt": "No, no... I'm sorry...",
+  "e": "sad",
+  "t": 326.857,
+  "heard": "No, no, I'm sorry.",
+  "uncovered": 0.31,
+  "dur": 3.3
+ },
+ {
+  "f": "w/HOST_b9627bd2b4.mp3",
+  "who": "HOST",
+  "txt": "Two players out. Game over.",
+  "e": "dramatic",
+  "t": 331.557,
+  "heard": "Two players out. Game over.",
+  "uncovered": 0.04,
+  "dur": 2.0
+ },
+ {
+  "f": "w/IN_b24b192570.mp3",
+  "who": "IN",
+  "txt": "Canada said sorry to the ball. The BALL.",
+  "e": "sad",
+  "t": 334.931,
+  "heard": "Canada said sorry to the ball, the ball.",
+  "uncovered": 0.0,
+  "dur": 3.16
+ },
+ {
+  "f": "w/MX_7890927783.mp3",
+  "who": "MX",
+  "txt": "And USA still can't hit me.",
+  "e": "sarcastic",
+  "t": 337.903,
+  "heard": "and USA still can't hit me.",
+  "uncovered": 0.0,
+  "dur": 1.49
+ },
+ {
+  "f": "w/US_499edc5aee.mp3",
+  "who": "US",
+  "txt": "Tomorrow, Mexico. Tomorrow.",
+  "e": "angry",
+  "t": 339.357,
+  "heard": "tomorrow Mexico tomorrow",
+  "uncovered": 0.92,
+  "dur": 3.16
+ },
+ {
+  "f": "w/HOST_e044e955f5.mp3",
+  "who": "HOST",
+  "txt": "Quiet. Game four... the Glass Bridge.",
+  "e": "angry",
+  "t": 343.032,
+  "heard": "Quiet. Game 4. The Glass Bridge.",
+  "uncovered": 0.06,
+  "dur": 2.97
+ },
+ {
+  "f": "w/HOST_282a9c1122.mp3",
+  "who": "HOST",
+  "txt": "Cross the bridge, one jump at a time.",
+  "e": "serious",
+  "t": 346.584,
+  "heard": "Cross the bridge, one jump at a time.",
+  "uncovered": 0.05,
+  "dur": 2.09
+ },
+ {
+  "f": "w/HOST_843947af7b.mp3",
+  "who": "HOST",
+  "txt": "One panel holds. The other one... breaks.",
+  "e": "dramatic",
+  "t": 349.484,
+  "heard": "One panel holds, the other one breaks.",
+  "uncovered": 0.0,
+  "dur": 2.93
+ },
+ {
+  "f": "w/HOST_d5ce910646.mp3",
+  "who": "HOST",
+  "txt": "Reach the other side before the time runs out.",
+  "e": "dramatic",
+  "t": 352.614,
+  "heard": "Reach the other side before the time runs out.",
+  "uncovered": 0.0,
+  "dur": 2.32
+ },
+ {
+  "f": "w/HOST_a40a9b5ae0.mp3",
+  "who": "HOST",
+  "txt": "The clock is ticking. Choose wisely.",
+  "e": "dramatic",
+  "t": 357.514,
+  "heard": "The clock is ticking. Choose wisely.",
+  "uncovered": 0.0,
+  "dur": 2.93
+ },
+ {
+  "f": "w/IE_2b0470a6f2.mp3",
+  "who": "IE",
+  "txt": "I'll go first. Luck of the Irish!",
+  "e": "excited",
+  "t": 360.465,
+  "heard": "I'll go first. Luck of the Irish.",
+  "uncovered": 0.01,
+  "dur": 2.28
+ },
+ {
+  "f": "w/IE_8e5ea1cea9.mp3",
+  "who": "IE",
+  "txt": "Easy! This is grand!",
+  "e": "excited",
+  "t": 364.719,
+  "heard": "Easy. This is grand.",
+  "uncovered": 0.05,
+  "dur": 1.44
+ },
+ {
+  "f": "w/HOST_1852f4aa27.mp3",
+  "who": "HOST",
+  "txt": "Faster. Or nobody makes it.",
+  "e": "sarcastic",
+  "t": 368.439,
+  "heard": "faster, or nobody makes it.",
+  "uncovered": 0.01,
+  "dur": 1.86
+ },
+ {
+  "f": "w/PT_73e8b2505b.mp3",
+  "who": "PT",
+  "txt": "Front, back... the other back. Follow me!",
+  "e": "serious",
+  "t": 370.378,
+  "heard": "Front, back, the other back. Follow me.",
+  "uncovered": 0.23,
+  "dur": 2.23
+ },
+ {
+  "f": "w/PT_711c245c96.mp3",
+  "who": "PT",
+  "txt": "Panel four... front!",
+  "e": "scared",
+  "t": 373.128,
+  "heard": "Panel four front",
+  "uncovered": 0.03,
+  "dur": 1.72
+ },
+ {
+  "f": "w/IT_39f651975c.mp3",
+  "who": "IT",
+  "txt": "Mamma mia... I can't! I CAN'T look!",
+  "e": "scared",
+  "t": 377.528,
+  "heard": "Mamma Mia, I can't, I can't look",
+  "uncovered": 0.05,
+  "dur": 2.14
+ },
+ {
+  "f": "w/HOST_af0cb36ad5.mp3",
+  "who": "HOST",
+  "txt": "Tick tock, Italy.",
+  "e": "sarcastic",
+  "t": 379.741,
+  "heard": "TikTok Italy.",
+  "uncovered": 0.0,
+  "dur": 0.93
+ },
+ {
+  "f": "w/AU_83509bf7b9.mp3",
+  "who": "AU",
+  "txt": "No time, mate! Sorry!",
+  "e": "angry",
+  "t": 380.677,
+  "heard": "No time mate, sorry.",
+  "uncovered": 0.15,
+  "dur": 0.98
+ },
+ {
+  "f": "w/AU_a3b4f9a5bb.mp3",
+  "who": "AU",
+  "txt": "Sorry, Italy! The clock made me do it!",
+  "e": "scared",
+  "t": 384.142,
+  "heard": "Sorry, Italy. The clock made me do it.",
+  "uncovered": 0.16,
+  "dur": 1.9
+ },
+ {
+  "f": "w/AU_0e7db5ffd6.mp3",
+  "who": "AU",
+  "txt": "Last one. Easy. Left side!",
+  "e": "proud",
+  "t": 386.694,
+  "heard": "Last one, easy, left side.",
+  "uncovered": 0.04,
+  "dur": 2.28
+ },
+ {
+  "f": "w/ID_16f0215bf8.mp3",
+  "who": "ID",
+  "txt": "Now I know every step. Thank you, Australia.",
+  "e": "serious",
+  "t": 390.314,
+  "heard": "Now I know every step. Thank you, Australia.",
+  "uncovered": 0.24,
+  "dur": 2.74
+ },
+ {
+  "f": "w/HOST_e14b950faa.mp3",
+  "who": "HOST",
+  "txt": "Ten seconds!",
+  "e": "angry",
+  "t": 396.347,
+  "heard": "TEN SECONDS!",
+  "uncovered": 0.0,
+  "dur": 0.93
+ },
+ {
+  "f": "w/US_533d5f2421.mp3",
+  "who": "US",
+  "txt": "Follow the American! GO GO GO!",
+  "e": "excited",
+  "t": 397.377,
+  "heard": "Follow the American, go, go, go!",
+  "uncovered": 0.52,
+  "dur": 2.18
+ },
+ {
+  "f": "w/BR_5d56f173e2.mp3",
+  "who": "BR",
+  "txt": "Wait for Brazil!",
+  "e": "scared",
+  "t": 402.827,
+  "heard": "Wait for Brazil.",
+  "uncovered": 0.05,
+  "dur": 0.98
+ },
+ {
+  "f": "w/US_c3fb5a310c.mp3",
+  "who": "US",
+  "txt": "Mexico, Brazil... you're with me tomorrow.",
+  "e": "proud",
+  "t": 411.207,
+  "heard": "Mexico, Brazil. You're with me tomorrow.",
+  "uncovered": 0.25,
+  "dur": 2.79
+ },
+ {
+  "f": "w/ID_5a1ef13b03.mp3",
+  "who": "ID",
+  "txt": "Then it's India, the UK and me. Bring it on.",
+  "e": "excited",
+  "t": 414.019,
+  "heard": "Then it's India, the UK and me, bring it on.",
+  "uncovered": 0.12,
+  "dur": 3.9
+ },
+ {
+  "f": "w/GB_e4953fdb72.mp3",
+  "who": "GB",
+  "txt": "Australia pushed Italy... and then fell. Poetic.",
+  "e": "serious",
+  "t": 417.945,
+  "heard": "Australia pushed Italy and then fell. Poetic.",
+  "uncovered": 0.02,
+  "dur": 2.55
+ },
+ {
+  "f": "w/HOST_4bc84bcafa.mp3",
+  "who": "HOST",
+  "txt": "Teams are ready. Game five... Tug of War.",
+  "e": "dramatic",
+  "t": 420.946,
+  "heard": "Teams are ready. Game five. Tug of war.",
+  "uncovered": 0.17,
+  "dur": 3.76
+ },
+ {
+  "f": "w/HOST_c9d199e8d0.mp3",
+  "who": "HOST",
+  "txt": "Three against three. Pull the rope.",
+  "e": "serious",
+  "t": 425.314,
+  "heard": "Three against three pull the rope",
+  "uncovered": 0.0,
+  "dur": 2.55
+ },
+ {
+  "f": "w/HOST_95eeba349d.mp3",
+  "who": "HOST",
+  "txt": "The losing team falls into the jelly.",
+  "e": "dramatic",
+  "t": 428.214,
+  "heard": "The losing team falls into the jelly.",
+  "uncovered": 0.0,
+  "dur": 2.32
+ },
+ {
+  "f": "w/IN_3efacc7fd7.mp3",
+  "who": "IN",
+  "txt": "India is the strongest team here. Hold the line!",
+  "e": "serious",
+  "t": 433.714,
+  "heard": "India is the strongest team here, hold the line.",
+  "uncovered": 0.0,
+  "dur": 2.79
+ },
+ {
+  "f": "w/ID_1b70e475a5.mp3",
+  "who": "ID",
+  "txt": "Don't look down. The jelly is looking at us.",
+  "e": "scared",
+  "t": 436.57,
+  "heard": "Don't look down, the jelly is looking at us.",
+  "uncovered": 0.0,
+  "dur": 3.58
+ },
+ {
+  "f": "w/MX_4a70284d23.mp3",
+  "who": "MX",
+  "txt": "Why is the jelly BUBBLING?",
+  "e": "scared",
+  "t": 440.191,
+  "heard": "Why is the jelly bubbling?",
+  "uncovered": 0.05,
+  "dur": 0.98
+ },
+ {
+  "f": "w/BR_06ee6ddc36.mp3",
+  "who": "BR",
+  "txt": "Team Americas! Feet on the edge, hands on the rope!",
+  "e": "excited",
+  "t": 441.275,
+  "heard": "Team Americas, feet on the edge, hands on the rope.",
+  "uncovered": 0.08,
+  "dur": 2.79
+ },
+ {
+  "f": "w/US_2a7b743a3c.mp3",
+  "who": "US",
+  "txt": "On three. One... two... PULL!",
+  "e": "excited",
+  "t": 444.149,
+  "heard": "on three, one, two, pull.",
+  "uncovered": 0.06,
+  "dur": 4.55
+ },
+ {
+  "f": "w/BR_5caf41064c.mp3",
+  "who": "BR",
+  "txt": "They're too strong!",
+  "e": "scared",
+  "t": 452.782,
+  "heard": "They're too strong.",
+  "uncovered": 0.02,
+  "dur": 0.79
+ },
+ {
+  "f": "w/GB_071b8feac9.mp3",
+  "who": "GB",
+  "txt": "Pull, chaps! PULL!",
+  "e": "excited",
+  "t": 455.582,
+  "heard": "pullchaps",
+  "uncovered": 0.06,
+  "dur": 0.98
+ },
+ {
+  "f": "w/ID_f46925f05d.mp3",
+  "who": "ID",
+  "txt": "We're losing it! Dig in!",
+  "e": "scared",
+  "t": 458.782,
+  "heard": "We're losing it. Dig in.",
+  "uncovered": 0.01,
+  "dur": 2.28
+ },
+ {
+  "f": "w/IN_5a8edcfa5b.mp3",
+  "who": "IN",
+  "txt": "Heave! HEAVE!",
+  "e": "angry",
+  "t": 461.782,
+  "heard": "Heave! Ah -ha!",
+  "uncovered": 0.12,
+  "dur": 2.09
+ },
+ {
+  "f": "w/MX_b187ed6568.mp3",
+  "who": "MX",
+  "txt": "Brazil, I'm slipping!",
+  "e": "scared",
+  "t": 477.432,
+  "heard": "Brazil I'm sleeping",
+  "uncovered": 0.09,
+  "dur": 1.02
+ },
+ {
+  "f": "w/US_8ac411c4d6.mp3",
+  "who": "US",
+  "txt": "Now! Everybody... LEAN BACK!",
+  "e": "angry",
+  "t": 478.632,
+  "heard": "now. Ehh, everybody, lean back.",
+  "uncovered": 0.58,
+  "dur": 2.6
+ },
+ {
+  "f": "w/IN_f0a53806c4.mp3",
+  "who": "IN",
+  "txt": "I can't... hold it...!",
+  "e": "scared",
+  "t": 483.456,
+  "heard": "I can't hold it",
+  "uncovered": 0.0,
+  "dur": 2.04
+ },
+ {
+  "f": "w/BR_fe7485773f.mp3",
+  "who": "BR",
+  "txt": "We did it! Sorry, India...",
+  "e": "excited",
+  "t": 488.656,
+  "heard": "We did it. Sorry, India.",
+  "uncovered": 0.12,
+  "dur": 2.04
+ },
+ {
+  "f": "w/BR_ba4ef5de75.mp3",
+  "who": "BR",
+  "txt": "India was the strongest of all of us.",
+  "e": "sad",
+  "t": 491.599,
+  "heard": "India was the strongest of all of us.",
+  "uncovered": 0.0,
+  "dur": 2.51
+ },
+ {
+  "f": "w/MX_bcd32c8ce5.mp3",
+  "who": "MX",
+  "txt": "One of us goes home a billionaire.",
+  "e": "serious",
+  "t": 494.149,
+  "heard": "One of us goes home a billionaire.",
+  "uncovered": 0.1,
+  "dur": 1.58
+ },
+ {
+  "f": "w/US_a39a2cf5ab.mp3",
+  "who": "US",
+  "txt": "And it's gonna be the one with the best hat.",
+  "e": "proud",
+  "t": 495.703,
+  "heard": "And it's gonna be the one with the best hat.",
+  "uncovered": 0.0,
+  "dur": 2.46
+ },
+ {
+  "f": "w/HOST_a40e8a8274.mp3",
+  "who": "HOST",
+  "txt": "Three players remain. The final game... Laser Jump Rope.",
+  "e": "dramatic",
+  "t": 498.552,
+  "heard": "Three players remain, the final game laser jump rope.",
+  "uncovered": 0.05,
+  "dur": 3.25
+ },
+ {
+  "f": "w/HOST_53bdb26703.mp3",
+  "who": "HOST",
+  "txt": "Jump the laser rope.",
+  "e": "serious",
+  "t": 502.516,
+  "heard": "JUMP THE LASER ROPE!",
+  "uncovered": 0.0,
+  "dur": 1.21
+ },
+ {
+  "f": "w/HOST_7407e1afd3.mp3",
+  "who": "HOST",
+  "txt": "It gets faster. Then... it doubles.",
+  "e": "dramatic",
+  "t": 505.416,
+  "heard": "It gets faster. Then it doubles.",
+  "uncovered": 0.0,
+  "dur": 3.62
+ },
+ {
+  "f": "w/HOST_acefbb4441.mp3",
+  "who": "HOST",
+  "txt": "Touch it once and you fall. The last one standing wins.",
+  "e": "dramatic",
+  "t": 509.308,
+  "heard": "Touch it once and you fall. The last one standing wins.",
+  "uncovered": 0.0,
+  "dur": 4.18
+ },
+ {
+  "f": "w/US_7796c04d38.mp3",
+  "who": "US",
+  "txt": "Jump rope? I was the jump rope champion of my school!",
+  "e": "proud",
+  "t": 516.307,
+  "heard": "jump rope I Was the jump rope champion of my school",
+  "uncovered": 0.05,
+  "dur": 3.72
+ },
+ {
+  "f": "w/BR_aeb778b513.mp3",
+  "who": "BR",
+  "txt": "I'll jump to the rhythm. Samba style!",
+  "e": "excited",
+  "t": 520.103,
+  "heard": "I'll jump to the rhythm, Samba style.",
+  "uncovered": 0.08,
+  "dur": 1.86
+ },
+ {
+  "f": "w/MX_c1e9600999.mp3",
+  "who": "MX",
+  "txt": "Focus. Just... focus.",
+  "e": "serious",
+  "t": 522.052,
+  "heard": "Focus. Just focus.",
+  "uncovered": 0.19,
+  "dur": 3.02
+ },
+ {
+  "f": "w/BR_aa7cab0585.mp3",
+  "who": "BR",
+  "txt": "Samba jump!",
+  "e": "excited",
+  "t": 532.765,
+  "heard": "Samba jump",
+  "uncovered": 0.01,
+  "dur": 0.79
+ },
+ {
+  "f": "w/US_dd14a0b884.mp3",
+  "who": "US",
+  "txt": "Show-off? Watch THIS.",
+  "e": "proud",
+  "t": 536.878,
+  "heard": "Show off. Watch this.",
+  "uncovered": 0.05,
+  "dur": 1.86
+ },
+ {
+  "f": "w/BR_32450bbcd8.mp3",
+  "who": "BR",
+  "txt": "My legs... are on FIRE!",
+  "e": "scared",
+  "t": 542.548,
+  "heard": "My legs are on fire.",
+  "uncovered": 0.08,
+  "dur": 1.86
+ },
+ {
+  "f": "w/US_ebc7af6de9.mp3",
+  "who": "US",
+  "txt": "Is that all you've got?!",
+  "e": "excited",
+  "t": 546.977,
+  "heard": "Is that all you've got?",
+  "uncovered": 0.0,
+  "dur": 1.16
+ },
+ {
+  "f": "w/BR_ff83391c72.mp3",
+  "who": "BR",
+  "txt": "I... can't... breathe...",
+  "e": "scared",
+  "t": 553.322,
+  "heard": "I can't breathe.",
+  "uncovered": 0.12,
+  "dur": 1.35
+ },
+ {
+  "f": "w/MX_bb3d8aba16.mp3",
+  "who": "MX",
+  "txt": "BRAZIL!",
+  "e": "scared",
+  "t": 556.772,
+  "heard": "Brazil?",
+  "uncovered": 0.11,
+  "dur": 0.51
+ },
+ {
+  "f": "w/HOST_71e925da61.mp3",
+  "who": "HOST",
+  "txt": "Double rope. Maximum speed.",
+  "e": "angry",
+  "t": 559.572,
+  "heard": "double rope maximum speed",
+  "uncovered": 0.0,
+  "dur": 2.09
+ },
+ {
+  "f": "w/US_867ceff655.mp3",
+  "who": "US",
+  "txt": "Just you and me, Mexico.",
+  "e": "serious",
+  "t": 560.744,
+  "heard": "Just you and me, Mexico.",
+  "uncovered": 0.2,
+  "dur": 1.77
+ },
+ {
+  "f": "w/US_623b62143a.mp3",
+  "who": "US",
+  "txt": "OUCH! ...Still standing!",
+  "e": "scared",
+  "t": 567.244,
+  "heard": "Ouch! Still standing!",
+  "uncovered": 0.21,
+  "dur": 1.9
+ },
+ {
+  "f": "w/MX_0266fb3d71.mp3",
+  "who": "MX",
+  "txt": "Just... keep... jumping...",
+  "e": "serious",
+  "t": 562.744,
+  "heard": "Just keep jumping.",
+  "uncovered": 0.16,
+  "dur": 2.28
+ },
+ {
+  "f": "w/MX_6e414a8978.mp3",
+  "who": "MX",
+  "txt": "My legs... my legs are tacos...",
+  "e": "scared",
+  "t": 577.669,
+  "heard": "My likes, my likes are tacos.",
+  "uncovered": 0.14,
+  "dur": 1.49
+ },
+ {
+  "f": "w/US_df8cbc4252.mp3",
+  "who": "US",
+  "txt": "Don't you quit on me now, Mexico!",
+  "e": "serious",
+  "t": 579.19,
+  "heard": "Don't you quit on me now Mexico",
+  "uncovered": 0.36,
+  "dur": 2.37
+ },
+ {
+  "f": "w/MX_790a2c4fe7.mp3",
+  "who": "MX",
+  "txt": "Tell my abuela... I TRIED!",
+  "e": "scared",
+  "t": 584.83,
+  "heard": "Tell them I have yoga? I tried?",
+  "uncovered": 0.17,
+  "dur": 1.72
+ },
+ {
+  "f": "w/US_ab2127ed14.mp3",
+  "who": "US",
+  "txt": "Is it over? Did I...",
+  "e": "confused",
+  "t": 586.93,
+  "heard": "Is it over? Did I?",
+  "uncovered": 0.27,
+  "dur": 3.21
+ },
+ {
+  "f": "w/US_dd54283019.mp3",
+  "who": "US",
+  "txt": "WHOA WHOA WHOA!",
+  "e": "scared",
+  "t": 590.596,
+  "heard": "Whoa, whoa, whoa, whoa, whoa.",
+  "uncovered": 0.01,
+  "dur": 1.63
+ },
+ {
+  "f": "w/HOST_cd0226f33f.mp3",
+  "who": "HOST",
+  "txt": "USA... wins one billion dollars.",
+  "e": "dramatic",
+  "t": 594.796,
+  "heard": "U .S .A. wins one billion dollars.",
+  "uncovered": 0.1,
+  "dur": 2.46
+ },
+ {
+  "f": "w/US_9b5a6f9896.mp3",
+  "who": "US",
+  "txt": "USA! USA! ONE BILLION DOLLARS!",
+  "e": "excited",
+  "t": 597.358,
+  "heard": "USA! USA! One billion dollars!",
+  "uncovered": 0.3,
+  "dur": 3.67
+ },
+ {
+  "f": "w/US_f3d49846fd.mp3",
+  "who": "US",
+  "txt": "...wait. How do I get down from here?",
+  "e": "confused",
+  "t": 601.067,
+  "heard": "Wait, how do I get down from here?",
+  "uncovered": 0.01,
+  "dur": 2.83
+ },
+ {
+  "f": "w/NARR_7272d4b98d.mp3",
+  "who": "NARR",
+  "txt": "Sixteen countries. Six games. Only one survives.",
+  "e": "dramatic",
+  "t": 0.3,
+  "heard": "16 countries, 6 games, only one survives.",
+  "uncovered": 0.12,
+  "dur": 3.58
+ }
+]
