@@ -1,2 +1,2 @@
-glassA https://flow.google.com/asb/ANqvLOYRqxvz6ydrrPzkad5aYnQVAIgkaJSzFdHBjZTD0T1k4u1mX1iCY_xuN9QfWVHEImSky2Ys3rqe0DQrOa7255KtVEOKHQNmcWZytPHV5dyQ-cQebybVHypPkEew-fB796niVxwN_p-68R2c1uS5gGuvH9ohWhVXWerPgudv=s0
-glassB https://flow.google.com/asb/ANqvLOYaOkpJpDVwog5H4JVJaD0Um8IvBii90satne2Hww9dIyfr_s1MAHT84WAss_0xAWBg1_6eeLlAS_cArF-nXbHxxVJei5biIXsPA_9NXNtM484N_Ux-_UPvJZFntVY-2nmXyeXMSGocWBTS83Mu4XjZpAIeHE54pcGdzMItIQ=s0
+glassA https://flow-content.google/image/a0c45e79-f075-4640-872a-f88b532c18c8?Expires=1796892485&KeyName=labs-flow-prod-cdn-key&Signature=dDwGQFIP3e0ORhU-HI7YkEroUr4
+glassB https://flow-content.google/image/d7abe398-f614-435f-86ae-63f31c983afc?Expires=1796892485&KeyName=labs-flow-prod-cdn-key&Signature=uZuP5lKJ-bEXboF_rFTCCKrSJU8
