@@ -87,7 +87,7 @@ const Dust: React.FC<{s: any; col: string}> = ({s, col}) => {
   const k = tau / 0.45;
   return <g opacity={0.55 * (1 - k)}>{[-1, 1].map((i) => <ellipse key={i} cx={px + i * s.r * (0.3 + k * 0.5)} cy={py - s.r * 0.1 - k * s.r * 0.3} rx={s.r * (0.25 + k * 0.35)} ry={s.r * (0.16 + k * 0.2)} fill={col} />)}</g>;
 };
-const DUSTCOL: Record<string, string> = {glass: '#9fb7c8', glass2: '#9fb7c8', fieldrev: '#e8cf9a', field: '#e8cf9a', hall: '#d8c8b8', stage: '#9a9aa8', gym: '#e0c49a', tiles: '#888', arena: '#b9a9c9', arena2: '#a08888', jelly: '#aaa', circus: '#e2c08a'};
+const DUSTCOL: Record<string, string> = {hall: '#e6cf9a', stage: '#d8a868', gym: '#ecd29a', arena: '#5a4a48', glass2: '#d8c080', jelly: '#e8d29a', exterior: '#ecd29a', glass: '#9fb7c8', fieldrev: '#e8cf9a', field: '#e8cf9a', tiles: '#888', arena2: '#a08888', circus: '#e2c08a'};
 
 // ---------------------------------------------------------------- instruction animations (blueprint style)
 const Icon: React.FC<{c: string; x: number; y: number; r?: number; op?: number; x2?: boolean; ok?: boolean; sq?: number; rot?: number}> = ({c, x, y, r = 40, op = 1, x2, ok, sq = 1, rot = 0}) => (
@@ -105,7 +105,7 @@ const Howto: React.FC<{t: number}> = ({t}) => {
   const [h0, h1, game, st] = h; const u = t - h0;
   let step = 0; st.forEach((s: number, i: number) => {if (t >= s) step = i;});
   const ls = t - st[step];               // time inside the current step
-  const NAMES: Record<string, string> = {g1: 'RED LIGHT, GREEN LIGHT', g2: 'MUSICAL STOOLS', g3: 'DODGEBALL', g4: 'HOPSCOTCH', g5: 'TUG OF WAR', g6: 'LASER JUMP ROPE'};
+  const NAMES: Record<string, string> = {g1: 'THE TOTEM', g2: 'MUSICAL STUMPS', g3: 'COCONUT WAR', g4: 'ROPE BRIDGE', g5: 'TUG OF WAR', g6: 'FIRE ROPE'};
   const body: React.ReactNode[] = [];
   const cs = ['US', 'MX', 'BR', 'IN', 'GB', 'FR'];
   if (game === 'g1') {
@@ -388,7 +388,7 @@ const Under: React.FC<{t: number; sc: any}> = ({t, sc}) => {
     if (c[4] !== sc.bg) continue; const u = t - c[0]; if (u < 0 || u > 2.2) continue;
     const y = c[2] + 900 * u * u * 0.5 + 60 * u; const rot = u * 120 * (hash(c[0]) - 0.5); const w = c[3];
     const pts = Array.from({length: 7}).map((_, i) => {const a = i / 7 * Math.PI * 2; const rr = w * (0.38 + hash(c[0] * 10 + i) * 0.2); return `${c[1] + Math.cos(a) * rr},${y + Math.sin(a) * rr * 0.6}`;}).join(' ');
-    out.push(<g key={'ch' + c[0]} transform={`rotate(${rot} ${c[1]} ${y})`}><polygon points={pts} fill="#6a5d78" stroke="#111" strokeWidth={5} /><polygon points={pts} fill="#000" opacity={0.15} transform={`translate(0 ${w * 0.08})`} /></g>);
+    out.push(<g key={'ch' + c[0]} transform={`rotate(${rot} ${c[1]} ${y})`}><polygon points={pts} fill="#2a2426" stroke="#111" strokeWidth={5} /><polygon points={pts} fill="none" stroke="#ff7a1a" strokeWidth={2} opacity={0.8} /><polygon points={pts} fill="#000" opacity={0.15} transform={`translate(0 ${w * 0.08})`} /></g>);
     if (u < 0.9) out.push(<g key={'chd' + c[0]}><Poof u={u} x={c[1]} y={c[2]} s={0.7} /></g>);
   }
   return <>{out}</>;
@@ -444,13 +444,12 @@ const GameProps: React.FC<{t: number; sc: any}> = ({t, sc}) => {
   if (sc.game === 'g1') {
     const g = X.g1; const st = (last(g.light, (l: any) => t >= l[0]) as any)?.[1] || 'none';
     const sl = X.g1x.sline; out.push(<SVG key="sl"><path d={`M${sl[0]} ${sl[2]} L${sl[1]} ${sl[2]}`} stroke="#fff" strokeWidth={7} opacity={0.92} strokeLinecap="round" /><path d={`M${sl[0]} ${sl[2] + 5} L${sl[1]} ${sl[2] + 5}`} stroke="#000" strokeWidth={2} opacity={0.15} /></SVG>);
-    {const TX = 960, TY = 476, on = (c: string) => st === c; const lc = (c: string) => c === 'red' ? '#ff2a2a' : '#35ff74';
-      out.push(<div key="tlw" style={{position: 'absolute', left: TX - 300, top: TY - 300, width: 600, height: 600, pointerEvents: 'none'}}>
-        {st !== 'none' && <div style={{position: 'absolute', inset: 0, borderRadius: '50%', background: `radial-gradient(circle, ${st === 'red' ? 'rgba(255,40,40,0.55)' : 'rgba(60,255,120,0.45)'} 0%, transparent 55%)`}} />}
-        
-        <div style={{position: 'absolute', left: 300 - 84, top: 300 - 40, width: 168, height: 80, borderRadius: 20, background: 'linear-gradient(180deg,#363a44,#1b1d22)', border: '5px solid #0b0c0f', boxShadow: '0 8px 18px rgba(0,0,0,0.45)', display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly'}}>
-          {['red', 'green'].map((c) => <div key={c} style={{width: 58, height: 58, borderRadius: 999, border: '4px solid #08090b', background: on(c) ? `radial-gradient(circle at 40% 35%, #fff 0%, ${lc(c)} 35%, ${lc(c)} 70%, #600 140%)` : (c === 'red' ? '#3a1414' : '#123a1d'), boxShadow: on(c) ? `0 0 30px 8px ${lc(c)}, inset 0 0 10px rgba(255,255,255,0.5)` : 'inset 0 6px 10px rgba(0,0,0,0.6)'}} />)}
-        </div></div>);}
+    {const EY = [[909, 248], [1006, 248]]; const red = st === 'red'; const shut = st === 'green' || st === 'none';
+      out.push(<SVG key="tik">{EY.map((e, i) => <g key={i}>
+        {red && <ellipse cx={e[0]} cy={e[1]} rx={70 + 6 * Math.sin(t * 12)} ry={44} fill="#ff2020" opacity={0.55} style={{filter: 'blur(14px)'}} />}
+        {red && <ellipse cx={e[0]} cy={e[1]} rx={26} ry={13} fill="#fff2e0" opacity={0.9} />}
+        {shut && <g><ellipse cx={e[0]} cy={e[1]} rx={33} ry={19} fill="#a0703f" stroke="#3a200c" strokeWidth={4} /><path d={`M${e[0] - 28} ${e[1] + 2} Q${e[0]} ${e[1] + 14} ${e[0] + 28} ${e[1] + 2}`} stroke="#3a200c" strokeWidth={4} fill="none" /><ellipse cx={e[0] - 6} cy={e[1] - 8} rx={16} ry={4} fill="#d8a46a" opacity={0.6} /></g>}
+      </g>)}</SVG>);}
     if (st !== 'none') {const col = st === 'green' ? '60,255,120' : '255,40,40';
       out.push(<AbsoluteFill key="lg" style={{background: `radial-gradient(ellipse at 50% 120%, rgba(${col},${st === 'red' ? 0.32 : 0.18}) 0%, transparent 60%)`}} />);}
     for (const l of g.lock) {
@@ -505,6 +504,10 @@ const Over: React.FC<{t: number; sc: any}> = ({t, sc}) => {
         <circle cx={p.x} cy={p.y - p.r} r={420 * eout(u / 0.6)} fill="none" stroke="#ffb347" strokeWidth={30 * (1 - clamp(u / 0.6))} opacity={0.8} />
         <Sparks u={u} x={p.x} y={p.y - p.r} n={26} col="#ff8a1e" s={1.6} /><Poof u={u * 0.9} x={p.x} y={p.y - p.r * 0.5} s={1.4} /><Confetti t={t} t0={f.t} x={p.x} y={p.y - p.r} n={50} spread={0.8} /></g>);
     }
+    if (f.k === 'lavasplash' && u >= 0 && u < 1.4) {const k = eout(u / 0.35); const fade = 1 - clamp((u - 0.7) / 0.7);
+      out.push(<g key={'ls' + f.t} opacity={fade}>{Array.from({length: 9}).map((_, i) => {const a = -Math.PI / 2 + (i - 4) * 0.28; const L = (90 + 90 * hash(i + f.t)) * k; const gy = 380 * u * u;
+        return <circle key={i} cx={f.x + Math.cos(a) * L} cy={f.y + Math.sin(a) * L + gy} r={14 + 10 * hash(i)} fill={i % 2 ? '#ffd23f' : '#ff6a10'} stroke="#7a1a00" strokeWidth={3} />;})}
+        <ellipse cx={f.x} cy={f.y} rx={120 * k} ry={30 * k} fill="#ffd23f" opacity={0.8} /><Sparks u={u} x={f.x} y={f.y - 20} n={22} col="#ffb020" s={1.3} /><Smoke t={t} x={f.x} y={f.y - 60 - 80 * u} s={0.9} /></g>);}
     if (f.k === 'poof' && u >= 0 && u < 1.2) out.push(<g key={'pf' + f.t}><Poof u={u} x={f.x} y={f.y} s={f.r / 50} /></g>);
   }
   if (sc.game === 'g3') for (const im of X.g3.impacts) {
@@ -515,8 +518,8 @@ const Over: React.FC<{t: number; sc: any}> = ({t, sc}) => {
   // G6 zaps
   if (sc.game === 'g6') for (const z of X.g6.zaps) {
     const u = t - z[0]; if (u < 0 || u > 0.7) continue; const p = ballState(z[1], z[0]); const graze = z[2] === 'graze';
-    out.push(<g key={'zp' + z[0]} opacity={1 - u / 0.7}>{[0, 1, 2].map((i) => <Bolt key={i} x1={p.x - 120 + i * 120} y1={p.y + 10} x2={p.x + (hash(i + z[0]) - 0.5) * 60} y2={p.y - p.r * (graze ? 0.4 : 1.2)} seed={Math.floor(t * 20) + i * 7} />)}
-      <Sparks u={u} x={p.x} y={p.y - 10} n={graze ? 10 : 22} col="#9ff3ff" s={graze ? 0.8 : 1.3} />{!graze && <circle cx={p.x} cy={p.y - p.r} r={200 * eout(u / 0.3)} fill="#c9fbff" opacity={0.5 * (1 - u / 0.7)} />}</g>);
+    out.push(<g key={'zp' + z[0]} opacity={1 - u / 0.7}>{[0, 1, 2].map((i) => <Bolt key={i} x1={p.x - 120 + i * 120} y1={p.y + 10} x2={p.x + (hash(i + z[0]) - 0.5) * 60} y2={p.y - p.r * (graze ? 0.4 : 1.2)} seed={Math.floor(t * 20) + i * 7} col="#ffb020" />)}
+      <Sparks u={u} x={p.x} y={p.y - 10} n={graze ? 10 : 22} col="#ffd23f" s={graze ? 0.8 : 1.3} />{!graze && <circle cx={p.x} cy={p.y - p.r} r={200 * eout(u / 0.3)} fill="#ffcf7a" opacity={0.5 * (1 - u / 0.7)} />}</g>);
   }
   return <>{out}</>;
 };
@@ -744,7 +747,7 @@ const HowtoOverlay: React.FC<{t: number}> = ({t}) => {
   const h = (D.howto || []).find((q: any) => t >= q[0] - 0.3 && t < q[1] + 0.3); if (!h) return null;
   const [h0, h1, game, st] = h;
   let step = 0; st.forEach((s: number, i: number) => {if (t >= s) step = i;});
-  const NAMES: Record<string, string> = {g1: 'RED LIGHT, GREEN LIGHT', g2: 'MUSICAL STOOLS', g3: 'DODGEBALL', g4: 'GLASS BRIDGE', g5: 'TUG OF WAR', g6: 'LASER JUMP ROPE'};
+  const NAMES: Record<string, string> = {g1: 'THE TOTEM', g2: 'MUSICAL STUMPS', g3: 'COCONUT WAR', g4: 'ROPE BRIDGE', g5: 'TUG OF WAR', g6: 'FIRE ROPE'};
   const k = clamp((t - h0) / 0.3) * clamp((h1 - t) / 0.3);
   const HX = X.howto || {};
   const extra: React.ReactNode[] = [];
@@ -768,9 +771,9 @@ const HowtoOverlay: React.FC<{t: number}> = ({t}) => {
 
 // ================================================================ V6 parts (spliced into Games9.tsx before the world)
 // ---- glass bridge seen from a high angle: two lanes in perspective, steel frame, cables, cracks, shards
-const VP = {x: 960, y: 150};
+const VP = {x: 960, y: -400};
 const toFar = (x: number, yNear: number, yFar: number) => VP.x + (x - VP.x) * (yFar - VP.y) / (yNear - VP.y);
-const grAt = (y: number) => 30 + (y - 470) * (10 / 130);
+const grAt = (y: number) => 24 + (y - 305) * (4 / 45);
 const GlassBridge2: React.FC<{t: number; g: any}> = ({t, g}) => {
   if (!g || !g.lanes) return null;
   const out: React.ReactNode[] = [];
@@ -780,11 +783,11 @@ const GlassBridge2: React.FC<{t: number; g: any}> = ({t, g}) => {
     <linearGradient id="stG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#d8b27a" /><stop offset="0.35" stopColor="#9c7240" /><stop offset="1" stopColor="#5a3c1c" /></linearGradient>
   </defs>);
   [1, 0].forEach((lane) => {
-    const L = g.lanes[lane]; const y = L.y; const d = grAt(y) * 0.95;
+    const L = g.lanes[lane]; const y = L.y; const d = grAt(y) * 0.42;
     const yn = y + d, yf = y - d;
     const pw = (L.r - L.l) / 6 * 0.84;
     // cables to the ceiling truss
-    [0, 3, 6].forEach((b) => {const bx = L.l + (L.r - L.l) * b / 6; out.push(<path key={'cb' + lane + b} d={`M${toFar(bx, yn, yf)} ${yf - 4} L${lerp(bx, 960, 0.25)} 120`} stroke="#3f5a1e" strokeWidth={4} opacity={0.85} />);});
+    [0, 3, 6].forEach((b) => {const bx = L.l + (L.r - L.l) * b / 6; out.push(<path key={'cb' + lane + b} d={`M${toFar(bx, yn, yf)} ${yf - 4} Q${bx + 20} ${(yf + 60) / 2} ${lerp(bx, 960, 0.15)} 40`} stroke="#3f6a1e" strokeWidth={5} fill="none" opacity={0.9} />);});
     // rails: far and near, anchored into the platforms
     const rail = (yy: number, k: string) => {const x0 = toFar(L.l - 40, yn, yy), x1 = toFar(L.r + 40, yn, yy);
       return <g key={k}><path d={`M${x0} ${yy} L${x1} ${yy}`} stroke="#0b0d12" strokeWidth={13} strokeLinecap="round" /><path d={`M${x0} ${yy} L${x1} ${yy}`} stroke="url(#stG)" strokeWidth={9} /><path d={`M${x0} ${yy - 3} L${x1} ${yy - 3}`} stroke="#c7d2e0" strokeWidth={1.6} opacity={0.6} /></g>;};
@@ -848,25 +851,39 @@ const BgFX: React.FC<{t: number; sc: any}> = ({t, sc}) => {
     const ang = Math.sin(t * sp + i * 1.9) * sw + (s[2] || 0); const ex = s[0] + Math.sin(ang) * len, ey = s[1] + Math.cos(ang) * len;
     const px = Math.cos(ang) * len * 0.16, py = -Math.sin(ang) * len * 0.16;
     out.push(<polygon key={'b' + i} points={`${s[0] - 8},${s[1]} ${s[0] + 8},${s[1]} ${ex + px},${ey + py} ${ex - px},${ey - py}`} fill={col} opacity={a} style={{mixBlendMode: 'screen', filter: 'blur(6px)'}} />);});
+  const embers = (n: number, x0: number, x1: number, y0: number, y1: number, sp = 1, col = '#ffb347') => {
+    for (let i = 0; i < n; i++) {const ph = (t * sp * (0.25 + hash(i + 40) * 0.35) + hash(i + 41)) % 1; const x = lerp(x0, x1, hash(i + 42)) + Math.sin(t * 2 + i) * 14 * ph;
+      out.push(<circle key={'e' + i} cx={x} cy={lerp(y1, y0, ph)} r={1.6 + 2.2 * hash(i + 43)} fill={col} opacity={Math.sin(ph * Math.PI) * 0.95} />);}
+  };
+  const glow = (x: number, y: number, rx: number, ry: number, col: string, a: number, k: string) => out.push(<ellipse key={'gw' + k} cx={x} cy={y} rx={rx} ry={ry} fill={col} opacity={a * (0.8 + 0.2 * Math.sin(t * 9 + x) * Math.sin(t * 5.3))} style={{filter: 'blur(30px)', mixBlendMode: 'screen'}} />);
+  const fins = (list: number[][]) => list.forEach((f, i) => {const x = f[0] + Math.sin(t * f[3] + i * 2) * f[2]; const dir = Math.cos(t * f[3] + i * 2) > 0 ? 1 : -1; const s = f[4] || 1;
+    out.push(<g key={'fin' + i} transform={`translate(${x} ${f[1]}) scale(${dir * s} ${s})`}><path d="M-26 0 Q-6 -8 4 -44 Q12 -14 26 0 Z" fill="#3c4a63" stroke="#111" strokeWidth={4} /><ellipse cx={0} cy={2} rx={42} ry={6} fill="#fff" opacity={0.35} /></g>);});
   if (bg === 'glass2') {
-    for (let i = 0; i < 6; i++) {const x = 720 + ((hash(i) * 600 + t * (14 + i * 4)) % 560); const y = 760 + i * 52; out.push(<ellipse key={'fg' + i} cx={x} cy={y} rx={240} ry={46} fill="#9fb7d4" opacity={0.08} style={{filter: 'blur(18px)'}} />);}
-    beams([[640, 0, 0.35], [1150, 0, -0.3], [860, 0, 0.1]], '#cfe6ff', 0.07, 900, 0.18, 0.4);
-    motes(40, 650, 1300, 120, 1050, '#dbeaff', 1.4);
+    for (let i = 0; i < 6; i++) {const x = 640 + ((hash(i) * 600 + t * (14 + i * 4)) % 660); const y = 880 + i * 30; out.push(<ellipse key={'fg' + i} cx={x} cy={y} rx={220} ry={30} fill="#e8fbff" opacity={0.07} style={{filter: 'blur(16px)'}} />);}
+    beams([[900, -40, 0.12], [1060, -40, -0.05], [780, -40, 0.25]], '#f4ffd0', 0.07, 1000, 0.08, 0.3);
+    motes(30, 620, 1320, 80, 860, '#f4ffd8', 0.8);
   }
+  if (bg === 'hall') {glow(960, 600, 260, 170, '#ff9a3c', 0.22, 'f'); glow(80, 520, 60, 70, '#ffb14a', 0.18, 't1'); glow(1840, 520, 60, 70, '#ffb14a', 0.18, 't2'); embers(26, 880, 1050, 260, 640, 1.2);}
+  if (bg === 'stage') {glow(960, 560, 300, 230, '#ff9a3c', 0.25, 'f'); embers(34, 860, 1070, 80, 700, 1.3);}
+  if (bg === 'exterior') {embers(0, 0, 0, 0, 0); for (let i = 0; i < 5; i++) {const ph = (t * 0.12 + i / 5) % 1; out.push(<circle key={'sm' + i} cx={900 + 40 * ph + i * 6} cy={lerp(160, -60, ph)} r={30 + 60 * ph} fill="#2a2224" opacity={0.35 * (1 - ph)} style={{filter: 'blur(10px)'}} />);}}
   if (bg === 'fieldrev') {
     const u = (t * 0.015) % 1; out.push(<ellipse key="cs" cx={lerp(-400, 2300, u)} cy={820} rx={520} ry={90} fill="#000" opacity={0.06} style={{filter: 'blur(30px)'}} />);
     motes(26, 200, 1700, 500, 1000, '#fff6d8', 0.6);
   }
-  if (bg === 'hall') motes(30, 300, 1600, 100, 900, '#fff6d8', 0.5);
-  if (bg === 'gym') {beams([[520, 120, -0.5], [1020, 120, -0.5], [1470, 120, -0.5]], '#fff2c8', 0.06, 700, 0.05, 0.2); motes(36, 300, 1650, 200, 900, '#fff6d8', 0.5);}
-  if (bg === 'stage') for (let i = 0; i < 24; i++) {const ph = (t * 0.7 + hash(i)) % 1; out.push(<circle key={'sp' + i} cx={200 + hash(i + 3) * 1520} cy={120 + hash(i + 8) * 520} r={2 + 3 * Math.sin(ph * Math.PI)} fill="#fff" opacity={Math.sin(ph * Math.PI) * 0.8} />);}
-  if (bg === 'jelly') for (let i = 0; i < 22; i++) {const ph = (t * (0.35 + hash(i) * 0.3) + hash(i + 5)) % 1; const x = 80 + hash(i + 2) * 1760; const y = 800 + hash(i + 6) * 120 - ph * 50;
-    out.push(<circle key={'bu' + i} cx={x} cy={y} r={4 + 10 * ph} fill="none" stroke="#d9ff8a" strokeWidth={2.5} opacity={ph < 0.9 ? 0.7 : (1 - ph) * 7} />);}
+  if (bg === 'gym') {for (let i = 0; i < 8; i++) {const x = (hash(i) * 1920 + t * 30 * (0.5 + hash(i + 1))) % 1920; out.push(<path key={'wv' + i} d={`M${x} ${340 + i * 7} q 20 -6 40 0`} stroke="#fff" strokeWidth={3} fill="none" opacity={0.25 + 0.25 * Math.sin(t * 2 + i)} />);} motes(20, 200, 1700, 400, 1000, '#fff6d8', 0.4);}
+  if (bg === 'jelly') {
+    for (let i = 0; i < 18; i++) {const ph = (t * (0.3 + hash(i) * 0.3) + hash(i + 5)) % 1; const x = 640 + hash(i + 2) * 680; const y = 760 + hash(i + 6) * 230;
+      out.push(<ellipse key={'rp' + i} cx={x} cy={y} rx={10 + 40 * ph} ry={3 + 9 * ph} fill="none" stroke="#e8ffff" strokeWidth={2.5} opacity={(1 - ph) * 0.6} />);}
+    fins([[760, 800, 60, 0.7, 0.9], [1240, 810, 50, 0.9, 0.9], [1000, 900, 90, 0.5, 1.1]]);
+  }
+  if (bg === 'glass2') fins([[880, 930, 70, 0.8, 1.0], [1120, 960, 60, 0.6, 1.1], [980, 1030, 90, 0.45, 1.2]]);
   if (bg === 'arena') {
     const p2 = X.g6?.p2; const red = p2 ? clamp((t - p2) / 1.2) : 0;
-    for (let i = 0; i < 46; i++) out.push(<circle key={'st' + i} cx={hash(i + 1) * 1920} cy={hash(i + 2) * 330} r={1 + 1.6 * hash(i + 3)} fill="#fff" opacity={0.2 + 0.8 * Math.abs(Math.sin(t * (1 + hash(i) * 2) + i))} />);
-    beams([[330, -40, 0.35], [760, -40, 0.1], [1160, -40, -0.1], [1590, -40, -0.35]], red > 0.5 ? '#ff5068' : '#cfe6ff', 0.09 + 0.05 * red, 1150, 0.32, 0.55 + 0.6 * red);
-    if (red > 0) out.push(<rect key="rd" x={-200} y={-200} width={2400} height={1500} fill="#ff1030" opacity={0.3 * red} style={{mixBlendMode: 'multiply'}} />);
+    glow(960, 980, 900, 120, '#ff8a1e', 0.28 + 0.12 * red, 'l'); glow(150, 270, 90, 90, '#ffb14a', 0.3, 'p1'); glow(1770, 270, 90, 90, '#ffb14a', 0.3, 'p2');
+    embers(60, 150, 1770, 40, 1000, 1.1 + red);
+    for (let i = 0; i < 10; i++) {const ph = (t * 0.6 + hash(i + 70)) % 1; const x = 260 + hash(i + 71) * 1400; const y = 930 + hash(i + 72) * 90;
+      out.push(<circle key={'bb' + i} cx={x} cy={y - 12 * ph} r={6 + 16 * ph} fill="#ffd23f" stroke="#c43a00" strokeWidth={3} opacity={ph < 0.85 ? 0.9 : (1 - ph) * 6} />);}
+    if (red > 0) out.push(<rect key="rd" x={-200} y={-200} width={2400} height={1500} fill="#ff3010" opacity={0.22 * red} style={{mixBlendMode: 'multiply'}} />);
   }
   if (!out.length) return null;
   return <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible', pointerEvents: 'none'}}>{out}</svg>;
@@ -881,10 +898,10 @@ const Rope3D: React.FC<{t: number; sc: any; front: boolean}> = ({t, sc, front}) 
   const p2 = X.g6.p2; const red = p2 && sc.kind !== 'howto' ? clamp((t - p2) / 1.0) : 0;
   const f = Math.floor(t * 60);
   if (!front && on) for (const e of [A.emL, A.emR]) {
-    out.push(<circle key={'em' + e[0]} cx={e[0]} cy={e[1]} r={38 + 8 * Math.sin(t * 14)} fill={red ? '#ff2040' : '#ff3355'} opacity={0.5} style={{filter: 'blur(9px)'}} />);
+    out.push(<circle key={'em' + e[0]} cx={e[0]} cy={e[1]} r={38 + 8 * Math.sin(t * 14)} fill={red ? '#ff4010' : '#ff7a1a'} opacity={0.5} style={{filter: 'blur(9px)'}} />);
     for (let k = 0; k < 3; k++) {let d = `M${e[0]} ${e[1]}`; let a = hash(f * 3 + k + e[0]) * Math.PI * 2; let x = e[0], y = e[1];
       for (let j = 0; j < 5; j++) {a += (hash(f + j * 7 + k) - 0.5) * 1.4; x += Math.cos(a) * 16; y += Math.sin(a) * 16; d += ` L${x} ${y}`;}
-      out.push(<path key={'arc' + e[0] + k} d={d} stroke={red > 0.5 ? '#ffb0b8' : '#bfe8ff'} strokeWidth={2.2} fill="none" opacity={0.85} />);}
+      out.push(<path key={'arc' + e[0] + k} d={d} stroke={red > 0.5 ? '#ffe0a0' : '#ffd27a'} strokeWidth={2.2} fill="none" opacity={0.85} />);}
   }
   const ph = ropePhase(t);
   const draw = (phi: number, k: number, op = 1, key = '') => {
@@ -897,12 +914,12 @@ const Rope3D: React.FC<{t: number; sc: any; front: boolean}> = ({t, sc, front}) 
       const jit = (hash(f + i * 13 + k) - 0.5) * 3;
       pts.push([tx, ty + A.rr * Math.cos(phi) * w + z * 26 * w + jit]);}
     const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
-    const col = k ? '#ff8a1e' : (red > 0.5 ? '#ff1030' : '#ff2848');
+    const col = k ? '#ffb020' : (red > 0.5 ? '#ff3a10' : '#ff6a10');
     const th = 1 + 0.3 * z;
     out.push(<g key={'rp' + k + '_' + key} opacity={op}>
       <path d={d} stroke={col} strokeWidth={30 * th} fill="none" opacity={0.3} style={{filter: 'blur(8px)'}} />
       <path d={d} stroke={col} strokeWidth={11 * th} fill="none" strokeLinecap="round" />
-      <path d={d} stroke="#fff" strokeWidth={3.5 * th} fill="none" strokeLinecap="round" />
+      <path d={d} stroke="#fff3b0" strokeWidth={3.5 * th} fill="none" strokeLinecap="round" />
     </g>);
   };
   if (ph) {
@@ -921,9 +938,9 @@ const RimBites: React.FC<{t: number; sc: any}> = ({t, sc}) => {
   return <>{X.g6.rim.filter((b: any) => t >= b[0]).map((b: any, i: number) => {
     const k = eout(clamp((t - b[0]) / 0.35)); let a = b[1] * Math.PI / 180; if (Math.sin(a) < 0.2) a = Math.max(0.35, Math.min(Math.PI - 0.35, -a));
     const px = cx + Math.cos(a) * rx, py = cy + Math.sin(a) * ry + 26;
-    const R = 78 * k, Ry = 40 * k; let d = '';
+    const R = 70 * k, Ry = 26 * k; let d = '';
     for (let j = 0; j <= 14; j++) {const u = Math.PI * j / 14 + a + Math.PI / 2; const rr = 0.75 + 0.35 * hash(i * 31 + j); d += `${j ? 'L' : 'M'}${px + Math.cos(u) * R * rr} ${py + Math.sin(u) * Ry * rr} `;}
-    return <g key={'rb' + i}><path d={d + 'Z'} fill="#5b2d8f" stroke="#2a1145" strokeWidth={4} opacity={0.92} /><path d={d} fill="none" stroke="#c9a6ff" strokeWidth={2.5} opacity={0.7} /></g>;})}</>;
+    return <g key={'rb' + i}><path d={d + 'Z'} fill="#ff6a10" stroke="#3a0a00" strokeWidth={4} opacity={0.95} /><path d={d} fill="none" stroke="#ffd23f" strokeWidth={3} opacity={0.9} /></g>;})}</>;
 };
 
 const R0j = (r: number) => r * 0.35;
