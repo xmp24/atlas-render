@@ -89,7 +89,7 @@ const shapeAt = (e: Ev, t: number) => {
 };
 
 const drawWorld = (ctx: CanvasRenderingContext2D, t: number) => {
-  const cam = camAt(t); const s = cam.s * 0.85; const S4 = s * 4;
+  const cam = camAt(t); const s = cam.s * 0.78; const S4 = s * 4;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5fb0e6'); g.addColorStop(1, '#3f93d4'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   const ox = W / 2 - cam.cx * s, oy = H / 2 - cam.cy * s;
