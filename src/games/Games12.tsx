@@ -427,10 +427,10 @@ const GameProps: React.FC<{t: number; sc: any}> = ({t, sc}) => {
   // host on the hall screen
   if (sc.bg === 'hall') {
     const [x0, y0, x1, y1] = GEO.screen?.hall || [784, 217, 1138, 420]; const w = x1 - x0, h = y1 - y0;
-    const hl = D.lines.filter((l: any) => l.who === 'HOST' && t >= l.t - 0.45 && t < l.t + l.d + 0.7);
+    const hl = D.lines.filter((l: any) => l.who === 'HOST' && t >= l.t - 0.45 && t < l.t + l.d + 1.6);
     const talking = D.lines.some((l: any) => l.who === 'HOST' && t >= l.t && t < l.t + l.d);
     if (hl.length) {
-      const on0 = hl[0].t - 0.45; const u = t - on0; const off = hl[hl.length - 1].t + hl[hl.length - 1].d + 0.7 - t;
+      const on0 = hl[0].t - 0.45; const u = t - on0; const off = hl[hl.length - 1].t + hl[hl.length - 1].d + 1.6 - t;
       const pw = clamp(u / 0.22) * clamp(off / 0.18); const stat = u < 0.35;
       out.push(<div key="scr" style={{position: 'absolute', left: x0, top: y0, width: w, height: h, overflow: 'hidden', borderRadius: 8, background: 'radial-gradient(#3a2470,#0b0818)', clipPath: `inset(${(1 - pw) * 49}% 0 ${(1 - pw) * 49}% 0)`}}>
         <Img src={SG('spr/host.png')} style={{position: 'absolute', left: w * 0.28, top: h * 0.08 + Math.sin(t * 2.2) * 1.2, height: h * 0.95, transform: `scale(${1 + 0.006 * Math.sin(t * 2.2) + (talking ? 0.004 * Math.sin(t * 11) : 0)})`, transformOrigin: '50% 100%'}} />
