@@ -1,3 +1,3 @@
 import {registerRoot} from 'remotion';
-import {RootHW} from './RootHW';
-registerRoot(RootHW);
+import {RootFitCl} from './RootFitCl';
+registerRoot(RootFitCl);

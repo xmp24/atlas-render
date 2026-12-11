@@ -1,13 +1,13 @@
 import React from 'react';
-import {FitClV} from './FitClV';
+import {FitClSV} from './FitClSV';
 import SCL_ from './hw/short_cl.json';
-import DCL_ from './hw/fitcl.json';
+import DCL_ from './hw/fitcls.json';
 import {AbsoluteFill, Sequence, Audio, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 const SRC: Record<string, any> = {cl: DCL_};
 const DKA: Record<string, number> = {nofit: 0.45, answer: 0.4, cont: 0.4, times: 0.4, final: 0.5};
 const cl = (v: number) => Math.max(0, Math.min(1, v));
 const DATA: Record<string, any> = {cl: SCL_};
-const COMP: Record<string, React.FC> = {cl: FitClV};
+const COMP: Record<string, React.FC> = {cl: FitClSV};
 const Caps: React.FC<{caps: any[]}> = ({caps}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps;
   const c = caps.find((x) => t >= x[0] && t < x[1]); if (!c) return null;
