@@ -345,7 +345,7 @@ export const Diomede: React.FC = () => {
 
         {/* region labels */}
         {(() => {
-          const ra = countriesA;
+          const ra = countriesA * (vis(t, T.gorbachev - 0.5, T.two + 0.5) ? 0 : 1);
           const [ax, ay] = W2S(G.pts.alaska), [rx, ry] = W2S(G.pts.russia), [bx, by] = W2S([0, -70]);
           return (
             <>
@@ -376,8 +376,8 @@ export const Diomede: React.FC = () => {
           const late2 = vis(t, T.countries - 0.1, T.would + 0.3) ? pop(f, T.countries) * fadeOut(t, T.would + 0.3) : 0;
           return (
             <>
-              <Label x={lx} y={ly} s={lA * pop(f, T.little1) * fadeOut(t, T.cold + 0.6)} text="Little Diomede" size={62} glow="rgba(60,140,255,0.8)" />
-              <Label x={gx} y={gy} s={bA * pop(f, T.big1) * fadeOut(t, T.cold + 0.6)} text="Big Diomede" size={62} glow="rgba(255,60,60,0.8)" />
+              <Label x={lx} y={ly} s={lA * pop(f, T.little1) * fadeOut(t, T.sunday)} text="Little Diomede" size={62} glow="rgba(60,140,255,0.8)" />
+              <Label x={gx} y={gy} s={bA * pop(f, T.big1) * fadeOut(t, T.monday)} text="Big Diomede" size={62} glow="rgba(255,60,60,0.8)" />
               <Chip x={lx} y={ly + 78} s={vis(t, T.belongs, T.and3 + 0.3) ? pop(f, T.belongs) * fadeOut(t, T.and3 + 0.3) : 0} text="USA" icon="dio/us.svg" size={40} />
               <Chip x={gx} y={gy + 78} s={vis(t, T.russian, T.but + 0.6) ? pop(f, T.russian) * fadeOut(t, T.but + 0.6) : 0} text="RUSSIA" icon="dio/ru.svg" size={40} />
               <Label x={lx} y={ly} s={yA} text="YESTERDAY ISLAND" size={58} color="#bfe1ff" glow="rgba(60,140,255,0.9)" />
@@ -405,7 +405,7 @@ export const Diomede: React.FC = () => {
         {rulerP > 0.6 ? (() => {
           const m = [(R0[0] + R1[0]) / 2, (R0[1] + R1[1]) / 2];
           const [x, y] = W2S(m);
-          return <Chip x={x + 10} y={y - 70} s={pop(f, T.km) * rulerA} text="3.8 km" size={48} bg="rgba(255,255,255,0.96)" fg="#10202a" />;
+          return <Chip x={x + 10} y={y + 75} s={pop(f, T.km) * rulerA} text="3.8 km" size={48} bg="rgba(255,255,255,0.96)" fg="#10202a" />;
         })() : null}
 
         {/* IDL label */}
@@ -417,16 +417,16 @@ export const Diomede: React.FC = () => {
 
         {/* day/time chips */}
         {(() => {
-          const [lx, ly] = W2S([lit[0], lit[1] + 3.1]);
-          const [gx, gy] = W2S([bigC[0] - 0.2, bigC[1] - 6.0]);
+          const [lx, ly] = W2S([lit[0], lit[1] - 2.3]);
+          const [gx, gy] = W2S([bigC[0], bigC[1] - 5.0]);
           const sA = vis(t, T.sunday, T.yesterday - 0.2) ? pop(f, T.sunday) * fadeOut(t, T.yesterday - 0.2) : 0;
           const mA = vis(t, T.monday, T.yesterday - 0.2) ? pop(f, T.monday) * fadeOut(t, T.yesterday - 0.2) : 0;
           const hA = vis(t, T.h21, T.yesterday - 0.2) ? pop(f, T.h21) * fadeOut(t, T.yesterday - 0.2) : 0;
-          const [cx, cy] = W2S([1.02, 1.0]);
+          const [cx, cy] = W2S([1.02, 3.9]);
           return (
             <>
               <Chip x={lx} y={ly} s={sA} text="SUN · 3:00 PM" icon="dio/sun.svg" size={50} bg="rgba(20,70,160,0.92)" glow="rgba(60,140,255,0.7)" />
-              <Chip x={gx} y={Math.max(380, gy)} s={mA} text="MON · 12:00 PM" icon="dio/cal.svg" size={50} bg="rgba(170,30,30,0.92)" glow="rgba(255,60,60,0.7)" />
+              <Chip x={gx} y={Math.max(430, gy)} s={mA} text="MON · 12:00 PM" icon="dio/cal.svg" size={50} bg="rgba(170,30,30,0.92)" glow="rgba(255,60,60,0.7)" />
               <Chip x={cx} y={cy} s={hA} text="+21 HOURS" icon="dio/clock.svg" size={66} bg="rgba(255,255,255,0.96)" fg="#10202a" rot={-3} />
             </>
           );

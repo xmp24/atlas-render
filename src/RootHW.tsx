@@ -107,12 +107,20 @@ import {EmpSize, empSizeFrames} from './EmpSize';
 import {FitIndia, fitFrames} from './FitIndia';
 import {FitArg, fitFrames as fitArFrames} from './FitArg';
 import {FitMx, fitFrames as fitMxFrames} from './FitMx';
+import {FitId, fitFrames as fitIdFrames} from './FitId';
+import {FitIdShort, idShortFrames} from './FitIdShort';
+import {FitCl, fitFrames as fitClFrames} from './FitCl';
+import {FitUs, fitFrames as fitUsFrames} from './FitUs';
 import REL2TL from './rel2-tl.json';
 export const RootHW: React.FC = () => (
   <>
     <Composition id="FitIndia" component={FitIndia} durationInFrames={fitFrames(60)} fps={60} width={1920} height={1080} />
     <Composition id="FitArg" component={FitArg} durationInFrames={fitArFrames(60)} fps={60} width={1920} height={1080} />
     <Composition id="FitMx" component={FitMx} durationInFrames={fitMxFrames(60)} fps={60} width={1920} height={1080} />
+    <Composition id="FitId" component={FitId} durationInFrames={fitIdFrames(60)} fps={60} width={1920} height={1080} />
+    <Composition id="ShortFitId" component={FitIdShort} durationInFrames={idShortFrames(60)} fps={60} width={1080} height={1920} />
+    <Composition id="FitCl" component={FitCl} durationInFrames={fitClFrames(60)} fps={60} width={1920} height={1080} />
+    <Composition id="FitUs" component={FitUs} durationInFrames={fitUsFrames(60)} fps={60} width={1920} height={1080} />
     <Composition id="EmpSize" component={EmpSize} durationInFrames={empSizeFrames(60)} fps={60} width={1920} height={1080} />
     <Composition id="EmpRuled" component={EmpRuled} durationInFrames={empFrames(60)} fps={60} width={1920} height={1080} />
     <Composition id="DefID" component={DefendIN} durationInFrames={defendFrames(60, 'defid')} fps={60} width={1920} height={1080} defaultProps={{v: 'defid'}} />
