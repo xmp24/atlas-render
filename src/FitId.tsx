@@ -227,7 +227,7 @@ const Hud: React.FC<{t: number}> = ({t}) => {
         <span style={{...F, fontSize: 26, color: '#111'}}>{rd.sub}</span></div>}
       <div style={{position: 'absolute', right: 22, top: 20, width: 330, padding: '10px 16px 14px', borderRadius: 14, background: '#fff', border: '4px solid #111', boxShadow: '0 5px 0 #111'}}>
         <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline'}}>
-          <div style={{...F, fontSize: 24, color: '#111'}}>INSIDE INDONESIA 🇮🇩</div>
+          <div style={{...F, fontSize: 20, color: '#111'}}>INSIDE INDONESIA 🇮🇩</div>
           <div style={{...F, fontSize: 54, lineHeight: 0.9, color: '#111', transform: `scale(${pulse})`}}>{st.cnt}</div>
         </div>
         <div style={{position: 'relative', height: 30, marginTop: 6, borderRadius: 9, background: '#e9e9e9', border: '3px solid #111', overflow: 'hidden'}}>
