@@ -311,5 +311,5 @@ const Cards: React.FC<{t: number}> = ({t}) => {
   return <AbsoluteFill>{out}</AbsoluteFill>;
 };
 
-export const FitMxV: React.FC = () => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps; return (<AbsoluteFill style={{background: '#4fa3df'}}><MapCanvas t={t} /><div style={{position: "absolute", left: 0, right: 0, top: 140, bottom: 230, zoom: 1.12}}><Hud t={t} /></div><div style={{position: "absolute", left: 0, width: "100%", top: 250, height: 1920, zoom: 1.12}}><Cards t={t} /></div></AbsoluteFill>); };
+export const FitMxV: React.FC<{tt?: number}> = ({tt}) => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = tt ?? f / fps; return (<AbsoluteFill style={{background: '#4fa3df'}}><MapCanvas t={t} /><div style={{position: "absolute", left: 0, right: 0, top: 140, bottom: 230, zoom: 1.12}}><Hud t={t} /></div><div style={{position: "absolute", left: 0, width: "100%", top: 250, height: 1920, zoom: 1.12}}><Cards t={t} /></div></AbsoluteFill>); };
 export const fitFrames = (fps: number) => Math.round(D.dur * fps);

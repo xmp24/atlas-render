@@ -337,7 +337,7 @@ const Quiz: React.FC<{q: number; W: any}> = ({q, W}) => {
       <div style={{...F, fontSize: 52, color: '#ffd23f', ...stroke('#111', 8)}}>LOCK IN YOUR GUESS! 👇</div></div>}
   </AbsoluteFill>);
 };
-export const FitIndiaV: React.FC = () => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); const tr = f / fps; const W = (D as any).warp;
+export const FitIndiaV: React.FC<{tt?: number}> = ({tt}) => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); const tr = tt ?? f / fps; const W = (D as any).warp;
   let t = tr; let q = -1;
   if (W) { if (tr >= W.ti + W.d) t = tr - W.d; else if (tr >= W.ti) { t = W.tf; q = tr - W.ti; } }
   return (<AbsoluteFill style={{background: '#4fa3df'}}><MapCanvas t={t} /><div style={{position: "absolute", left: 0, right: 0, top: 140, bottom: 230, zoom: 1.12}}><Hud t={t} /></div><div style={{position: "absolute", left: 0, width: "100%", top: 250, height: 1920, zoom: 1.12}}><Cards t={t} /></div>{q >= 0 && <Quiz q={q} W={W} />}</AbsoluteFill>); };
