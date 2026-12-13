@@ -93,6 +93,7 @@ import {Logo, LOGO_IDS} from './Logos';
 import {Banner, BANNER_IDS} from './Banners';
 import {ShortHW, SHW_IDS, shwFrames} from './ShortHW';
 import {ThumbHW} from './ThumbHW';
+import {ShortVac, svacFrames} from './num/ShortVac';
 export const RootHW: React.FC = () => (
   <>
     {[0,1,2,3].map((v) => <Composition key={v} id={`McThumb${v}`} component={McThumb as any} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{v}} />)}
@@ -222,6 +223,7 @@ export const RootHW: React.FC = () => (
     <Composition id="IndoN" component={Indo} durationInFrames={INDO_FRAMES} fps={30} width={1920} height={1080} defaultProps={{audio: false}} />
     {SHW_IDS.map((id) => <Composition key={id} id={`SHW-${id}`} component={ShortHW} durationInFrames={shwFrames(id)} fps={30} width={1080} height={1920} defaultProps={{id, audio: true}} />)}
     {SHW_IDS.map((id) => <Composition key={id} id={`SHWN-${id}`} component={ShortHW} durationInFrames={shwFrames(id)} fps={30} width={1080} height={1920} defaultProps={{id, audio: false}} />)}
+    <Composition id="SVAC" component={ShortVac as any} durationInFrames={svacFrames()} fps={60} width={1080} height={1920} defaultProps={{audio: false}} />
     {[1, 2, 3].map((v) => <Composition key={v} id={`THW-${v}`} component={ThumbHW} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{v}} />)}
         {Object.keys(SH).map((v) => (
         <Composition key={'SH-' + v} id={'SH-' + v.replace('_', '-')} component={Short} durationInFrames={shFrames(v)} fps={60} width={1080} height={1920} defaultProps={{v, audio: true}} />
