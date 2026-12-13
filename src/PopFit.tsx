@@ -120,7 +120,8 @@ const drawWorld = (ctx: CanvasRenderingContext2D, t: number, W: number, H: numbe
   const unitC = (D.cards as any[]).find((c) => c.k === 'unit'); const popU = unitC ? clamp((t - unitC.t0) / 2.2) : 1;
   const greenU = clamp((t - 4.2) / 1.0);
   ctx.save(); ctx.clip(HP);
-  if (greenU < 1) { const fl = flagK(D.hostK); if (fl) drawCover(ctx, fl, hb[0], hb[1], hb[2] - hb[0], hb[3] - hb[1]); }
+  if (greenU < 1 && D.hostK >= 0) { const fl = flagK(D.hostK); if (fl) drawCover(ctx, fl, hb[0], hb[1], hb[2] - hb[0], hb[3] - hb[1]); }
+  if (greenU < 1 && D.hostParts) { for (const [k, pcs, b] of D.hostParts as any[]) { const pp = new Path2D(); for (const i of pcs) { const q = PIECES[i]; if (q && q.path) pp.addPath(q.path); } ctx.save(); ctx.clip(pp); const fl = flagK(k); if (fl) drawCover(ctx, fl, b[0], b[1], b[2] - b[0], b[3] - b[1]); ctx.restore(); ctx.lineWidth = 0.8 / s; ctx.strokeStyle = '#333'; ctx.stroke(pp); } }
   if (greenU > 0) {
     ctx.save(); ctx.globalAlpha = greenU; ctx.fillStyle = '#4cb848'; ctx.fillRect(hb[0] - 5, hb[1] - 5, hb[2] - hb[0] + 10, hb[3] - hb[1] + 10); ctx.restore();
   }
@@ -229,7 +230,7 @@ const Hud: React.FC<{t: number; v: boolean}> = ({t, v}) => {
   const pctTxt = (p: number) => (p < 10 ? p.toFixed(2) : p.toFixed(1)).replace('.', D.lang === 'en' ? '.' : ',');
   const counter = (<div style={{...box, width: v ? 640 : 360, padding: '10px 16px 12px'}}>
     <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: 8}}><Img src={flagSrc(D.host)} style={{width: 40, height: 27, objectFit: 'cover', border: '2px solid #111', borderRadius: 4}} /><div style={{...F, fontSize: 24, color: '#111'}}>{D.hudName}</div></div>
+      <div style={{display: 'flex', alignItems: 'center', gap: 8}}>{D.hostK >= 0 && <Img src={flagSrc(D.host)} style={{width: 40, height: 27, objectFit: 'cover', border: '2px solid #111', borderRadius: 4}} />}<div style={{...F, fontSize: 24, color: '#111'}}>{D.hudName}</div></div>
       <div style={{...F, fontSize: 50, lineHeight: 0.9, color: '#111', transform: `scale(${pulse})`}}>{st.cnt}</div>
     </div>
     <div style={{position: 'relative', height: 30, marginTop: 6, borderRadius: 9, background: '#e9e9e9', border: '3px solid #111', overflow: 'hidden'}}>
