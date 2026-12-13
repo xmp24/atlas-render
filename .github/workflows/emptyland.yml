@@ -1,0 +1,23 @@
+name: emptyland
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: tools}
+      - run: |
+          pip install rasterio fiona numpy
+          mkdir d && cd d
+          curl -sSL --retry 3 -o pop.zip "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_30ss/V1-0/GHS_POP_E2025_GLOBE_R2023A_4326_30ss_V1_0.zip"
+          ls -la; unzip -o pop.zip; ls -la
+          curl -sSL --retry 3 -o ne.zip "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip"
+          unzip -o ne.zip
+          python3 ../tools/empty_land.py $(ls *.tif | head -1) ne_10m_admin_0_countries.shp 2>&1 | tail -5
+          mkdir o && mv empty_land.json o/ && cd o
+          git init -q -b r && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm r
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r:refs/heads/emptyland-out
