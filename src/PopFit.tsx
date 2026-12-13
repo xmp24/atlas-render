@@ -31,6 +31,7 @@ const IC: number[][] = D.icons; const NI = IC.length; const SP: number = D.sp;
 const so = (x: number, y: number) => [x * CR - y * SR, x * SR + y * CR];
 const BODY = [[-0.3, 0.44], [-0.3, 0.15], [-0.24, 0.04], [-0.12, -0.02], [0.12, -0.02], [0.24, 0.04], [0.3, 0.15], [0.3, 0.44]];
 const person = (p: Path2D, x: number, y: number, r: number) => {
+  r = Math.max(r, 0.001);
   const [hx, hy] = so(0, -0.25 * r); p.moveTo(x + hx + 0.19 * r, y + hy); p.arc(x + hx, y + hy, 0.19 * r, 0, Math.PI * 2); p.closePath();
   BODY.forEach(([a, b], i) => { const [ox, oy] = so(a * r, b * r); if (i === 0) p.moveTo(x + ox, y + oy); else p.lineTo(x + ox, y + oy); }); p.closePath();
 };
