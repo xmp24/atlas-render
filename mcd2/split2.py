@@ -164,7 +164,7 @@ def run_guided(key, ids_only=None):
     out = json.load(open(R + f'voice_{key}.json'))
     for b in B:
         if b['id'] + '.wav' not in WD or (ids_only and b['id'] not in ids_only): continue
-        texts = b['text'].split(' [pause] ')
+        texts = b['text'].split(' [pause] ') if ' [pause] ' in b['text'] else b['text'].split('\n')
         x = load(EL + b['id'] + '.mp3')
         parts, info = split_guided(x, texts, WD[b['id'] + '.wav'])
         if info: print(b['id'], info)

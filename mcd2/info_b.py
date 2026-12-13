@@ -77,8 +77,17 @@ V5 = {
    hs='#alcohol #cerveza #mapas #paises #curiosidades #ElMapaCurioso',
    tags='cuánto alcohol bebe cada país, alcohol en el mundo, país que más bebe, rumanía alcohol, cerveza por persona, consumo de alcohol por país, chequia cerveza, países donde está prohibido el alcohol, arabia saudí alcohol, oms alcohol, mapa del mundo, mapas curiosos, curiosidades del mundo, 197 países, countryballs, el mapa curioso'),
 }
+V6 = {
+ 'vac': dict(ch='El Mapa Curioso', folder='Cuanto territorio sigue sin habitar', name='¿CUÁNTO TERRITORIO DEL PLANETA SIGUE SIN HABITAR?', hook='¿Cuánto territorio sigue vacío?',
+   t=['¿Cuánto del PLANETA sigue VACÍO? (los 197 países)', 'El 80 % de la Tierra NO TIENE NI UN HABITANTE: así de vacío está cada país', 'Mongolia está VACÍA al 98 %... y Mónaco, al 0 %: el territorio sin nadie de cada país'],
+   th=['miniatura-1 (Mongolia 98 % vs Mónaco 0 %)', 'miniatura-2 (80 % del planeta sin nadie)', 'miniatura-4 (Rusia: 16 millones de km² sin nadie)'],
+   d='Somos más de ocho mil millones de personas… y aun así, el 80 % de la tierra firme del planeta no tiene ni un solo habitante. Recorremos los 197 países, uno por uno, para ver qué parte de cada uno sigue vacía según el satélite: desde Mongolia, vacía al 98 %, hasta Mónaco, donde no queda ni un metro libre.\n\n¿Y tu pueblo, está vacío? ¡Déjalo en los comentarios!',
+   src='Comisión Europea, Joint Research Centre: GHS-POP R2023A, población estimada para 2025 en celdas de 1 km² (30 segundos de arco), a partir de imágenes de satélite y censos. Porcentaje = superficie de las celdas con 0 habitantes / superficie total del país (fronteras de Natural Earth 1:10m). Cálculo propio. En zonas rurales con casas muy dispersas el satélite puede no detectar a todos los habitantes, así que es una estimación. Mundo: 80 % de la tierra firme sin habitantes (78 % sin contar la Antártida). El Vaticano, Mónaco y San Marino: 0 %.',
+   hs='#mapas #paises #curiosidades #planeta #ElMapaCurioso',
+   tags='cuánto territorio sigue sin habitar, territorio vacío por país, tierra deshabitada, país más vacío del mundo, mongolia vacía, rusia siberia vacía, españa vaciada, zonas sin habitantes, densidad de población, mapa del mundo, mapas curiosos, curiosidades del mundo, 197 países, countryballs, el mapa curioso'),
+}
 import sys
-VV = V5 if 'f' in sys.argv else V4 if 'e' in sys.argv else V3 if 'd' in sys.argv else V2 if 'c' in sys.argv else V
+VV = V6 if 'g' in sys.argv else V5 if 'f' in sys.argv else V4 if 'e' in sys.argv else V3 if 'd' in sys.argv else V2 if 'c' in sys.argv else V
 for k, v in VV.items():
     T = json.load(open(R + f'src/num/{k}.json')); C = {c['c']: c for c in T['C']}
     S = json.load(open(R + f'mcd2/{k}_script.json'))

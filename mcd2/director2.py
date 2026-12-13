@@ -64,7 +64,7 @@ def audio(T):
         sfx.append([c['pop'], 'pop', 0.45])
         sfx.append([c['td'], snd[c['st']], 0.5 if c['kind'] == 'q' else 0.65])
         if c['fly'] >= 0.6: sfx.append([c['t0'], 'whoosh', 0.35])
-        if c.get('big'): sfx.append([c['td'] + 0.35, 'cash', 0.6])
+        if c.get('big'): sfx.append([c['td'] + 0.35, 'reveal' if key == 'vac' else 'cash', 0.6])
     for t in T['leg']: sfx.append([t, 'pop', 0.5])
     sfx.append([T['out0'] + 0.25, 'reveal', 0.6])
     def tof(code): return next(c['t0'] for c in T['C'] if c['c'] == code)

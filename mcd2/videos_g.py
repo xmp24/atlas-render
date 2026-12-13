@@ -50,7 +50,7 @@ def vac():
          'FR': 'Mucho menos vacío que España.', 'PT': 'Menos vacío que España.',
          'NL': '¡De los más llenos de Europa! Aquí no queda ni un hueco.', 'BE': '¡El país grande más lleno de Europa!',
          'DK': 'Y lo que hay es, sobre todo, campo.',
-         'MC': '¡Cero! No queda ni un metro libre.', 'SM': '¡Cero! Ni un kilómetro vacío.', 'MT': 'Casi lleno del todo.',
+         'MC': '¡Cero! No queda ni un metro libre.', 'SM': '¡Cero! Ni un kilómetro vacío.', 'MT': '¡Casi lleno del todo!',
          'SG': 'Y ese hueco es, sobre todo, selva protegida y embalses.',
          'JP': 'Y eso que son ciento veinte millones: ¡las montañas no se pueden habitar!',
          'KR': 'De los más llenos de Asia.',
@@ -88,6 +88,7 @@ def vac():
         if pi == 0 and p > 0: pi = 0
         i = rot.get(s, 0); rot[s] = i + 1
         if c in ('MC', 'SM', 'VA'): say = f'{n}:'
+        elif c == 'MT': say = f'{n}: ¡apenas el uno por ciento!'
         else: say = f'{n}: ' + phr[s][i % 3].replace('{p}', w(pi))
         x = X.get(c, '')
         if x: say += ' ' + x

@@ -1,0 +1,1954 @@
+{
+"key": "vac",
+"narr": "w495jEjc73YEWOkc3VLu",
+"C": [
+{
+"c": "US",
+"st": "C",
+"val": 62.9,
+"v": "63 %",
+"vs": "63 %",
+"sub": "6 millones de km² sin nadie",
+"say": "Estados Unidos: un sesenta y tres por ciento vacío. Y eso que son más de trescientos millones.",
+"big": [
+"6",
+"MILLONES DE KM² VACÍOS"
+]
+},
+{
+"c": "CA",
+"st": "A",
+"val": 92.3,
+"v": "92 %",
+"vs": "92 %",
+"sub": "9,2 millones de km² sin nadie",
+"say": "Canadá: ¡un noventa y dos por ciento vacío! Casi todos viven pegados a la frontera con Estados Unidos.",
+"big": [
+"9,2",
+"MILLONES DE KM² VACÍOS"
+]
+},
+{
+"c": "MX",
+"st": "C",
+"val": 71.4,
+"v": "71 %",
+"vs": "71 %",
+"sub": "1,4 millones de km² sin nadie",
+"say": "México: el setenta y uno por ciento. Desiertos en el norte, y casi todos en el centro."
+},
+{
+"c": "GB",
+"st": "D",
+"val": 26.5,
+"v": "27 %",
+"vs": "27 %",
+"sub": "65.000 km² sin nadie",
+"say": "Reino Unido: solo un veintisiete por ciento vacío. Casi todo, ocupado."
+},
+{
+"c": "IE",
+"st": "E",
+"val": 15.5,
+"v": "16 %",
+"vs": "16 %",
+"sub": "11.000 km² sin nadie",
+"say": "Irlanda: ¡solo un dieciséis por ciento!"
+},
+{
+"c": "FR",
+"st": "D",
+"val": 31.2,
+"v": "31 %",
+"vs": "31 %",
+"sub": "199.000 km² sin nadie",
+"say": "Francia: un treinta y uno por ciento. Mucho menos vacío que España."
+},
+{
+"c": "ES",
+"st": "D",
+"val": 45.1,
+"v": "45 %",
+"vs": "45 %",
+"sub": "229.000 km² sin nadie",
+"say": "España: el cuarenta y cinco por ciento. ¡La España vaciada! Casi la mitad del país."
+},
+{
+"c": "PT",
+"st": "D",
+"val": 38.6,
+"v": "39 %",
+"vs": "39 %",
+"sub": "35.000 km² sin nadie",
+"say": "Portugal: solo un treinta y nueve por ciento vacío. Menos vacío que España."
+},
+{
+"c": "AD",
+"st": "C",
+"val": 55.1,
+"v": "55 %",
+"vs": "55 %",
+"sub": "249 km² sin nadie",
+"say": "Andorra: cincuenta y cinco por ciento sin nadie."
+},
+{
+"c": "IT",
+"st": "D",
+"val": 29.8,
+"v": "30 %",
+"vs": "30 %",
+"sub": "90.000 km² sin nadie",
+"say": "Italia: un treinta por ciento. Mucho menos que España."
+},
+{
+"c": "SM",
+"st": "E",
+"val": 0.0,
+"v": "0 %",
+"vs": "0 %",
+"sub": "Ni un km² vacío",
+"say": "San Marino: ¡Cero! Ni un kilómetro vacío."
+},
+{
+"c": "MT",
+"st": "E",
+"val": 1.5,
+"v": "1 %",
+"vs": "1 %",
+"sub": "5 km² sin nadie",
+"say": "Malta: ¡apenas el uno por ciento! ¡Casi lleno del todo!"
+},
+{
+"c": "MC",
+"st": "E",
+"val": 0.0,
+"v": "0 %",
+"vs": "0 %",
+"sub": "Ni un km² vacío",
+"say": "Mónaco: ¡Cero! No queda ni un metro libre."
+},
+{
+"c": "CH",
+"st": "D",
+"val": 27.6,
+"v": "28 %",
+"vs": "28 %",
+"sub": "11.000 km² sin nadie",
+"say": "Suiza: el veintiocho por ciento."
+},
+{
+"c": "LI",
+"st": "E",
+"val": 18.7,
+"v": "19 %",
+"vs": "19 %",
+"sub": "26 km² sin nadie",
+"say": "Liechtenstein: apenas un diecinueve por ciento."
+},
+{
+"c": "AT",
+"st": "D",
+"val": 30.1,
+"v": "30 %",
+"vs": "30 %",
+"sub": "25.000 km² sin nadie",
+"say": "Austria: solo un treinta por ciento vacío."
+},
+{
+"c": "DE",
+"st": "D",
+"val": 25.1,
+"v": "25 %",
+"vs": "25 %",
+"sub": "90.000 km² sin nadie",
+"say": "Alemania: un veinticinco por ciento. Solo una cuarta parte vacía."
+},
+{
+"c": "LU",
+"st": "E",
+"val": 19.7,
+"v": "20 %",
+"vs": "20 %",
+"sub": "513 km² sin nadie",
+"say": "Luxemburgo: ¡un veinte por ciento nada más!"
+},
+{
+"c": "BE",
+"st": "E",
+"val": 11.6,
+"v": "12 %",
+"vs": "12 %",
+"sub": "4.000 km² sin nadie",
+"say": "Bélgica: ¡solo un doce por ciento! ¡El país grande más lleno de Europa!"
+},
+{
+"c": "NL",
+"st": "E",
+"val": 12.9,
+"v": "13 %",
+"vs": "13 %",
+"sub": "5.000 km² sin nadie",
+"say": "Países Bajos: apenas un trece por ciento. ¡De los más llenos de Europa! Aquí no queda ni un hueco."
+},
+{
+"c": "DK",
+"st": "E",
+"val": 12.6,
+"v": "13 %",
+"vs": "13 %",
+"sub": "5.000 km² sin nadie",
+"say": "Dinamarca: ¡un trece por ciento nada más! Y lo que hay es, sobre todo, campo."
+},
+{
+"c": "NO",
+"st": "A",
+"val": 90.4,
+"v": "90 %",
+"vs": "90 %",
+"sub": "344.000 km² sin nadie",
+"say": "Noruega: el noventa por ciento, sin nadie. Montañas, fiordos... y nadie."
+},
+{
+"c": "SE",
+"st": "B",
+"val": 79.1,
+"v": "79 %",
+"vs": "79 %",
+"sub": "352.000 km² sin nadie",
+"say": "Suecia: un setenta y nueve por ciento vacío. Bosques y bosques."
+},
+{
+"c": "FI",
+"st": "C",
+"val": 73.2,
+"v": "73 %",
+"vs": "73 %",
+"sub": "243.000 km² sin nadie",
+"say": "Finlandia: un setenta y tres por ciento vacío. Bosques y lagos."
+},
+{
+"c": "IS",
+"st": "A",
+"val": 95.3,
+"v": "95 %",
+"vs": "95 %",
+"sub": "97.000 km² sin nadie",
+"say": "Islandia: ¡un noventa y cinco por ciento! Casi todo, volcanes y glaciares."
+},
+{
+"c": "PL",
+"st": "D",
+"val": 32.1,
+"v": "32 %",
+"vs": "32 %",
+"sub": "101.000 km² sin nadie",
+"say": "Polonia: el treinta y dos por ciento."
+},
+{
+"c": "CZ",
+"st": "D",
+"val": 33.4,
+"v": "33 %",
+"vs": "33 %",
+"sub": "26.000 km² sin nadie",
+"say": "Chequia: solo un treinta y tres por ciento vacío."
+},
+{
+"c": "SK",
+"st": "C",
+"val": 51.4,
+"v": "51 %",
+"vs": "51 %",
+"sub": "25.000 km² sin nadie",
+"say": "Eslovaquia: el cincuenta y uno por ciento."
+},
+{
+"c": "HU",
+"st": "C",
+"val": 50.7,
+"v": "51 %",
+"vs": "51 %",
+"sub": "47.000 km² sin nadie",
+"say": "Hungría: cincuenta y uno por ciento sin nadie."
+},
+{
+"c": "SI",
+"st": "D",
+"val": 26.4,
+"v": "26 %",
+"vs": "26 %",
+"sub": "5.000 km² sin nadie",
+"say": "Eslovenia: un veintiséis por ciento."
+},
+{
+"c": "HR",
+"st": "D",
+"val": 42.5,
+"v": "43 %",
+"vs": "43 %",
+"sub": "23.000 km² sin nadie",
+"say": "Croacia: el cuarenta y tres por ciento."
+},
+{
+"c": "BA",
+"st": "D",
+"val": 44.6,
+"v": "45 %",
+"vs": "45 %",
+"sub": "23.000 km² sin nadie",
+"say": "Bosnia: solo un cuarenta y cinco por ciento vacío."
+},
+{
+"c": "RS",
+"st": "D",
+"val": 42.9,
+"v": "43 %",
+"vs": "43 %",
+"sub": "33.000 km² sin nadie",
+"say": "Serbia: un cuarenta y tres por ciento."
+},
+{
+"c": "ME",
+"st": "B",
+"val": 79.8,
+"v": "80 %",
+"vs": "80 %",
+"sub": "11.000 km² sin nadie",
+"say": "Montenegro: el ochenta por ciento, sin nadie."
+},
+{
+"c": "XK",
+"st": "C",
+"val": 51.5,
+"v": "52 %",
+"vs": "52 %",
+"sub": "6.000 km² sin nadie",
+"say": "Kosovo: un cincuenta y dos por ciento vacío."
+},
+{
+"c": "AL",
+"st": "D",
+"val": 46.3,
+"v": "46 %",
+"vs": "46 %",
+"sub": "13.000 km² sin nadie",
+"say": "Albania: el cuarenta y seis por ciento."
+},
+{
+"c": "MK",
+"st": "C",
+"val": 62.1,
+"v": "62 %",
+"vs": "62 %",
+"sub": "16.000 km² sin nadie",
+"say": "Macedonia del Norte: el sesenta y dos por ciento."
+},
+{
+"c": "GR",
+"st": "D",
+"val": 40.1,
+"v": "40 %",
+"vs": "40 %",
+"sub": "53.000 km² sin nadie",
+"say": "Grecia: solo un cuarenta por ciento vacío."
+},
+{
+"c": "BG",
+"st": "C",
+"val": 62.4,
+"v": "62 %",
+"vs": "62 %",
+"sub": "70.000 km² sin nadie",
+"say": "Bulgaria: sesenta y dos por ciento sin nadie."
+},
+{
+"c": "RO",
+"st": "C",
+"val": 55.8,
+"v": "56 %",
+"vs": "56 %",
+"sub": "132.000 km² sin nadie",
+"say": "Rumanía: un cincuenta y seis por ciento vacío."
+},
+{
+"c": "MD",
+"st": "C",
+"val": 52.1,
+"v": "52 %",
+"vs": "52 %",
+"sub": "17.000 km² sin nadie",
+"say": "Moldavia: el cincuenta y dos por ciento."
+},
+{
+"c": "UA",
+"st": "C",
+"val": 67.7,
+"v": "68 %",
+"vs": "68 %",
+"sub": "387.000 km² sin nadie",
+"say": "Ucrania: sesenta y ocho por ciento sin nadie."
+},
+{
+"c": "BY",
+"st": "C",
+"val": 64.1,
+"v": "64 %",
+"vs": "64 %",
+"sub": "133.000 km² sin nadie",
+"say": "Bielorrusia: un sesenta y cuatro por ciento vacío."
+},
+{
+"c": "LT",
+"st": "D",
+"val": 37.7,
+"v": "38 %",
+"vs": "38 %",
+"sub": "24.000 km² sin nadie",
+"say": "Lituania: un treinta y ocho por ciento."
+},
+{
+"c": "LV",
+"st": "D",
+"val": 45.3,
+"v": "45 %",
+"vs": "45 %",
+"sub": "29.000 km² sin nadie",
+"say": "Letonia: el cuarenta y cinco por ciento."
+},
+{
+"c": "EE",
+"st": "D",
+"val": 46.9,
+"v": "47 %",
+"vs": "47 %",
+"sub": "21.000 km² sin nadie",
+"say": "Estonia: solo un cuarenta y siete por ciento vacío."
+},
+{
+"c": "RU",
+"st": "A",
+"val": 96.1,
+"v": "96 %",
+"vs": "96 %",
+"sub": "16,3 millones de km² sin nadie",
+"say": "Rusia: ¡un noventa y seis por ciento vacío! ¡Dieciséis millones de kilómetros cuadrados sin nadie! ¡Más que toda Europa!",
+"big": [
+"16,3",
+"MILLONES DE KM² VACÍOS"
+]
+},
+{
+"c": "CY",
+"st": "C",
+"val": 51.7,
+"v": "52 %",
+"vs": "52 %",
+"sub": "5.000 km² sin nadie",
+"say": "Chipre: el cincuenta y dos por ciento."
+},
+{
+"c": "TR",
+"st": "C",
+"val": 72.4,
+"v": "72 %",
+"vs": "72 %",
+"sub": "566.000 km² sin nadie",
+"say": "Turquía: setenta y dos por ciento sin nadie."
+},
+{
+"c": "CO",
+"st": "B",
+"val": 77.2,
+"v": "77 %",
+"vs": "77 %",
+"sub": "882.000 km² sin nadie",
+"say": "Colombia: setenta y siete por ciento."
+},
+{
+"c": "VE",
+"st": "B",
+"val": 87.5,
+"v": "87 %",
+"vs": "87 %",
+"sub": "804.000 km² sin nadie",
+"say": "Venezuela: un ochenta y siete por ciento vacío."
+},
+{
+"c": "EC",
+"st": "C",
+"val": 66.9,
+"v": "67 %",
+"vs": "67 %",
+"sub": "172.000 km² sin nadie",
+"say": "Ecuador: un sesenta y siete por ciento vacío."
+},
+{
+"c": "PE",
+"st": "B",
+"val": 84.0,
+"v": "84 %",
+"vs": "84 %",
+"sub": "1,1 millones de km² sin nadie",
+"say": "Perú: el ochenta y cuatro por ciento, sin nadie. La Amazonía peruana, casi vacía."
+},
+{
+"c": "BO",
+"st": "B",
+"val": 88.7,
+"v": "89 %",
+"vs": "89 %",
+"sub": "970.000 km² sin nadie",
+"say": "Bolivia: ochenta y nueve por ciento. El altiplano y la selva... casi vacíos."
+},
+{
+"c": "CL",
+"st": "B",
+"val": 86.3,
+"v": "86 %",
+"vs": "86 %",
+"sub": "637.000 km² sin nadie",
+"say": "Chile: un ochenta y seis por ciento vacío. El desierto de Atacama y la Patagonia."
+},
+{
+"c": "AR",
+"st": "B",
+"val": 85.1,
+"v": "85 %",
+"vs": "85 %",
+"sub": "2,4 millones de km² sin nadie",
+"say": "Argentina: el ochenta y cinco por ciento, sin nadie. Casi todos viven en Buenos Aires."
+},
+{
+"c": "UY",
+"st": "C",
+"val": 73.5,
+"v": "73 %",
+"vs": "73 %",
+"sub": "131.000 km² sin nadie",
+"say": "Uruguay: el setenta y tres por ciento."
+},
+{
+"c": "PY",
+"st": "B",
+"val": 78.9,
+"v": "79 %",
+"vs": "79 %",
+"sub": "317.000 km² sin nadie",
+"say": "Paraguay: setenta y nueve por ciento."
+},
+{
+"c": "BR",
+"st": "C",
+"val": 71.9,
+"v": "72 %",
+"vs": "72 %",
+"sub": "6,1 millones de km² sin nadie",
+"say": "Brasil: setenta y dos por ciento sin nadie. Y casi todo es selva amazónica.",
+"big": [
+"6,1",
+"MILLONES DE KM² VACÍOS"
+]
+},
+{
+"c": "GY",
+"st": "A",
+"val": 97.0,
+"v": "97 %",
+"vs": "97 %",
+"sub": "206.000 km² sin nadie",
+"say": "Guyana: el noventa y siete por ciento, sin nadie. Casi todo, selva."
+},
+{
+"c": "SR",
+"st": "A",
+"val": 96.8,
+"v": "97 %",
+"vs": "97 %",
+"sub": "141.000 km² sin nadie",
+"say": "Surinam: ¡un noventa y siete por ciento! Casi todo, selva."
+},
+{
+"c": "PA",
+"st": "C",
+"val": 65.3,
+"v": "65 %",
+"vs": "65 %",
+"sub": "49.000 km² sin nadie",
+"say": "Panamá: un sesenta y cinco por ciento vacío."
+},
+{
+"c": "CR",
+"st": "D",
+"val": 48.2,
+"v": "48 %",
+"vs": "48 %",
+"sub": "25.000 km² sin nadie",
+"say": "Costa Rica: un cuarenta y ocho por ciento."
+},
+{
+"c": "NI",
+"st": "C",
+"val": 50.3,
+"v": "50 %",
+"vs": "50 %",
+"sub": "65.000 km² sin nadie",
+"say": "Nicaragua: el cincuenta por ciento."
+},
+{
+"c": "HN",
+"st": "D",
+"val": 46.9,
+"v": "47 %",
+"vs": "47 %",
+"sub": "53.000 km² sin nadie",
+"say": "Honduras: el cuarenta y siete por ciento."
+},
+{
+"c": "SV",
+"st": "E",
+"val": 19.2,
+"v": "19 %",
+"vs": "19 %",
+"sub": "4.000 km² sin nadie",
+"say": "El Salvador: ¡solo un diecinueve por ciento!"
+},
+{
+"c": "GT",
+"st": "D",
+"val": 46.3,
+"v": "46 %",
+"vs": "46 %",
+"sub": "51.000 km² sin nadie",
+"say": "Guatemala: solo un cuarenta y seis por ciento vacío."
+},
+{
+"c": "BZ",
+"st": "B",
+"val": 79.6,
+"v": "80 %",
+"vs": "80 %",
+"sub": "18.000 km² sin nadie",
+"say": "Belice: un ochenta por ciento vacío."
+},
+{
+"c": "CU",
+"st": "B",
+"val": 75.5,
+"v": "75 %",
+"vs": "75 %",
+"sub": "83.000 km² sin nadie",
+"say": "Cuba: el setenta y cinco por ciento, sin nadie."
+},
+{
+"c": "JM",
+"st": "D",
+"val": 27.7,
+"v": "28 %",
+"vs": "28 %",
+"sub": "3.000 km² sin nadie",
+"say": "Jamaica: un veintiocho por ciento."
+},
+{
+"c": "HT",
+"st": "E",
+"val": 20.1,
+"v": "20 %",
+"vs": "20 %",
+"sub": "5.000 km² sin nadie",
+"say": "Haití: apenas un veinte por ciento."
+},
+{
+"c": "DO",
+"st": "D",
+"val": 47.4,
+"v": "47 %",
+"vs": "47 %",
+"sub": "23.000 km² sin nadie",
+"say": "República Dominicana: el cuarenta y siete por ciento."
+},
+{
+"c": "BS",
+"st": "B",
+"val": 85.3,
+"v": "85 %",
+"vs": "85 %",
+"sub": "11.000 km² sin nadie",
+"say": "Bahamas: ochenta y cinco por ciento."
+},
+{
+"c": "BB",
+"st": "E",
+"val": 2.6,
+"v": "3 %",
+"vs": "3 %",
+"sub": "12 km² sin nadie",
+"say": "Barbados: ¡un tres por ciento nada más!"
+},
+{
+"c": "TT",
+"st": "D",
+"val": 40.2,
+"v": "40 %",
+"vs": "40 %",
+"sub": "2.000 km² sin nadie",
+"say": "Trinidad y Tobago: solo un cuarenta por ciento vacío."
+},
+{
+"c": "GD",
+"st": "E",
+"val": 19.0,
+"v": "19 %",
+"vs": "19 %",
+"sub": "67 km² sin nadie",
+"say": "Granada: ¡solo un diecinueve por ciento!"
+},
+{
+"c": "VC",
+"st": "D",
+"val": 44.7,
+"v": "45 %",
+"vs": "45 %",
+"sub": "165 km² sin nadie",
+"say": "San Vicente: un cuarenta y cinco por ciento."
+},
+{
+"c": "LC",
+"st": "D",
+"val": 29.6,
+"v": "30 %",
+"vs": "30 %",
+"sub": "181 km² sin nadie",
+"say": "Santa Lucía: el treinta por ciento."
+},
+{
+"c": "DM",
+"st": "C",
+"val": 53.3,
+"v": "53 %",
+"vs": "53 %",
+"sub": "391 km² sin nadie",
+"say": "Dominica: cincuenta y tres por ciento sin nadie."
+},
+{
+"c": "AG",
+"st": "E",
+"val": 22.9,
+"v": "23 %",
+"vs": "23 %",
+"sub": "103 km² sin nadie",
+"say": "Antigua y Barbuda: apenas un veintitrés por ciento."
+},
+{
+"c": "KN",
+"st": "D",
+"val": 27.1,
+"v": "27 %",
+"vs": "27 %",
+"sub": "72 km² sin nadie",
+"say": "San Cristóbal y Nieves: solo un veintisiete por ciento vacío."
+},
+{
+"c": "GE",
+"st": "C",
+"val": 66.1,
+"v": "66 %",
+"vs": "66 %",
+"sub": "46.000 km² sin nadie",
+"say": "Georgia: un sesenta y seis por ciento vacío."
+},
+{
+"c": "AM",
+"st": "B",
+"val": 78.6,
+"v": "79 %",
+"vs": "79 %",
+"sub": "23.000 km² sin nadie",
+"say": "Armenia: un setenta y nueve por ciento vacío."
+},
+{
+"c": "AZ",
+"st": "C",
+"val": 68.1,
+"v": "68 %",
+"vs": "68 %",
+"sub": "59.000 km² sin nadie",
+"say": "Azerbaiyán: el sesenta y ocho por ciento."
+},
+{
+"c": "KZ",
+"st": "A",
+"val": 94.8,
+"v": "95 %",
+"vs": "95 %",
+"sub": "2,6 millones de km² sin nadie",
+"say": "Kazajistán: ¡un noventa y cinco por ciento vacío! El noveno país más grande del mundo... y casi vacío."
+},
+{
+"c": "UZ",
+"st": "B",
+"val": 79.6,
+"v": "80 %",
+"vs": "80 %",
+"sub": "357.000 km² sin nadie",
+"say": "Uzbekistán: el ochenta por ciento, sin nadie."
+},
+{
+"c": "TM",
+"st": "A",
+"val": 92.9,
+"v": "93 %",
+"vs": "93 %",
+"sub": "438.000 km² sin nadie",
+"say": "Turkmenistán: el noventa y tres por ciento, sin nadie. Casi todo, el desierto de Karakum."
+},
+{
+"c": "KG",
+"st": "B",
+"val": 84.1,
+"v": "84 %",
+"vs": "84 %",
+"sub": "167.000 km² sin nadie",
+"say": "Kirguistán: ochenta y cuatro por ciento."
+},
+{
+"c": "TJ",
+"st": "B",
+"val": 81.8,
+"v": "82 %",
+"vs": "82 %",
+"sub": "117.000 km² sin nadie",
+"say": "Tayikistán: un ochenta y dos por ciento vacío."
+},
+{
+"c": "AF",
+"st": "A",
+"val": 92.2,
+"v": "92 %",
+"vs": "92 %",
+"sub": "593.000 km² sin nadie",
+"say": "Afganistán: ¡un noventa y dos por ciento!"
+},
+{
+"c": "IR",
+"st": "B",
+"val": 88.1,
+"v": "88 %",
+"vs": "88 %",
+"sub": "1,4 millones de km² sin nadie",
+"say": "Irán: el ochenta y ocho por ciento, sin nadie. Dos desiertos enormes en el centro."
+},
+{
+"c": "IQ",
+"st": "B",
+"val": 80.7,
+"v": "81 %",
+"vs": "81 %",
+"sub": "354.000 km² sin nadie",
+"say": "Irak: ochenta y uno por ciento."
+},
+{
+"c": "SY",
+"st": "C",
+"val": 72.4,
+"v": "72 %",
+"vs": "72 %",
+"sub": "135.000 km² sin nadie",
+"say": "Siria: setenta y dos por ciento sin nadie."
+},
+{
+"c": "LB",
+"st": "E",
+"val": 24.2,
+"v": "24 %",
+"vs": "24 %",
+"sub": "2.000 km² sin nadie",
+"say": "Líbano: ¡un veinticuatro por ciento nada más!"
+},
+{
+"c": "IL",
+"st": "C",
+"val": 59.1,
+"v": "59 %",
+"vs": "59 %",
+"sub": "13.000 km² sin nadie",
+"say": "Israel: un cincuenta y nueve por ciento vacío."
+},
+{
+"c": "PS",
+"st": "D",
+"val": 34.1,
+"v": "34 %",
+"vs": "34 %",
+"sub": "2.000 km² sin nadie",
+"say": "Palestina: un treinta y cuatro por ciento."
+},
+{
+"c": "JO",
+"st": "B",
+"val": 87.8,
+"v": "88 %",
+"vs": "88 %",
+"sub": "78.000 km² sin nadie",
+"say": "Jordania: un ochenta y ocho por ciento vacío."
+},
+{
+"c": "SA",
+"st": "B",
+"val": 89.7,
+"v": "90 %",
+"vs": "90 %",
+"sub": "1,7 millones de km² sin nadie",
+"say": "Arabia Saudí: el noventa por ciento, sin nadie. Y aquí está el mayor desierto de arena del mundo."
+},
+{
+"c": "YE",
+"st": "A",
+"val": 91.8,
+"v": "92 %",
+"vs": "92 %",
+"sub": "418.000 km² sin nadie",
+"say": "Yemen: ¡un noventa y dos por ciento vacío!"
+},
+{
+"c": "OM",
+"st": "A",
+"val": 90.3,
+"v": "90 %",
+"vs": "90 %",
+"sub": "282.000 km² sin nadie",
+"say": "Omán: el noventa por ciento, sin nadie."
+},
+{
+"c": "AE",
+"st": "C",
+"val": 73.8,
+"v": "74 %",
+"vs": "74 %",
+"sub": "53.000 km² sin nadie",
+"say": "Emiratos Árabes: el setenta y cuatro por ciento."
+},
+{
+"c": "QA",
+"st": "C",
+"val": 55.6,
+"v": "56 %",
+"vs": "56 %",
+"sub": "6.000 km² sin nadie",
+"say": "Catar: cincuenta y seis por ciento sin nadie."
+},
+{
+"c": "BH",
+"st": "E",
+"val": 15.9,
+"v": "16 %",
+"vs": "16 %",
+"sub": "110 km² sin nadie",
+"say": "Baréin: ¡solo un dieciséis por ciento!"
+},
+{
+"c": "KW",
+"st": "C",
+"val": 70.9,
+"v": "71 %",
+"vs": "71 %",
+"sub": "12.000 km² sin nadie",
+"say": "Kuwait: un setenta y uno por ciento vacío."
+},
+{
+"c": "IN",
+"st": "D",
+"val": 28.8,
+"v": "29 %",
+"vs": "29 %",
+"sub": "910.000 km² sin nadie",
+"say": "India: el veintinueve por ciento. Mil cuatrocientos millones de personas... ¡y aún queda casi un tercio vacío!"
+},
+{
+"c": "PK",
+"st": "C",
+"val": 60.8,
+"v": "61 %",
+"vs": "61 %",
+"sub": "532.000 km² sin nadie",
+"say": "Pakistán: el sesenta y uno por ciento."
+},
+{
+"c": "NP",
+"st": "D",
+"val": 44.6,
+"v": "45 %",
+"vs": "45 %",
+"sub": "66.000 km² sin nadie",
+"say": "Nepal: solo un cuarenta y cinco por ciento vacío."
+},
+{
+"c": "BT",
+"st": "B",
+"val": 81.6,
+"v": "82 %",
+"vs": "82 %",
+"sub": "33.000 km² sin nadie",
+"say": "Bután: ochenta y dos por ciento."
+},
+{
+"c": "BD",
+"st": "E",
+"val": 13.6,
+"v": "14 %",
+"vs": "14 %",
+"sub": "19.000 km² sin nadie",
+"say": "Bangladés: apenas un catorce por ciento. ¡Uno de los países más llenos del planeta!"
+},
+{
+"c": "LK",
+"st": "D",
+"val": 32.4,
+"v": "32 %",
+"vs": "32 %",
+"sub": "22.000 km² sin nadie",
+"say": "Sri Lanka: un treinta y dos por ciento."
+},
+{
+"c": "MV",
+"st": "C",
+"val": 73.4,
+"v": "73 %",
+"vs": "73 %",
+"sub": "78 km² sin nadie",
+"say": "Maldivas: setenta y tres por ciento sin nadie."
+},
+{
+"c": "MM",
+"st": "B",
+"val": 81.2,
+"v": "81 %",
+"vs": "81 %",
+"sub": "541.000 km² sin nadie",
+"say": "Myanmar: un ochenta y uno por ciento vacío."
+},
+{
+"c": "TH",
+"st": "D",
+"val": 34.9,
+"v": "35 %",
+"vs": "35 %",
+"sub": "180.000 km² sin nadie",
+"say": "Tailandia: el treinta y cinco por ciento."
+},
+{
+"c": "LA",
+"st": "C",
+"val": 70.2,
+"v": "70 %",
+"vs": "70 %",
+"sub": "161.000 km² sin nadie",
+"say": "Laos: un setenta por ciento vacío."
+},
+{
+"c": "KH",
+"st": "C",
+"val": 63.9,
+"v": "64 %",
+"vs": "64 %",
+"sub": "116.000 km² sin nadie",
+"say": "Camboya: el sesenta y cuatro por ciento."
+},
+{
+"c": "VN",
+"st": "D",
+"val": 44.8,
+"v": "45 %",
+"vs": "45 %",
+"sub": "148.000 km² sin nadie",
+"say": "Vietnam: solo un cuarenta y cinco por ciento vacío."
+},
+{
+"c": "MY",
+"st": "C",
+"val": 72.4,
+"v": "72 %",
+"vs": "72 %",
+"sub": "239.000 km² sin nadie",
+"say": "Malasia: setenta y dos por ciento sin nadie."
+},
+{
+"c": "SG",
+"st": "E",
+"val": 24.2,
+"v": "24 %",
+"vs": "24 %",
+"sub": "124 km² sin nadie",
+"say": "Singapur: ¡un veinticuatro por ciento nada más! Y ese hueco es, sobre todo, selva protegida y embalses."
+},
+{
+"c": "ID",
+"st": "C",
+"val": 74.4,
+"v": "74 %",
+"vs": "74 %",
+"sub": "1,4 millones de km² sin nadie",
+"say": "Indonesia: un setenta y cuatro por ciento vacío."
+},
+{
+"c": "BN",
+"st": "B",
+"val": 76.8,
+"v": "77 %",
+"vs": "77 %",
+"sub": "4.000 km² sin nadie",
+"say": "Brunéi: el setenta y siete por ciento, sin nadie."
+},
+{
+"c": "PH",
+"st": "D",
+"val": 41.6,
+"v": "42 %",
+"vs": "42 %",
+"sub": "123.000 km² sin nadie",
+"say": "Filipinas: un cuarenta y dos por ciento."
+},
+{
+"c": "TL",
+"st": "C",
+"val": 53.6,
+"v": "54 %",
+"vs": "54 %",
+"sub": "8.000 km² sin nadie",
+"say": "Timor Oriental: el cincuenta y cuatro por ciento."
+},
+{
+"c": "CN",
+"st": "C",
+"val": 70.6,
+"v": "71 %",
+"vs": "71 %",
+"sub": "6,6 millones de km² sin nadie",
+"say": "China: setenta y uno por ciento sin nadie. La mitad del oeste, el Tíbet y el desierto, está vacía.",
+"big": [
+"6,6",
+"MILLONES DE KM² VACÍOS"
+]
+},
+{
+"c": "MN",
+"st": "A",
+"val": 98.3,
+"v": "98 %",
+"vs": "98 %",
+"sub": "1,5 millones de km² sin nadie",
+"say": "Mongolia: ¡un noventa y ocho por ciento! ¡El país más vacío del mundo! Y la mitad de su gente vive en una sola ciudad."
+},
+{
+"c": "KP",
+"st": "C",
+"val": 74.4,
+"v": "74 %",
+"vs": "74 %",
+"sub": "91.000 km² sin nadie",
+"say": "Corea del Norte: un setenta y cuatro por ciento vacío."
+},
+{
+"c": "KR",
+"st": "E",
+"val": 17.1,
+"v": "17 %",
+"vs": "17 %",
+"sub": "17.000 km² sin nadie",
+"say": "Corea del Sur: ¡solo un diecisiete por ciento! De los más llenos de Asia."
+},
+{
+"c": "JP",
+"st": "D",
+"val": 40.0,
+"v": "40 %",
+"vs": "40 %",
+"sub": "150.000 km² sin nadie",
+"say": "Japón: el cuarenta por ciento. Y eso que son ciento veinte millones: ¡las montañas no se pueden habitar!"
+},
+{
+"c": "TW",
+"st": "D",
+"val": 42.4,
+"v": "42 %",
+"vs": "42 %",
+"sub": "15.000 km² sin nadie",
+"say": "Taiwán: solo un cuarenta y dos por ciento vacío."
+},
+{
+"c": "AU",
+"st": "A",
+"val": 93.9,
+"v": "94 %",
+"vs": "94 %",
+"sub": "7,3 millones de km² sin nadie",
+"say": "Australia: ¡un noventa y cuatro por ciento vacío! Todo el interior es el outback: desierto sin nadie.",
+"big": [
+"7,3",
+"MILLONES DE KM² VACÍOS"
+]
+},
+{
+"c": "NZ",
+"st": "C",
+"val": 73.3,
+"v": "73 %",
+"vs": "73 %",
+"sub": "197.000 km² sin nadie",
+"say": "Nueva Zelanda: el setenta y tres por ciento. Más ovejas que personas."
+},
+{
+"c": "PG",
+"st": "B",
+"val": 88.5,
+"v": "89 %",
+"vs": "89 %",
+"sub": "414.000 km² sin nadie",
+"say": "Papúa Nueva Guinea: ochenta y nueve por ciento."
+},
+{
+"c": "SB",
+"st": "B",
+"val": 82.9,
+"v": "83 %",
+"vs": "83 %",
+"sub": "23.000 km² sin nadie",
+"say": "Islas Salomón: un ochenta y tres por ciento vacío."
+},
+{
+"c": "VU",
+"st": "B",
+"val": 79.2,
+"v": "79 %",
+"vs": "79 %",
+"sub": "10.000 km² sin nadie",
+"say": "Vanuatu: el setenta y nueve por ciento, sin nadie."
+},
+{
+"c": "FJ",
+"st": "C",
+"val": 70.1,
+"v": "70 %",
+"vs": "70 %",
+"sub": "13.000 km² sin nadie",
+"say": "Fiyi: setenta por ciento sin nadie."
+},
+{
+"c": "WS",
+"st": "C",
+"val": 66.7,
+"v": "67 %",
+"vs": "67 %",
+"sub": "2.000 km² sin nadie",
+"say": "Samoa: un sesenta y siete por ciento vacío."
+},
+{
+"c": "TO",
+"st": "C",
+"val": 54.6,
+"v": "55 %",
+"vs": "55 %",
+"sub": "331 km² sin nadie",
+"say": "Tonga: el cincuenta y cinco por ciento."
+},
+{
+"c": "KI",
+"st": "A",
+"val": 92.4,
+"v": "92 %",
+"vs": "92 %",
+"sub": "884 km² sin nadie",
+"say": "Kiribati: el noventa y dos por ciento, sin nadie."
+},
+{
+"c": "TV",
+"st": "C",
+"val": 72.0,
+"v": "72 %",
+"vs": "72 %",
+"sub": "15 km² sin nadie",
+"say": "Tuvalu: setenta y dos por ciento sin nadie."
+},
+{
+"c": "NR",
+"st": "E",
+"val": 20.6,
+"v": "21 %",
+"vs": "21 %",
+"sub": "6 km² sin nadie",
+"say": "Nauru: apenas un veintiuno por ciento."
+},
+{
+"c": "MH",
+"st": "B",
+"val": 84.9,
+"v": "85 %",
+"vs": "85 %",
+"sub": "139 km² sin nadie",
+"say": "Islas Marshall: ochenta y cinco por ciento."
+},
+{
+"c": "FM",
+"st": "C",
+"val": 56.6,
+"v": "57 %",
+"vs": "57 %",
+"sub": "362 km² sin nadie",
+"say": "Micronesia: un cincuenta y siete por ciento vacío."
+},
+{
+"c": "PW",
+"st": "B",
+"val": 75.8,
+"v": "76 %",
+"vs": "76 %",
+"sub": "380 km² sin nadie",
+"say": "Palaos: un setenta y seis por ciento vacío."
+},
+{
+"c": "MA",
+"st": "B",
+"val": 88.0,
+"v": "88 %",
+"vs": "88 %",
+"sub": "522.000 km² sin nadie",
+"say": "Marruecos: el ochenta y ocho por ciento, sin nadie."
+},
+{
+"c": "DZ",
+"st": "A",
+"val": 90.5,
+"v": "91 %",
+"vs": "91 %",
+"sub": "2,1 millones de km² sin nadie",
+"say": "Argelia: ¡un noventa y uno por ciento! El país más grande de África... y casi todo, Sáhara."
+},
+{
+"c": "TN",
+"st": "C",
+"val": 53.2,
+"v": "53 %",
+"vs": "53 %",
+"sub": "83.000 km² sin nadie",
+"say": "Túnez: el cincuenta y tres por ciento."
+},
+{
+"c": "LY",
+"st": "A",
+"val": 97.0,
+"v": "97 %",
+"vs": "97 %",
+"sub": "1,6 millones de km² sin nadie",
+"say": "Libia: ¡un noventa y siete por ciento vacío! ¡Prácticamente todo es Sáhara!"
+},
+{
+"c": "EG",
+"st": "B",
+"val": 90.0,
+"v": "90 %",
+"vs": "90 %",
+"sub": "904.000 km² sin nadie",
+"say": "Egipto: noventa por ciento. Casi todos viven pegados al río Nilo."
+},
+{
+"c": "SD",
+"st": "B",
+"val": 84.1,
+"v": "84 %",
+"vs": "84 %",
+"sub": "1,6 millones de km² sin nadie",
+"say": "Sudán: un ochenta y cuatro por ciento vacío."
+},
+{
+"c": "SS",
+"st": "B",
+"val": 89.4,
+"v": "89 %",
+"vs": "89 %",
+"sub": "564.000 km² sin nadie",
+"say": "Sudán del Sur: el ochenta y nueve por ciento, sin nadie."
+},
+{
+"c": "ET",
+"st": "C",
+"val": 51.2,
+"v": "51 %",
+"vs": "51 %",
+"sub": "581.000 km² sin nadie",
+"say": "Etiopía: cincuenta y uno por ciento sin nadie."
+},
+{
+"c": "ER",
+"st": "B",
+"val": 77.3,
+"v": "77 %",
+"vs": "77 %",
+"sub": "95.000 km² sin nadie",
+"say": "Eritrea: setenta y siete por ciento."
+},
+{
+"c": "DJ",
+"st": "C",
+"val": 68.9,
+"v": "69 %",
+"vs": "69 %",
+"sub": "15.000 km² sin nadie",
+"say": "Yibuti: un sesenta y nueve por ciento vacío."
+},
+{
+"c": "SO",
+"st": "B",
+"val": 82.7,
+"v": "83 %",
+"vs": "83 %",
+"sub": "532.000 km² sin nadie",
+"say": "Somalia: un ochenta y tres por ciento vacío."
+},
+{
+"c": "KE",
+"st": "C",
+"val": 64.7,
+"v": "65 %",
+"vs": "65 %",
+"sub": "382.000 km² sin nadie",
+"say": "Kenia: el sesenta y cinco por ciento."
+},
+{
+"c": "UG",
+"st": "D",
+"val": 35.3,
+"v": "35 %",
+"vs": "35 %",
+"sub": "86.000 km² sin nadie",
+"say": "Uganda: un treinta y cinco por ciento."
+},
+{
+"c": "RW",
+"st": "E",
+"val": 17.2,
+"v": "17 %",
+"vs": "17 %",
+"sub": "4.000 km² sin nadie",
+"say": "Ruanda: ¡un diecisiete por ciento nada más! De los más llenos de África."
+},
+{
+"c": "BI",
+"st": "E",
+"val": 13.0,
+"v": "13 %",
+"vs": "13 %",
+"sub": "4.000 km² sin nadie",
+"say": "Burundi: ¡solo un trece por ciento! ¡El país más lleno de África!"
+},
+{
+"c": "TZ",
+"st": "C",
+"val": 52.0,
+"v": "52 %",
+"vs": "52 %",
+"sub": "493.000 km² sin nadie",
+"say": "Tanzania: cincuenta y dos por ciento sin nadie."
+},
+{
+"c": "MZ",
+"st": "C",
+"val": 58.5,
+"v": "58 %",
+"vs": "58 %",
+"sub": "463.000 km² sin nadie",
+"say": "Mozambique: un cincuenta y ocho por ciento vacío."
+},
+{
+"c": "MW",
+"st": "D",
+"val": 37.5,
+"v": "38 %",
+"vs": "38 %",
+"sub": "45.000 km² sin nadie",
+"say": "Malaui: el treinta y ocho por ciento."
+},
+{
+"c": "ZM",
+"st": "C",
+"val": 64.0,
+"v": "64 %",
+"vs": "64 %",
+"sub": "484.000 km² sin nadie",
+"say": "Zambia: el sesenta y cuatro por ciento."
+},
+{
+"c": "ZW",
+"st": "D",
+"val": 40.1,
+"v": "40 %",
+"vs": "40 %",
+"sub": "157.000 km² sin nadie",
+"say": "Zimbabue: solo un cuarenta por ciento vacío."
+},
+{
+"c": "BW",
+"st": "B",
+"val": 86.6,
+"v": "87 %",
+"vs": "87 %",
+"sub": "504.000 km² sin nadie",
+"say": "Botsuana: el ochenta y siete por ciento, sin nadie."
+},
+{
+"c": "NA",
+"st": "B",
+"val": 88.4,
+"v": "88 %",
+"vs": "88 %",
+"sub": "731.000 km² sin nadie",
+"say": "Namibia: ochenta y ocho por ciento."
+},
+{
+"c": "ZA",
+"st": "C",
+"val": 67.0,
+"v": "67 %",
+"vs": "67 %",
+"sub": "820.000 km² sin nadie",
+"say": "Sudáfrica: sesenta y siete por ciento sin nadie."
+},
+{
+"c": "LS",
+"st": "D",
+"val": 31.8,
+"v": "32 %",
+"vs": "32 %",
+"sub": "10.000 km² sin nadie",
+"say": "Lesoto: un treinta y dos por ciento."
+},
+{
+"c": "SZ",
+"st": "D",
+"val": 27.8,
+"v": "28 %",
+"vs": "28 %",
+"sub": "5.000 km² sin nadie",
+"say": "Esuatini: el veintiocho por ciento."
+},
+{
+"c": "MG",
+"st": "C",
+"val": 53.9,
+"v": "54 %",
+"vs": "54 %",
+"sub": "321.000 km² sin nadie",
+"say": "Madagascar: un cincuenta y cuatro por ciento vacío."
+},
+{
+"c": "MU",
+"st": "E",
+"val": 20.1,
+"v": "20 %",
+"vs": "20 %",
+"sub": "407 km² sin nadie",
+"say": "Mauricio: apenas un veinte por ciento."
+},
+{
+"c": "KM",
+"st": "C",
+"val": 57.1,
+"v": "57 %",
+"vs": "57 %",
+"sub": "958 km² sin nadie",
+"say": "Comoras: el cincuenta y siete por ciento."
+},
+{
+"c": "SC",
+"st": "C",
+"val": 51.8,
+"v": "52 %",
+"vs": "52 %",
+"sub": "231 km² sin nadie",
+"say": "Seychelles: cincuenta y dos por ciento sin nadie."
+},
+{
+"c": "AO",
+"st": "B",
+"val": 80.0,
+"v": "80 %",
+"vs": "80 %",
+"sub": "1 millones de km² sin nadie",
+"say": "Angola: un ochenta por ciento vacío."
+},
+{
+"c": "CD",
+"st": "B",
+"val": 81.7,
+"v": "82 %",
+"vs": "82 %",
+"sub": "1,9 millones de km² sin nadie",
+"say": "República Democrática del Congo: el ochenta y dos por ciento, sin nadie. La segunda selva más grande del mundo."
+},
+{
+"c": "CG",
+"st": "A",
+"val": 93.0,
+"v": "93 %",
+"vs": "93 %",
+"sub": "323.000 km² sin nadie",
+"say": "Congo: el noventa y tres por ciento, sin nadie."
+},
+{
+"c": "GA",
+"st": "A",
+"val": 96.6,
+"v": "97 %",
+"vs": "97 %",
+"sub": "253.000 km² sin nadie",
+"say": "Gabón: ¡un noventa y siete por ciento! ¡Casi todo es selva!"
+},
+{
+"c": "GQ",
+"st": "B",
+"val": 87.3,
+"v": "87 %",
+"vs": "87 %",
+"sub": "23.000 km² sin nadie",
+"say": "Guinea Ecuatorial: ochenta y siete por ciento."
+},
+{
+"c": "CM",
+"st": "B",
+"val": 77.2,
+"v": "77 %",
+"vs": "77 %",
+"sub": "361.000 km² sin nadie",
+"say": "Camerún: un setenta y siete por ciento vacío."
+},
+{
+"c": "CF",
+"st": "A",
+"val": 92.2,
+"v": "92 %",
+"vs": "92 %",
+"sub": "573.000 km² sin nadie",
+"say": "República Centroafricana: ¡un noventa y dos por ciento vacío!"
+},
+{
+"c": "TD",
+"st": "B",
+"val": 89.9,
+"v": "90 %",
+"vs": "90 %",
+"sub": "1,1 millones de km² sin nadie",
+"say": "Chad: el noventa por ciento, sin nadie."
+},
+{
+"c": "NE",
+"st": "B",
+"val": 85.5,
+"v": "86 %",
+"vs": "86 %",
+"sub": "1 millones de km² sin nadie",
+"say": "Níger: ochenta y seis por ciento."
+},
+{
+"c": "NG",
+"st": "D",
+"val": 32.5,
+"v": "32 %",
+"vs": "32 %",
+"sub": "297.000 km² sin nadie",
+"say": "Nigeria: solo un treinta y dos por ciento vacío."
+},
+{
+"c": "BJ",
+"st": "D",
+"val": 29.4,
+"v": "29 %",
+"vs": "29 %",
+"sub": "34.000 km² sin nadie",
+"say": "Benín: un veintinueve por ciento."
+},
+{
+"c": "TG",
+"st": "E",
+"val": 19.6,
+"v": "20 %",
+"vs": "20 %",
+"sub": "11.000 km² sin nadie",
+"say": "Togo: ¡un veinte por ciento nada más!"
+},
+{
+"c": "GH",
+"st": "D",
+"val": 37.9,
+"v": "38 %",
+"vs": "38 %",
+"sub": "91.000 km² sin nadie",
+"say": "Ghana: el treinta y ocho por ciento."
+},
+{
+"c": "CI",
+"st": "D",
+"val": 46.7,
+"v": "47 %",
+"vs": "47 %",
+"sub": "151.000 km² sin nadie",
+"say": "Costa de Marfil: solo un cuarenta y siete por ciento vacío."
+},
+{
+"c": "BF",
+"st": "D",
+"val": 26.7,
+"v": "27 %",
+"vs": "27 %",
+"sub": "73.000 km² sin nadie",
+"say": "Burkina Faso: un veintisiete por ciento."
+},
+{
+"c": "ML",
+"st": "B",
+"val": 85.2,
+"v": "85 %",
+"vs": "85 %",
+"sub": "1,1 millones de km² sin nadie",
+"say": "Malí: un ochenta y cinco por ciento vacío."
+},
+{
+"c": "MR",
+"st": "A",
+"val": 94.5,
+"v": "95 %",
+"vs": "95 %",
+"sub": "985.000 km² sin nadie",
+"say": "Mauritania: el noventa y cinco por ciento, sin nadie. Casi todo, Sáhara."
+},
+{
+"c": "SN",
+"st": "C",
+"val": 56.3,
+"v": "56 %",
+"vs": "56 %",
+"sub": "111.000 km² sin nadie",
+"say": "Senegal: un cincuenta y seis por ciento vacío."
+},
+{
+"c": "GM",
+"st": "D",
+"val": 36.4,
+"v": "36 %",
+"vs": "36 %",
+"sub": "4.000 km² sin nadie",
+"say": "Gambia: el treinta y seis por ciento."
+},
+{
+"c": "GW",
+"st": "C",
+"val": 61.8,
+"v": "62 %",
+"vs": "62 %",
+"sub": "20.000 km² sin nadie",
+"say": "Guinea-Bisáu: el sesenta y dos por ciento."
+},
+{
+"c": "GN",
+"st": "C",
+"val": 54.2,
+"v": "54 %",
+"vs": "54 %",
+"sub": "133.000 km² sin nadie",
+"say": "Guinea: cincuenta y cuatro por ciento sin nadie."
+},
+{
+"c": "SL",
+"st": "C",
+"val": 50.7,
+"v": "51 %",
+"vs": "51 %",
+"sub": "37.000 km² sin nadie",
+"say": "Sierra Leona: un cincuenta y uno por ciento vacío."
+},
+{
+"c": "LR",
+"st": "C",
+"val": 70.8,
+"v": "71 %",
+"vs": "71 %",
+"sub": "68.000 km² sin nadie",
+"say": "Liberia: el setenta y uno por ciento."
+},
+{
+"c": "CV",
+"st": "D",
+"val": 42.8,
+"v": "43 %",
+"vs": "43 %",
+"sub": "2.000 km² sin nadie",
+"say": "Cabo Verde: solo un cuarenta y tres por ciento vacío."
+},
+{
+"c": "ST",
+"st": "C",
+"val": 64.0,
+"v": "64 %",
+"vs": "64 %",
+"sub": "667 km² sin nadie",
+"say": "Santo Tomé: sesenta y cuatro por ciento sin nadie."
+},
+{
+"c": "VA",
+"st": "E",
+"val": 0.0,
+"v": "0 %",
+"vs": "0 %",
+"sub": "Ni un km² vacío",
+"say": "Vaticano: ¡Cero! El país más pequeño del mundo, y no tiene ni un hueco."
+}
+],
+"T": {
+"MN": [
+"XCV7OOxwKwPMAdSwpD4R",
+"¿Vecinos? ¡El más cercano vive a cuarenta kilómetros!"
+],
+"RU": [
+"XCV7OOxwKwPMAdSwpD4R",
+"¿Sitio libre? Tenemos Siberia entera. ¡Venid, que hace fresquito!"
+],
+"CA": [
+"N2lVS1w4EtoT3dr4eOWO",
+"Sí, sí, tenemos mucho sitio... ¡pero a cuarenta bajo cero!"
+],
+"AU": [
+"dSX8MUEljgxrFygPwhF5",
+"¿Vivir en el outback? Mate, ¡ahí solo viven canguros y arañas!"
+],
+"US": [
+"PbdeBaBBJTgZkIRcTU1J",
+"¿Sesenta por ciento vacío? ¡Eso es Alaska y Nevada, bro!"
+],
+"ES": [
+"d5UAjYhvzEX3wkRfxPTM",
+"Pueblos con tres vecinos... ¡y los tres se llaman Paco!"
+],
+"MX": [
+"qKiF0EEU7wtRm1G2mLMh",
+"¡Todos en la capital, güey! El desierto pa’ los coyotes."
+],
+"AR": [
+"D09EpJbk4um1HKSpeTSc",
+"¡Ochenta y cinco por ciento vacío, che! Y la Patagonia, para los pingüinos."
+],
+"BR": [
+"BECjFqjKpX1jVslC0trK",
+"¡La Amazonía no es para vivir, es para respirar!"
+],
+"CN": [
+"XAV9ErNepIMDFPmlJ3pQ",
+"Mil cuatrocientos millones... ¡y todos en la misma mitad!"
+],
+"IN": [
+"pnoafjwb2T2zx4YYE60H",
+"¿Hueco libre? En la India no queda ni en el tren."
+],
+"JP": [
+"1naQcvaoaQTXNd36WqlD",
+"Las montañas, vacías. Y el metro de Tokio... ¡lleno!"
+],
+"NL": [
+"COD96vfwrPlMeaUXwauW",
+"¿Vacío? ¡Si hasta le robamos tierra al mar para tener sitio!"
+],
+"IS": [
+"tJDFCHyviItsYF1qqToS",
+"Aquí hay más volcanes que pueblos. ¡Y más ovejas que personas!"
+],
+"VA": [
+"G0q9AYE8QsarSbMtaIEu",
+"Cero por ciento vacío. Somos pocos... ¡pero no cabemos!"
+]
+},
+"cfg": {
+"title": "¿CUÁNTO TERRITORIO SIGUE SIN HABITAR?",
+"icon": "flag",
+"t1": "¿CUÁNTO TERRITORIO",
+"t2": "SIGUE VACÍO?",
+"badge": "197 PAÍSES",
+"cats": [
+{
+"k": "A",
+"label": "CASI VACÍO (+90 %)",
+"short": "+90 %",
+"col": "#9b5de5",
+"cold": "#5e2ca5",
+"mood": "sad"
+},
+{
+"k": "B",
+"label": "MÁS DE 75 % VACÍO",
+"short": "+75 %",
+"col": "#ee4646",
+"cold": "#a51f1f",
+"mood": "sad"
+},
+{
+"k": "C",
+"label": "MÁS DE LA MITAD VACÍO",
+"short": "+50 %",
+"col": "#ff8c2e",
+"cold": "#b35a0c",
+"mood": "angry"
+},
+{
+"k": "D",
+"label": "MENOS DE LA MITAD",
+"short": "-50 %",
+"col": "#ffd23f",
+"cold": "#b38e00",
+"mood": "happy"
+},
+{
+"k": "E",
+"label": "CASI LLENO (-25 %)",
+"short": "-25 %",
+"col": "#2fbf63",
+"cold": "#17803d",
+"mood": "happy"
+}
+],
+"balls": [
+"MN",
+"RU",
+"CA",
+"AU",
+"MC",
+"BD"
+],
+"ballMoods": [
+"sad",
+"sad",
+"sad",
+"sad",
+"happy",
+"happy"
+],
+"best": [
+"MN",
+"98 %",
+"VACÍO"
+],
+"worst": [
+"MC",
+"0 %",
+"LLENO"
+],
+"ask": "¿Y TU PUEBLO, ESTÁ VACÍO? ¡COMENTA!",
+"head": "TERRITORIO VACÍO"
+},
+"intro": [
+"Somos más de ocho mil millones de personas... y aun así, el ochenta por ciento de la tierra del planeta no tiene ni un solo habitante. Ni uno.",
+"Lo ha medido un satélite, kilómetro cuadrado a kilómetro cuadrado. Hoy vemos qué parte de cada país sigue vacía.",
+"Morado: más del noventa por ciento vacío.",
+"Rojo: más del setenta y cinco.",
+"Naranja: más de la mitad.",
+"Amarillo: menos de la mitad.",
+"Y verde: casi lleno. ¡Vamos!"
+],
+"outro": [
+"¿Y tu pueblo, está vacío? ¡Comenta!"
+]
+}

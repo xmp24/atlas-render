@@ -18,10 +18,11 @@ import B6 from './iai.json';
 import B7 from './bmc.json';
 import B8 from './pen.json';
 import B9 from './alc.json';
+import B10 from './vac.json';
 import G0 from '../mcd/geo.json';
 import {drawFace} from '../mcd/McMap';
 
-const REG: Record<string, any> = {alt: A0, sue: S0, sol: W1, los: W2, mil: W3, last: W4, riv: W5, ally: W6, nav: B1, rbx: B2, sbx: B3, tbl: B4, tkt: B5, iai: B6, bmc: B7, pen: B8, alc: B9};
+const REG: Record<string, any> = {alt: A0, sue: S0, sol: W1, los: W2, mil: W3, last: W4, riv: W5, ally: W6, nav: B1, rbx: B2, sbx: B3, tbl: B4, tkt: B5, iai: B6, bmc: B7, pen: B8, alc: B9, vac: B10};
 export const numFrames = (v: string) => Math.max(30, Math.round(REG[v].dur * 30));
 const G = G0 as Record<string, {d: string; dm: string; bb: number[]; bm: number[]; c: number[]; r: number}>;
 const W = 1920, H = 1080;
@@ -296,7 +297,7 @@ const BigNum: React.FC<{t: number}> = ({t}) => {
     <div style={{position: 'absolute', left: 20, width: 640, top: 250, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translateX(${sh}px) scale(${clamp(u, 0, 1.2)}) rotate(-4deg)`, opacity: clamp(u * 3)}}>
       <div style={{fontFamily: F1, fontSize: fs, lineHeight: 1, color: '#ffd23f', WebkitTextStroke: '10px #0b1328', paintOrder: 'stroke fill', textShadow: '0 12px 0 rgba(0,0,0,0.45)', letterSpacing: 2}}>{c.big[0]}</div>
       <div style={{marginTop: 6, fontFamily: F1, fontSize: 54, color: '#fff', background: '#ee4646', border: '5px solid #0b1328', borderRadius: 18, padding: '2px 26px', boxShadow: '0 8px 0 rgba(0,0,0,0.35)'}}>{c.big[1]}</div>
-      <div style={{marginTop: 10, fontFamily: F1, fontSize: 40, color: '#fff', WebkitTextStroke: '6px #0b1328', paintOrder: 'stroke fill'}}>{'= ' + c.sub.split(' · ')[1]}</div>
+      {c.sub.includes(' · ') ? <div style={{marginTop: 10, fontFamily: F1, fontSize: 40, color: '#fff', WebkitTextStroke: '6px #0b1328', paintOrder: 'stroke fill'}}>{'= ' + c.sub.split(' · ')[1]}</div> : null}
     </div>
   );
 };
@@ -458,6 +459,7 @@ const Tag: React.FC<{bg: string; children: any; size?: number; color?: string; s
 
 // miniaturas de los vídeos de guerra (inglés): 0 = duelo A vs B · 1 = país protagonista + número gigante
 const WT: Record<string, any> = {
+  vac: {t0: '¿DÓNDE NO VIVE NADIE?', a: ['MN', 'sad', 'A', '98 %'], b: ['MC', 'happy', 'E', '0 %'], c: ['RU', 'sad', 'A'], big: '80 %', l1: 'DEL PLANETA', l2: 'SIN NADIE', ask: '¿Y TU PAÍS?'},
   alc: {t0: '¿QUIÉN BEBE MÁS?', a: ['RO', 'happy', 'A', '1.020 🍺'], b: ['SA', 'sad', 'E', '0'], c: ['RO', 'happy', 'A'], big: '+1.000', l1: 'CERVEZAS', l2: 'AL AÑO', ask: '¿Y TU PAÍS?'},
   pen: {t0: 'PENA MÁXIMA', a: ['NO', 'happy', 'E', '21 AÑOS'], b: ['SA', 'angry', 'A', 'MUERTE'], c: ['KP', 'angry', 'A'], big: 'MUERTE', l1: 'EN 33', l2: 'PAÍSES', ask: '¿Y EN EL TUYO?'},
   bmc: {t0: '¿CUÁNTO TRABAJAS?', a: ['CH', 'happy', 'E', '18 MIN'], b: ['VE', 'sad', 'A', '9 MESES'], c: ['LB', 'sad', 'B'], big: '480.000', l1: 'LIBRAS POR', l2: 'UN BIG MAC', ask: '¿Y EN TU PAÍS?'},
@@ -477,6 +479,7 @@ const WT: Record<string, any> = {
 // 2 = estilo "IS ROBLOX BANNED?" (3 países con estado) · 3 = estilo México con el tema exacto del vídeo
 const OK = '#2fbf63', WARN = '#ffd23f', BAD = '#ee4646';
 const WT2: Record<string, any> = {
+  vac: {q: ['¿CUÁNTO ESTÁ', 'VACÍO?'], bot: '¿Y TU PAÍS?', it: [['MN', 'sad', '98 %', BAD, 'x'], ['ES', 'happy', '45 %', WARN, 'warn'], ['BD', 'happy', '14 %', OK, 'ok']]},
   alc: {q: ['¿CUÁNTO BEBE', 'CADA PAÍS?'], bot: '¿Y EL TUYO?', it: [['RO', 'happy', '1.020', BAD, 'x'], ['ES', 'happy', '680', WARN, 'warn'], ['SA', 'sad', '0', OK, 'ok']]},
   pen: {q: ['LA PENA MÁXIMA', 'EN CADA PAÍS'], bot: '¿Y EN EL TUYO?', it: [['NO', 'happy', '21 AÑOS', OK, 'ok'], ['ES', 'angry', 'PERPETUA', WARN, 'warn'], ['SA', 'sad', 'MUERTE', BAD, 'x']]},
   bmc: {q: ['¿CUÁNTO CUESTA', 'UN BIG MAC?'], bot: '¿EN TU PAÍS?', it: [['CH', 'happy', '18 MIN', OK, 'ok'], ['AR', 'angry', '4 HORAS', WARN, 'warn'], ['VE', 'sad', '9 MESES', BAD, 'x']]},
@@ -494,6 +497,7 @@ const WT2: Record<string, any> = {
   ally: {q: ['WHO WOULD', 'DEFEND'], bot: 'YOUR COUNTRY?', it: [['PL', 'happy', 'NATO', OK, 'ok'], ['JP', 'happy', 'USA', OK, 'ok'], ['UA', 'sad', 'ALONE', BAD, 'lock']]},
 };
 const WT3: Record<string, any> = {
+  vac: {c: ['RU', 'sad', 'A'], big: '16 MILL.', l1: 'DE KM²', l2: 'SIN NADIE', ask: '¿LO SABÍAS?'},
   alc: {c: ['RO', 'happy', 'A'], big: '1.020', l1: 'CERVEZAS POR', l2: 'PERSONA', ask: '¿EL N.º 1?'},
   pen: {c: ['NO', 'happy', 'E'], big: '21 AÑOS', l1: 'POR EL PEOR', l2: 'ATENTADO', ask: '¿JUSTO?'},
   bmc: {c: ['AR', 'angry', 'B'], big: 'BIG MAC', l1: '¿CUÁNTO', l2: 'TRABAJAS?', ask: '¿Y TÚ?'},
