@@ -119,8 +119,8 @@ const drawWorld = (ctx: CanvasRenderingContext2D, t: number, W: number, H: numbe
     return;
   }
   const S = st.s; const IC = S.icons; const SP = S.sp; const HP = hostPath(S); const hb = S.hb;
-  const capC = (D.cards as any[]).find((c) => c.k === 'cap' && c.seg === S.i); const tGrid = capC ? capC.t0 : S.t0 + 1;
-  const greenU = clamp((t - tGrid) / 0.8); const popU = clamp((t - tGrid) / 1.2);
+  const capC = (D.cards as any[]).find((c) => (c.k === 'cap' || c.k === 'grid') && c.seg === S.i); const tGrid = capC ? capC.t0 : S.t0 + 1;
+  const greenU = clamp((t - tGrid - 0.25) / 0.35); const popU = clamp((t - tGrid) / 1.2);
   ctx.save(); ctx.clip(HP);
   if (greenU < 1) coverK(ctx, S.k, hb);
   if (greenU > 0) { ctx.globalAlpha = greenU; ctx.fillStyle = '#4cb848'; ctx.fillRect(hb[0] - 5, hb[1] - 5, hb[2] - hb[0] + 10, hb[3] - hb[1] + 10); ctx.globalAlpha = 1; }
@@ -140,8 +140,8 @@ const drawWorld = (ctx: CanvasRenderingContext2D, t: number, W: number, H: numbe
     }
   }
   const overNow = S.over && st.spillU > 0;
-  ctx.lineWidth = 2.6 / s; ctx.strokeStyle = overNow ? '#c62828' : '#1f6b1f'; ctx.stroke(HP);
-  if (overNow) { // inside turns red-hot
+  ctx.lineWidth = 2.6 / s; ctx.strokeStyle = '#1f6b1f'; ctx.stroke(HP);
+  if (false) { // inside turns red-hot
     ctx.save(); ctx.clip(HP); ctx.fillStyle = `rgba(230,30,30,${0.22 + 0.1 * Math.sin(t * 9)})`; ctx.fillRect(hb[0] - 5, hb[1] - 5, hb[2] - hb[0] + 10, hb[3] - hb[1] + 10); ctx.restore();
   }
   // overflow spill
@@ -149,9 +149,9 @@ const drawWorld = (ctx: CanvasRenderingContext2D, t: number, W: number, H: numbe
     const N = S.spill.length; const vis = Math.floor(N * eOut(st.spillU)); const P = new Path2D(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (let q = 0; q < vis; q++) { const [x, y] = S.spill[q]; const age = clamp((vis - q) / Math.max(8, N * 0.04)); const r = SP * (0.4 + 0.6 * back(age)); person(P, x, y, r); x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
     if (vis > 0) { const b = [x0 - SP, y0 - SP, x1 + SP, y1 + SP];
-      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 6; ctx.fillStyle = '#b71c1c'; ctx.fill(P); ctx.restore();
-      ctx.save(); ctx.clip(P); coverK(ctx, S.k, b); ctx.fillStyle = `rgba(220,25,25,${0.42 + 0.12 * Math.sin(t * 10)})`; ctx.fillRect(b[0], b[1], b[2] - b[0], b[3] - b[1]); ctx.restore();
-      ctx.lineWidth = 0.6 / s; ctx.strokeStyle = '#300a'; ctx.stroke(P); }
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 6; ctx.fillStyle = MAINCOL[S.k] || '#888'; ctx.fill(P); ctx.restore();
+      ctx.save(); ctx.clip(P); coverK(ctx, S.k, b); ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fillRect(b[0], b[1], b[2] - b[0], b[3] - b[1]); ctx.restore();
+      ctx.lineWidth = 0.6 / s; ctx.strokeStyle = '#000a'; ctx.stroke(P); }
   }
   // flying icons
   for (const e of st.evs) {
@@ -229,37 +229,43 @@ const Flag: React.FC<{c: string; w: number; mem?: string[]}> = ({c, w, mem}) => 
 const pctTxt = (p: number) => (p < 10 ? p.toFixed(2) : p < 100 ? p.toFixed(1) : Math.round(p).toLocaleString('en-US'));
 const Hud: React.FC<{t: number}> = ({t}) => {
   const st = segState(t); if (!st) return null; const S = st.s;
-  const capC = (D.cards as any[]).find((c) => c.k === 'cap' && c.seg === S.i); if (!capC || t < capC.t0) return null;
+  const capC = (D.cards as any[]).find((c) => (c.k === 'cap' || c.k === 'grid') && c.seg === S.i); if (!capC || t < capC.t0) return null;
   const o = clamp((t - capC.t0) / 0.4) * (1 - clamp((t - S.t1 + 0.25) / 0.25));
   const pct = Math.max(0, st.nofit ? st.nofit.pct : st.pct); const overP = pct > 100.001;
   const barCol = st.nofit || overP ? '#e53935' : pct > 90 ? '#ff9800' : '#43c943';
   const cur = st.cur; const curU = cur ? back(clamp((t - cur.t) / 0.35)) : 0;
   const peopleNow = st.nofit ? S.cap - st.nofit.left + st.nofit.p : st.people;
-  const counter = (<div style={{...box, width: 420, padding: '10px 16px 12px'}}>
+  const free = S.cap - peopleNow;
+  const queue = EV.filter((e) => e.seg === S.i && !e.self && !e.spill && e.t > t).slice(0, 4);
+  const counter = (<div style={{...box, width: 440, padding: '10px 16px 12px'}}>
     <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: 8}}><Img src={flagSrc(S.h)} style={{width: 44, height: 29, objectFit: 'cover', border: '2px solid #111', borderRadius: 4}} /><div style={{...F, fontSize: S.n.length > 12 ? 22 : 27, color: '#111'}}>{S.n.toUpperCase()}</div></div>
-      <div style={{...F, fontSize: 42, lineHeight: 0.9, color: overP ? '#e53935' : '#111'}}>{pctTxt(pct)}%</div>
+      <div style={{display: 'flex', alignItems: 'center', gap: 8}}><Img src={flagSrc(S.h)} style={{width: 40, height: 27, objectFit: 'cover', border: '2px solid #111', borderRadius: 4}} /><div style={{...F, fontSize: S.n.length > 12 ? 20 : 24, color: '#111'}}>INSIDE {S.n.toUpperCase()}</div></div>
+      <div style={{...F, fontSize: 50, lineHeight: 0.9, color: '#111'}}>{st.cnt}</div>
     </div>
     <div style={{position: 'relative', height: 30, marginTop: 6, borderRadius: 9, background: '#e9e9e9', border: '3px solid #111', overflow: 'hidden'}}>
-      <div style={{width: `${Math.min(100, pct)}%`, height: '100%', background: barCol, backgroundImage: overP ? 'repeating-linear-gradient(45deg, rgba(255,255,255,0.25) 0 12px, transparent 12px 24px)' : undefined, backgroundPosition: `${t * 60}px 0`}} />
-      <div style={{position: 'absolute', inset: 0, textAlign: 'center', ...F, fontSize: 20, lineHeight: '25px', color: '#111'}}>{st.nofit ? "DOESN'T FIT!" : overP ? 'OVER THE LIMIT!' : pct >= 99.5 ? 'FULL!' : 'FULL'}</div>
+      <div style={{width: `${Math.min(100, pct)}%`, height: '100%', background: barCol}} />
+      <div style={{position: 'absolute', inset: 0, textAlign: 'center', ...F, fontSize: 21, lineHeight: '25px', color: '#111'}}>{st.nofit ? `${pctTxt(pct)} % · DOESN'T FIT!` : `${pctTxt(pct)} % FULL${pct >= 99.95 ? '!' : ''}`}</div>
     </div>
-    <div style={{...FR, fontSize: 17, color: '#555', marginTop: 5, display: 'flex', justifyContent: 'space-between'}}><span>{nf(peopleNow)}</span><span style={{color: '#2f8f2f'}}>LIMIT {nf(S.cap)}</span></div>
+    <div style={{...FR, fontSize: 15, color: '#555', marginTop: 5, display: 'flex', justifyContent: 'space-between', whiteSpace: 'nowrap', gap: 8}}><span>{nf(peopleNow)} / {nf(S.cap)}</span>{free >= 0 ? <span style={{color: '#2f8f2f'}}>{nf(free)} free</span> : <span style={{color: '#e53935'}}>{nf(-free)} too many</span>}</div>
   </div>);
-  const ruleChip = (<div style={{...box, display: 'flex', alignItems: 'center', gap: 10, padding: '8px 14px', borderRadius: 12}}>
-    <span style={{...F, fontSize: 22, color: '#fff', background: '#1e63d6', padding: '2px 10px', borderRadius: 8}}>#{S.i + 1}</span>
-    <span style={{...F, fontSize: 22, color: '#111'}}>FULL = {D.rule} <PersonSvg size={22} /> / KM²</span></div>);
+  const roundLbl = (<div style={{...box, display: 'flex', alignItems: 'center', gap: 10, padding: '8px 16px', borderRadius: 12}}>
+    <span style={{...F, fontSize: 24, color: '#fff', background: '#1e63d6', padding: '2px 10px', borderRadius: 8}}>COUNTRY {S.i + 1}</span>
+    <span style={{...F, fontSize: 26, color: '#111'}}>{S.n.toUpperCase()}</span></div>);
   const unit = (<div style={{...box, padding: '8px 12px', borderRadius: 12, ...F, fontSize: 20, color: '#111', textAlign: 'center', lineHeight: 1.1}}>1 <PersonSvg size={26} /> =<br /><span style={{fontSize: 18}}>{nf(S.nper)}</span></div>);
   const curCard = cur && (<div style={{display: 'flex', alignItems: 'center', gap: 12, padding: '8px 16px', ...box, borderRadius: 12, background: cur.fit ? '#fff7d6' : '#ffe0e0', transform: `scale(${curU})`, transformOrigin: 'left bottom'}}>
     <Flag c={cur.c} w={72} mem={cur.mem} />
     <div><div style={{...F, fontSize: cur.n.length > 16 ? 26 : 32, color: '#111', lineHeight: 1}}>{cur.n.toUpperCase()}</div>
       <div style={{...FR, fontSize: 19, color: '#444'}}>{nf(cur.p)} people</div></div>
-    {(cur.fit ? t >= cur.tp : t >= cur.nofit) && <div style={{...F, fontSize: 30, color: '#fff', background: cur.fit ? '#2fae3a' : '#e53935', borderRadius: 999, width: 44, height: 44, textAlign: 'center', lineHeight: '44px', border: '3px solid #111'}}>{cur.fit ? '✓' : '✗'}</div>}
+    <div style={{...F, fontSize: 30, color: '#fff', background: cur.fit ? '#2fae3a' : '#e53935', borderRadius: 999, width: 44, height: 44, textAlign: 'center', lineHeight: '44px', border: '3px solid #111'}}>{cur.fit ? '✓' : '✗'}</div>
   </div>);
   return (<AbsoluteFill style={{opacity: o}}>
-    <div style={{position: 'absolute', left: 22, top: 20}}>{ruleChip}</div>
+    <div style={{position: 'absolute', left: 22, top: 20}}>{roundLbl}</div>
     <div style={{position: 'absolute', right: 22, top: 20}}>{counter}</div>
     <div style={{position: 'absolute', left: 22, bottom: 22, display: 'flex', gap: 12, alignItems: 'flex-end'}}>{unit}{curCard}</div>
+    {queue.length > 0 && <div style={{position: 'absolute', right: 22, bottom: 22, display: 'flex', gap: 10, padding: '8px 12px', ...box, borderRadius: 12, alignItems: 'center'}}>
+      <span style={{...F, fontSize: 18, color: '#777'}}>NEXT</span>
+      {queue.map((e, i) => <Img key={e.idx} src={flagSrc(e.c || (e.mem || []).find((m: string) => m !== 'TERR') || 'un')} style={{width: 54 - i * 6, height: 36 - i * 4, objectFit: 'cover', border: '2px solid #111', borderRadius: 4, opacity: 1 - i * 0.15}} />)}
+    </div>}
   </AbsoluteFill>);
 };
 
@@ -271,13 +277,19 @@ const Cards: React.FC<{t: number; W: number; H: number}> = ({t, W, H}) => {
     const u = back(clamp((t - c.t0) / 0.35)); const o = 1 - clamp((t - c.t1 + 0.25) / 0.25); const key = c.k + c.t0;
     const center = (y: number, extra: any = {}) => ({position: 'absolute', top: y, left: '50%', opacity: o, transform: `translateX(-50%) scale(${u})`, ...extra} as any);
     const S = c.seg !== undefined ? SEGS[c.seg] : null;
-    if (c.k === 'title') out.push(<AbsoluteFill key={key} style={{opacity: o}}><div style={{position: 'absolute', top: 70, width: '100%', textAlign: 'center'}}>
-      <div style={{...F, fontSize: 84, color: '#fff', ...stroke('#111', 12), transform: `scale(${u})`}}>HOW MANY PEOPLE COULD</div>
-      <div style={{...F, fontSize: 120, color: '#ffd23f', ...stroke('#111', 14), transform: `scale(${back(clamp((t - c.t0 - 0.15) / 0.35))})`}}>ACTUALLY FIT</div>
-      <div style={{...F, fontSize: 84, color: '#fff', ...stroke('#111', 12), transform: `scale(${back(clamp((t - c.t0 - 0.3) / 0.35))})`}}>IN EACH COUNTRY?</div></div></AbsoluteFill>);
+    if (c.k === 'title') out.push(<AbsoluteFill key={key} style={{opacity: o}}><div style={{position: 'absolute', top: 30, width: '100%', textAlign: 'center'}}>
+      <div style={{...F, fontSize: 92, color: '#fff', ...stroke('#111', 12), transform: `scale(${u})`, lineHeight: 1.05}}>HOW FULL IS</div>
+      <div style={{...F, fontSize: 130, color: '#ffd23f', ...stroke('#111', 14), transform: `scale(${back(clamp((t - c.t0 - 0.15) / 0.35))})`, lineHeight: 1.05}}>EVERY COUNTRY?</div></div></AbsoluteFill>);
+    if (c.k === 'round') out.push(<AbsoluteFill key={key}><div style={center(380, {padding: '14px 44px 20px', ...box, border: '6px solid #111', boxShadow: '0 9px 0 #111', borderRadius: 20, textAlign: 'center', minWidth: 620})}>
+      <div style={{...F, fontSize: 40, color: '#1e63d6'}}>{c.a}</div>
+      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18}}>{S && <Img src={flagSrc(S.h)} style={{width: 96, height: 64, objectFit: 'cover', border: '4px solid #111', borderRadius: 6}} />}<div style={{...F, fontSize: c.b.length > 18 ? 62 : 78, color: '#111', lineHeight: 1}}>{c.b}</div></div></div></AbsoluteFill>);
+    if (c.k === 'stats' && S) out.push(<AbsoluteFill key={key}><div style={center(70, {padding: '16px 34px', ...box, borderRadius: 18, border: '5px solid #111', textAlign: 'center', whiteSpace: 'nowrap'})}>
+      <div style={{...F, fontSize: 40, color: '#1e63d6'}}>{S.n.toUpperCase()} IS</div>
+      <div style={{...F, fontSize: 88, color: '#111', lineHeight: 1}}>{pctTxt(c.pct)}%</div>
+      <div style={{...F, fontSize: 40, color: '#2f8f2f'}}>FULL</div></div></AbsoluteFill>);
     if (c.k === 'tease') { const cam = camAt(t);
       for (const [, code, lab, , ] of D.tease as any[]) { const [wx, wy] = D.tpos[code]; const X = W / 2 + (wx - cam.x) * cam.s, Y = H / 2 + (wy - cam.y) * cam.s; const wob = 50 + 45 * Math.sin(t * (code === 'IN' ? 5 : 3.3) + (code === 'IN' ? 0 : 2));
-        out.push(<div key={key + code} style={{position: 'absolute', left: X, top: Y - 150, opacity: o, transform: `translateX(-50%) scale(${u})`, ...box, padding: '10px 16px', width: 300}}>
+        out.push(<div key={key + code} style={{position: 'absolute', left: X, top: Y + 40, opacity: o, transform: `translateX(-50%) scale(${u})`, ...box, padding: '10px 16px', width: 300}}>
           <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}><div style={{display: 'flex', gap: 8, alignItems: 'center'}}><Img src={flagSrc(code)} style={{width: 46, height: 31, objectFit: 'cover', border: '2px solid #111', borderRadius: 4}} /><span style={{...F, fontSize: 32}}>{lab}</span></div><span style={{...F, fontSize: 44, color: '#e53935'}}>?%</span></div>
           <div style={{height: 26, marginTop: 6, borderRadius: 8, background: '#e9e9e9', border: '3px solid #111', overflow: 'hidden', position: 'relative'}}><div style={{width: `${wob}%`, height: '100%', background: '#ffb300'}} /><div style={{position: 'absolute', inset: 0, ...F, fontSize: 20, textAlign: 'center', lineHeight: '21px'}}>? ? ? FULL ? ? ?</div></div></div>); } }
     if (c.k === 'rule') out.push(<AbsoluteFill key={key}><AbsoluteFill style={{background: `rgba(15,25,45,${0.35 * o})`}} /><div style={center(250, {padding: '20px 44px 24px', ...box, border: '6px solid #111', boxShadow: '0 9px 0 #111', borderRadius: 22, textAlign: 'center', whiteSpace: 'nowrap'})}>
@@ -298,14 +310,13 @@ const Cards: React.FC<{t: number; W: number; H: number}> = ({t, W, H}) => {
         <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16}}><Flag c={c.c || ''} w={84} mem={EV.find((e) => e.seg === c.seg && e.n === c.n)?.mem} /><div style={{...F, fontSize: c.n.length > 14 ? 54 : 66, color: '#111', lineHeight: 1}}>WILL {c.n.toUpperCase()} FIT?</div></div>
       </div></AbsoluteFill>); }
     if (c.k === 'nofit') { const dk = clamp((t - c.t0) / 0.3) * o; out.push(<AbsoluteFill key={key}><AbsoluteFill style={{background: `rgba(15,25,45,${0.3 * dk})`}} /><div style={center(96, {padding: '14px 36px 18px', ...box, border: '6px solid #111', boxShadow: '0 9px 0 #111', borderRadius: 20, textAlign: 'center', whiteSpace: 'nowrap'})}>
-      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16}}>{c.c && <Img src={flagSrc(c.c)} style={{width: 84, height: 56, objectFit: 'cover', border: '3px solid #111', borderRadius: 6}} />}<div style={{...F, fontSize: c.a.length > 14 ? 50 : 60, color: '#e53935', lineHeight: 1}}>{c.a.toUpperCase()}: NO!</div></div>
-      <div style={{...F, fontSize: 40, color: '#111', marginTop: 6}}>{nf(c.over)} PEOPLE TOO MANY</div><div style={{...F, fontSize: 28, color: '#2f8f2f'}}>only {nf(c.left)} spots left</div></div></AbsoluteFill>); }
-    if (c.k === 'over') { const sh = Math.sin(t * 40) * 4 * (1 - clamp((t - c.t0) / 0.8));
-      out.push(<AbsoluteFill key={key}><div style={center(60, {padding: '14px 40px 18px', ...box, background: '#ffe0e0', border: '6px solid #111', boxShadow: '0 9px 0 #111', borderRadius: 20, textAlign: 'center', whiteSpace: 'nowrap', transform: `translateX(calc(-50% + ${sh}px)) scale(${u})`})}>
-        <div style={{...F, fontSize: 84, color: '#e53935', lineHeight: 1, ...stroke('#111', 4)}}>{Math.round(c.pct).toLocaleString('en-US')}% FULL!</div>
-        <div style={{...F, fontSize: 42, color: '#111', marginTop: 4}}>{nf(c.over)} PEOPLE TOO MANY</div></div></AbsoluteFill>); }
-    if (c.k === 'verdict') out.push(<div key={key} style={{position: 'absolute', top: 96, left: '50%', opacity: o, transform: `translateX(-50%) rotate(-1.5deg) scale(${u})`, padding: '12px 30px', borderRadius: 16, background: S && S.over ? '#ff8a80' : '#7be07b', border: '5px solid #111', boxShadow: '0 7px 0 #111', textAlign: 'center', whiteSpace: 'nowrap'}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: 14}}>{S && <Img src={flagSrc(S.h)} style={{width: 70, height: 47, objectFit: 'cover', border: '3px solid #111', borderRadius: 5}} />}<div style={{...F, fontSize: 56, color: '#111'}}>{c.txt}</div></div></div>);
+      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16}}>{c.c && <Img src={flagSrc(c.c)} style={{width: 84, height: 56, objectFit: 'cover', border: '3px solid #111', borderRadius: 6}} />}<div style={{...F, fontSize: c.a.length > 14 ? 50 : 60, color: '#e53935', lineHeight: 1}}>{c.a.toUpperCase()}: DOESN'T FIT</div></div>
+      <div style={{...F, fontSize: 40, color: '#111', marginTop: 6}}>{nf(c.over)} PEOPLE TOO MANY</div><div style={{...F, fontSize: 28, color: '#2f8f2f'}}>only {nf(c.left)} people of space left</div></div></AbsoluteFill>); }
+    if (c.k === 'over' && S) { const dk = clamp((t - c.t0) / 0.3) * o; out.push(<AbsoluteFill key={key}><AbsoluteFill style={{background: `rgba(15,25,45,${0.35 * dk})`}} /><div style={center(118, {padding: '14px 36px 18px', ...box, border: '6px solid #111', boxShadow: '0 9px 0 #111', borderRadius: 20, textAlign: 'center', whiteSpace: 'nowrap'})}>
+      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16}}><Img src={flagSrc(S.h)} style={{width: 84, height: 56, objectFit: 'cover', border: '3px solid #111', borderRadius: 6}} /><div style={{...F, fontSize: 60, color: '#e53935', lineHeight: 1}}>{S.n.toUpperCase()}: OVER FULL!</div></div>
+      <div style={{...F, fontSize: 40, color: '#111', marginTop: 6}}>{nf(c.over)} PEOPLE TOO MANY</div></div></AbsoluteFill>); }
+    if (c.k === 'verdict') out.push(<div key={key} style={{position: 'absolute', top: 120, left: '50%', opacity: o, transform: `translateX(-50%) rotate(-1.5deg) scale(${u})`, padding: '10px 26px', borderRadius: 14, background: S && S.over ? '#ff8a80' : '#7be07b', border: '4px solid #111', boxShadow: '0 6px 0 #111', textAlign: 'center', whiteSpace: 'nowrap'}}>
+      <div style={{...F, fontSize: 46, color: '#111'}}>{c.txt}</div>{c.free > 0 && <div style={{...F, fontSize: 30, color: '#111'}}>{nf(c.free)} PEOPLE STILL FREE</div>}</div>);
     if (c.k === 'final') out.push(<AbsoluteFill key={key}><AbsoluteFill style={{background: `rgba(15,25,45,${0.5 * clamp((t - c.t0) / 0.3)})`}} /><div style={{position: 'absolute', top: 300, width: '100%', textAlign: 'center', transform: `scale(${u})`}}>
       <div style={{...F, fontSize: 92, color: '#fff', ...stroke('#111', 12)}}>WHICH ONE</div>
       <div style={{...F, fontSize: 112, color: '#ffd23f', ...stroke('#111', 14)}}>SHOCKED YOU MOST?</div>
