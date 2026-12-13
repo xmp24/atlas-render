@@ -37,7 +37,7 @@ for k, (i, t) in enumerate(anchors):
     if k + 1 < len(anchors):
         j, tb = anchors[k + 1]; n = j - i - 1
         if n <= 0: continue
-        hold = min(0.6, (tb - t) * 0.45) if L[i] in A else 0.04
+        hold = max(min(0.6, (tb - t) * 0.45), (tb - t) - n * 0.14 - 0.05) if L[i] in A else 0.04
         a, b = t + hold, tb - 0.05
         for q in range(n): times[i + 1 + q] = a + (b - a) * (q + 0.5) / n
 assert all(x is not None for x in times[:len(L)]), [L[i] for i, x in enumerate(times) if x is None]
