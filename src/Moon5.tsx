@@ -2,13 +2,12 @@
 // seas as dead zones, buildings that grow everywhere, rocket strikes, unions, top-5 count.
 import React, {useLayoutEffect, useRef} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig, delayRender, continueRender} from 'remotion';
-import {PIECES} from './PolyWorld';
-import {MAINCOL, CODE as CODE_AR} from './HexWorld';
+import {MAINCOL} from './HexWorld';
 import {flagK, drawCover} from './flagfit';
-import DJ from './hw/moon4.json';
+import DJ from './hw/moon5.json';
 
 type Tex = {w: number; h: number; d: Uint8ClampedArray};
-const fh = delayRender('moon4-assets');
+const fh = delayRender("moon5-assets");
 const loadImg = (src: string) => new Promise<HTMLImageElement>((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(im); im.src = src; });
 const toTex = (im: HTMLImageElement): Tex | null => { if (!im.width) return null; const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d')!; x.drawImage(im, 0, 0); return {w: c.width, h: c.height, d: x.getImageData(0, 0, c.width, c.height).data}; };
 let MAPIMG: HTMLImageElement | null = null, EARTHIMG: HTMLImageElement | null = null, EQ: Tex | null = null;
@@ -16,23 +15,23 @@ const VFLAG: Record<string, HTMLCanvasElement> = {};
 const VURL: Record<string, string> = {};
 const fsvg = (c: string) => staticFile(`wflags/${c.toLowerCase()}.svg`);
 const coverOn = (x: CanvasRenderingContext2D, im: CanvasImageSource & {width: number; height: number}, X: number, Y: number, w: number, h: number) => { const iw = (im as any).naturalWidth || im.width, ih = (im as any).naturalHeight || im.height; const s = Math.max(w / iw, h / ih); x.drawImage(im, X + (w - iw * s) / 2, Y + (h - ih * s) / 2, iw * s, ih * s); };
+// V5: the flag keeps its proportions (at most 1.15x stretch), covers the smoothed core box of the territory and its edge
+// pixels are extended outwards (clamp-to-edge), so odd-shaped territories are filled without a giant or deformed flag
 const drawFit = (ctx: CanvasRenderingContext2D, img: any, x: number, y: number, w: number, h: number) => {
   if (!img) return; const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height; if (!iw || !ih || w <= 0 || h <= 0) return;
-  const A = w / h, F = iw / ih; const r = Math.max(1 / 1.8, Math.min(1.8, A / F)); const G = F * r;
+  const A = w / h, F = iw / ih; const r = Math.max(1 / 1.15, Math.min(1.15, A / F)); const G = F * r;
   let dw: number, dh: number; if (G > A) { dh = h; dw = h * G; } else { dw = w; dh = w / G; }
-  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  const X = x + (w - dw) / 2, Y = y + (h - dh) / 2, E = 3000, i2 = 2;
+  ctx.drawImage(img, X, Y, dw, dh);
+  ctx.drawImage(img, i2, 0, 1, ih, X - E, Y, E + 0.6, dh); ctx.drawImage(img, iw - i2 - 1, 0, 1, ih, X + dw - 0.6, Y, E, dh);
+  ctx.drawImage(img, 0, i2, iw, 1, X, Y - E, dw, E + 0.6); ctx.drawImage(img, 0, ih - i2 - 1, iw, 1, X, Y + dh - 0.6, dw, E);
+  ctx.drawImage(img, i2, i2, 1, 1, X - E, Y - E, E + 0.6, E + 0.6); ctx.drawImage(img, iw - i2 - 1, i2, 1, 1, X + dw - 0.6, Y - E, E, E + 0.6);
+  ctx.drawImage(img, i2, ih - i2 - 1, 1, 1, X - E, Y + dh - 0.6, E + 0.6, E); ctx.drawImage(img, iw - i2 - 1, ih - i2 - 1, 1, 1, X + dw - 0.6, Y + dh - 0.6, E, E);
 };
 const star = (x: CanvasRenderingContext2D, cx: number, cy: number, r: number) => { x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5; const rr = i % 2 ? r * 0.45 : r; x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } x.closePath(); };
 const makeUnionFlags = async () => {
-  const L = await Promise.all(['br', 'mx', 'co', 'ar', 'cl', 'in', 'id', 'eu'].map((c) => loadImg(fsvg(c))));
-  const [br, mx, co, ar, cl, inn, idd, eu] = L;
-  // Latin American Union: five member stripes + golden emblem
-  { const c = document.createElement('canvas'); c.width = 900; c.height = 600; const x = c.getContext('2d')!;
-    [mx, co, br, ar, cl].forEach((im, i) => { x.save(); x.beginPath(); x.rect(i * 180, 0, 180, 600); x.clip(); coverOn(x, im, i * 180 - 120, 0, 420, 600); x.restore(); });
-    x.fillStyle = 'rgba(0,0,0,0.18)'; x.fillRect(0, 0, 900, 600);
-    x.beginPath(); x.arc(450, 300, 165, 0, Math.PI * 2); x.fillStyle = '#0b8a43'; x.fill(); x.lineWidth = 26; x.strokeStyle = '#ffd23f'; x.stroke();
-    star(x, 450, 312, 112); x.fillStyle = '#ffd23f'; x.fill(); x.lineWidth = 10; x.strokeStyle = '#7a5a00'; x.stroke();
-    VFLAG.LU = c; VURL.LU = c.toDataURL('image/png'); }
+  const L = await Promise.all(['in', 'id', 'eu'].map((c) => loadImg(fsvg(c))));
+  const [inn, idd, eu] = L;
   // India + Indonesia: diagonal split + emblem
   { const c = document.createElement('canvas'); c.width = 900; c.height = 600; const x = c.getContext('2d')!;
     x.save(); x.beginPath(); x.moveTo(0, 0); x.lineTo(900, 0); x.lineTo(0, 600); x.closePath(); x.clip(); coverOn(x, inn, 0, 0, 900, 600); x.restore();
@@ -62,7 +61,7 @@ const eOut = (u: number) => 1 - Math.pow(1 - u, 3);
 const back = (u: number) => { const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
 const hash = (i: number) => { let x = (i * 2654435761) | 0; x = Math.imul(x ^ (x >>> 15), 0x2c1b3c6d); x = Math.imul(x ^ (x >>> 12), 0x297a2d39); return ((x ^ (x >>> 15)) >>> 0) / 4294967296; };
 const CT: any[] = D.countries; const NC = CT.length;
-const VCOL: Record<string, string> = {EU: '#1f3c9c', LU: '#0b8a43', II: '#ff8f1f'};
+const VCOL: Record<string, string> = {EU: '#1f3c9c', II: '#ff8f1f'};
 const COL = CT.map((c) => VCOL[c.c] || MAINCOL[c.k] || '#888');
 const FLAG = (c: number): any => VFLAG[CT[c].c] || flagK(CT[c].k);
 const POLYS: number[][][] = D.polys; const NCELL = POLYS.length;
@@ -78,6 +77,14 @@ const trackAt = (c: number, t: number): number[] | null => {
     const k = Math.min(n - 1, Math.floor(u)), k2 = Math.min(n - 1, k + 1), f = clamp(u - k); const o: number[] = [];
     for (let q = 0; q < 7; q++) o.push(a[k * 7 + q] + (a[k2 * 7 + q] - a[k * 7 + q]) * f); return o; }
   return null;
+};
+const FADE = 0.55;
+const LASTBOX: Record<number, number[]> = {};
+// smoothed flag box from the track (centred moving average computed in build5.py); remembered after a country disappears
+const flagBox = (c: number, t: number, live: number[] | null): number[] | null => {
+  const tr = trackAt(c, t); if (tr) { const b = [tr[3], tr[4], tr[5], tr[6]]; LASTBOX[c] = b; return b; }
+  if (live && live[2] > live[0]) { const cx = (live[0] + live[2]) / 2, cy = (live[1] + live[3]) / 2, hw = Math.max(28, (live[2] - live[0]) / 2), hh = Math.max(19, (live[3] - live[1]) / 2); return [cx - hw, cy - hh, cx + hw, cy + hh]; }
+  return LASTBOX[c] || null;
 };
 const CBX = POLYS.map((pl) => [Math.min(...pl.map((p) => p[0])), Math.min(...pl.map((p) => p[1])), Math.max(...pl.map((p) => p[0])), Math.max(...pl.map((p) => p[1]))]);
 const mkPath = (pts: number[][], close = true) => { const p = new Path2D(); pts.forEach(([x, y], i) => (i ? p.lineTo(x + OX, y + OY) : p.moveTo(x + OX, y + OY))); if (close) p.closePath(); return p; };
@@ -101,7 +108,8 @@ const camAt = (t: number) => {
     st = {x: st.x + (x - st.x) * u, y: st.y + (y - st.y) * u, s: Math.exp(Math.log(st.s) + (Math.log(s) - Math.log(st.s)) * u)};
   }
   // gentle drift so a held shot is never frozen
-  const s = st.s * (1 + 0.012 * Math.sin(t * 0.35)); let cx = st.x + 6 * Math.sin(t * 0.21), cy = st.y + 4 * Math.cos(t * 0.17);
+  const dk = clamp((t - IN.settle) / 3); // slow breathing camera: a held shot is never frozen
+  const s = st.s * (1 + dk * (0.02 * Math.sin(t * 0.31) + 0.008 * Math.sin(t * 0.83))); let cx = st.x + dk * 10 * Math.sin(t * 0.19), cy = st.y + dk * 6 * Math.cos(t * 0.15);
   if (s > 1.02) {
     const hw = W / 2 / s, hh = H / 2 / s;
     cx = clamp(cx, OX - 110 + hw, OX + MW + 110 - hw); cy = clamp(cy, OY - 70 + hh, OY + MH + 70 - hh);
@@ -115,9 +123,11 @@ const toScr = (cam: any, x: number, y: number) => [(x - cam.cx) * cam.s + W / 2,
 let CELLP: Path2D[] | null = null;
 const cellP = () => { if (!CELLP) CELLP = POLYS.map((pl) => mkPath(pl)); return CELLP; };
 const WG: number[] = D.w;
+const DEL: Record<string, number> = {}; for (const [c, q, d] of (D.tdl as number[][])) DEL[c + '_' + q] = d;
+const ETL: number[][] = TL.map((tl, i) => tl.map((e, q) => { let te = e[0] + (DEL[i + '_' + q] || 0); if (q + 1 < tl.length) te = Math.min(te, tl[q + 1][0] - 0.01); return te; }));
 const ownerAt = (t: number) => {
   const own = new Int16Array(NCELL).fill(-1); const since = new Float32Array(NCELL); const prev = new Int16Array(NCELL).fill(-1);
-  for (let i = 0; i < NCELL; i++) { const tl = TL[i]; for (let q = 0; q < tl.length; q++) { if (tl[q][0] <= t) { prev[i] = own[i]; own[i] = tl[q][1]; since[i] = tl[q][0]; } else break; } }
+  for (let i = 0; i < NCELL; i++) { const tl = TL[i], et = ETL[i]; for (let q = 0; q < tl.length; q++) { if (et[q] <= t) { prev[i] = own[i]; own[i] = tl[q][1]; since[i] = et[q]; } else break; } }
   return {own, since, prev};
 };
 const shareOf = (own: Int16Array) => { const s = new Float64Array(NC); let tot = 0; for (let i = 0; i < NCELL; i++) if (own[i] >= 0) { s[own[i]] += WG[i]; tot += WG[i]; } return {s, tot}; };
@@ -221,7 +231,7 @@ const renderGlobe = (ctx: CanvasRenderingContext2D, cx: number, cy: number, rx: 
 // countryball-style face for the Moon
 const drawMoonFace = (ctx: CanvasRenderingContext2D, cx: number, cy: number, R: number, t: number, a: number) => {
   if (a <= 0) return;
-  const scared = clamp((t - IN.launch) / 0.6); const look = scared > 0 ? -0.35 + 0.15 * Math.sin(t * 9) : 0.25 * Math.sin(t * 1.4);
+  const scared = ease(clamp((t - IN.launch - 0.4) / 1.4)); const look = -0.35 * scared + 0.18 * Math.sin(t * 0.9) * (1 - scared) + 0.06 * Math.sin(t * 2.1) * scared;
   ctx.save(); ctx.globalAlpha = a;
   const blink = (t % 3.1) < 0.1 && scared < 0.5 ? 0.12 : 1;
   for (const s of [-1, 1]) {
@@ -236,7 +246,7 @@ const drawMoonFace = (ctx: CanvasRenderingContext2D, cx: number, cy: number, R: 
   }
   // mouth: grin -> small worried "o"
   ctx.lineWidth = R * 0.03; ctx.strokeStyle = '#141414'; ctx.lineCap = 'round';
-  if (scared < 0.5) { ctx.beginPath(); ctx.arc(cx, cy + R * 0.2, R * 0.16, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); }
+  if (scared < 0.5) { ctx.beginPath(); ctx.arc(cx, cy + R * 0.2, R * 0.16 * (1 - scared), 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); }
   else { ctx.beginPath(); ctx.ellipse(cx, cy + R * 0.3, R * 0.07, R * 0.09, 0, 0, Math.PI * 2); ctx.fillStyle = '#5a2020'; ctx.fill(); ctx.stroke();
     const sw = (t * 0.8) % 1; ctx.globalAlpha = a * (1 - sw); ctx.beginPath(); const sx = cx + R * 0.58, sy = cy - R * 0.3 + sw * R * 0.25; ctx.moveTo(sx, sy - R * 0.08); ctx.quadraticCurveTo(sx + R * 0.06, sy + R * 0.02, sx, sy + R * 0.05); ctx.quadraticCurveTo(sx - R * 0.06, sy + R * 0.02, sx, sy - R * 0.08); ctx.fillStyle = '#8fd3ff'; ctx.fill(); ctx.lineWidth = R * 0.012; ctx.stroke(); }
   // blush
@@ -352,50 +362,74 @@ const drawBuilding = (ctx: CanvasRenderingContext2D, X: number, Y: number, S: nu
   ctx.restore();
 };
 const BLD: number[][] = D.bld; const STRK: number[][] = D.strk;
+const WALLS: number[][] = D.walls; const TROOP: number[][] = D.troop;
+const WUP = (D.wunits as number[][][]).map((pls) => { let len = 0, mx = 0, my = 0, n = 0; const p = typeof Path2D !== 'undefined' ? new Path2D() : (null as any);
+  for (const pl of pls) { for (let q = 0; q + 1 < pl.length; q += 2) { if (p) (q ? p.lineTo(pl[q] + OX, pl[q + 1] + OY) : p.moveTo(pl[q] + OX, pl[q + 1] + OY)); mx += pl[q]; my += pl[q + 1]; n++; if (q + 3 < pl.length) len += Math.hypot(pl[q + 2] - pl[q], pl[q + 3] - pl[q + 1]); } }
+  return {p, pls, len: len || 1, mx: mx / (n || 1), my: my / (n || 1)}; });
 const explosion = (ctx: CanvasRenderingContext2D, X: number, Y: number, u: number, R: number) => {
   if (u < 0 || u > 1) return;
   const r = R * (0.3 + 0.9 * eOut(u)); ctx.globalAlpha = 1 - u;
   const g = ctx.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, '#fffbe0'); g.addColorStop(0.35, '#ffb21e'); g.addColorStop(0.7, 'rgba(230,70,20,0.85)'); g.addColorStop(1, 'rgba(120,30,10,0)');
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X, Y, r, 0, Math.PI * 2); ctx.fill();
   if (u > 0.25) { ctx.globalAlpha = 0.5 * (1 - u); ctx.fillStyle = '#4a4a52'; ctx.beginPath(); ctx.arc(X + r * 0.2, Y - r * 0.5 * u, r * 0.55, 0, Math.PI * 2); ctx.fill(); }
+  // shockwave ring + debris
+  ctx.globalAlpha = 0.7 * (1 - u); ctx.strokeStyle = '#fff2c4'; ctx.lineWidth = Math.max(1, R * 0.08 * (1 - u)); ctx.beginPath(); ctx.arc(X, Y, R * (0.4 + 1.3 * eOut(u)), 0, Math.PI * 2); ctx.stroke();
+  ctx.globalAlpha = 1 - u; ctx.fillStyle = '#3b3530';
+  for (let k = 0; k < 6; k++) { const a = k * 1.047 + X * 0.01; const d = R * 1.1 * eOut(u); ctx.beginPath(); ctx.arc(X + Math.cos(a) * d, Y + Math.sin(a) * d * 0.7 - R * 0.6 * u * (1 - u) * 4, Math.max(1, R * 0.07), 0, Math.PI * 2); ctx.fill(); }
   ctx.globalAlpha = 1;
 };
 
 // ---------- main draw ----------
 const drawAll = (ctx: CanvasRenderingContext2D, t: number) => {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  const inMap = t >= IN.flat;
-  const cam = camAt(t);
-  const zU = ease(clamp((t - IN.zoom) / (IN.flat - IN.zoom)));
-  drawSpace(ctx, t, inMap ? (cam.cx - 960) * 0.25 : t * 6, inMap ? (cam.cy - 540) * 0.25 : 0, inMap ? 1 : 1 + 0.5 * zU);
-  if (t >= IN.up && t < IN.flat + 0.45) {
-    const rise = eOut(clamp((t - IN.up) / 1.5));
-    const R0 = 330; const cx0 = 960, cy0 = 560 + (1 - rise) * 900;
-    const zr = ease(clamp((t - IN.zoom) / 0.8)); const k = ease(clamp((t - IN.zoom - 0.35) / (IN.flat - IN.zoom - 0.35)));
-    const ry = R0 + (MH / 2 - R0) * zr, rx = ry + (MW / 2 - ry) * k;
-    const cx = cx0 + (OX + MW / 2 - cx0) * zr, cy = cy0 + (OY + MH / 2 - cy0) * zr;
-    const lon0 = -0.7 * (1 - ease(clamp((t - IN.up) / (IN.zoom + 0.4 - IN.up))));
-    ctx.save(); const hg = ctx.createRadialGradient(cx, cy, ry * 0.95, cx, cy, ry * 1.3); hg.addColorStop(0, `rgba(200,215,255,${0.3 * (1 - k)})`); hg.addColorStop(1, 'rgba(190,205,255,0)');
-    ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(cx, cy, rx * 1.3, ry * 1.3, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-    renderGlobe(ctx, cx, cy, rx, ry, k, lon0, 1 - k);
-    if (k < 0.05) { ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, ry, 0, Math.PI * 2); ctx.lineWidth = 7; ctx.strokeStyle = '#2a2f3d'; ctx.globalAlpha = 1 - k * 20; ctx.stroke(); ctx.restore(); }
-    drawMoonFace(ctx, cx, cy, ry, t, (1 - clamp((t - IN.zoom) / 0.45)) * clamp((t - IN.up - 0.4) / 0.4));
-    if (t >= IN.launch && t < IN.zoom + 0.4) {
-      for (let r = 0; r < 10; r++) {
-        const t0 = IN.launch + r * 0.24, u2 = clamp((t - t0) / 1.6); if (u2 <= 0 || u2 >= 1) continue;
-        const c = [0, 1, 2, 3, 4, 17, 18, 22, 5, 11][r]; const a = (r / 10) * Math.PI * 1.3 - 0.9;
-        const ex = cx + Math.cos(a) * ry * 0.85, ey = cy + Math.sin(a) * ry * 0.75;
-        const sx = EARTH_SCR[0], sy = EARTH_SCR[1]; const kk = eOut(u2);
-        const qx = (sx + ex) / 2 - 120, qy = Math.min(sy, ey) - 200;
-        const bx = (1 - kk) * (1 - kk) * sx + 2 * (1 - kk) * kk * qx + kk * kk * ex, by = (1 - kk) * (1 - kk) * sy + 2 * (1 - kk) * kk * qy + kk * kk * ey;
-        const dx = 2 * (1 - kk) * (qx - sx) + 2 * kk * (ex - qx), dy = 2 * (1 - kk) * (qy - sy) + 2 * kk * (ey - qy);
-        drawRocket(ctx, bx, by, Math.atan2(dy, dx) + Math.PI / 2, 1.1, c, 1, t);
-      }
+  // V5 intro: slow rise, gentle push-in, few rockets, then ONE continuous morph: the globe grows to the map's height
+  // and the flat map is revealed from the globe outwards (crossfade), everything zooming the same way. No squash, no pop.
+  const ZD = IN.flat - IN.zoom;                       // 2.6 s
+  const zU = ease(clamp((t - IN.zoom) / 1.3));        // globe growth
+  const rev = ease(clamp((t - IN.zoom - 1.0) / 1.4)); // map reveal (starts once the globe has grown)
+  const sett = ease(clamp((t - IN.zoom - 1.0) / (IN.settle - IN.zoom - 1.0)));
+  const zMap = 1.07 - 0.07 * sett;                     // shared slow settle zoom
+  const inMap = t >= IN.zoom + 1.0;
+  const cam0 = camAt(t);
+  const cam = t < IN.settle + 0.05 ? {cx: OX + MW / 2, cy: OY + MH / 2, s: zMap} : cam0;
+  drawSpace(ctx, t, inMap ? (cam.cx - 960) * 0.25 + t * 2 : t * 3, inMap ? (cam.cy - 540) * 0.25 : t * 0.6, t < IN.zoom ? 1 + 0.05 * clamp(t / IN.zoom) : 1.05);
+  let GL: number[] | null = null;
+  if (t < IN.flat + 0.1) {
+    const rise = ease(clamp((t - IN.up) / 3.4));
+    const push = 1 + 0.08 * ease(clamp((t - 1.0) / Math.max(1, IN.zoom - 1.0)));
+    const R0 = 330 * push; const cx0 = 960, cy0 = 560 + (1 - rise) * 760;
+    const Rt = (MH / 2) * zMap;
+    const ry = R0 + (Rt - R0) * zU; const rx = ry;
+    const cx = cx0, cy = cy0 + (540 - cy0) * zU;
+    const lon0 = -0.4 * (1 - ease(clamp(t / IN.zoom)));
+    const ga = 1 - ease(clamp((t - IN.zoom - 1.6) / 0.8));
+    if (inMap) GL = [cx, cy, rx, ry, lon0];
+    if (!inMap) { ctx.save(); ctx.globalAlpha = ga;
+    const hg = ctx.createRadialGradient(cx, cy, ry * 0.95, cx, cy, ry * 1.3); hg.addColorStop(0, `rgba(200,215,255,${0.3 * (1 - zU)})`); hg.addColorStop(1, 'rgba(190,205,255,0)');
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(cx, cy, rx * 1.3, ry * 1.3, 0, 0, Math.PI * 2); ctx.fill();
+    renderGlobe(ctx, cx, cy, rx, ry, 0, lon0, 1 - zU);
+    ctx.beginPath(); ctx.arc(cx, cy, ry, 0, Math.PI * 2); ctx.lineWidth = 7; ctx.strokeStyle = '#2a2f3d'; ctx.globalAlpha = ga * (1 - zU); ctx.stroke();
+    ctx.restore(); }
+    drawMoonFace(ctx, cx, cy, ry, t, (1 - clamp((t - IN.zoom) / 0.6)) * clamp((t - IN.up - 1.2) / 1.0));
+    // a few rockets, launched one by one, slow arcs
+    for (let r = 0; r < 6; r++) {
+      const t0 = IN.launch + r * 0.55, u2 = clamp((t - t0) / 2.5); if (u2 <= 0 || u2 >= 1) continue;
+      const c = [0, 1, 2, 3, 4, 17][r]; const a = (r / 6) * Math.PI * 1.2 - 0.85;
+      const ex = cx + Math.cos(a) * ry * 0.8, ey = cy + Math.sin(a) * ry * 0.7;
+      const sx = EARTH_SCR[0], sy = EARTH_SCR[1]; const kk = ease(u2);
+      const qx = (sx + ex) / 2 - 120, qy = Math.min(sy, ey) - 200;
+      const bx = (1 - kk) * (1 - kk) * sx + 2 * (1 - kk) * kk * qx + kk * kk * ex, by = (1 - kk) * (1 - kk) * sy + 2 * (1 - kk) * kk * qy + kk * kk * ey;
+      const dx = 2 * (1 - kk) * (qx - sx) + 2 * kk * (ex - qx), dy = 2 * (1 - kk) * (qy - sy) + 2 * kk * (ey - qy);
+      ctx.save(); ctx.globalAlpha = clamp(u2 * 6) * clamp((1 - u2) * 8); drawRocket(ctx, bx, by, Math.atan2(dy, dx) + Math.PI / 2, 0.95, c, 1, t); ctx.restore();
     }
   }
-  if (t >= IN.up + 0.6 && t < IN.zoom + 0.6) drawEarthIcon(ctx, t, clamp((t - IN.up - 0.6) / 0.5) * (1 - clamp((t - IN.zoom) / 0.5)));
+  if (t >= IN.launch - 1.2 && t < IN.zoom + 0.8) drawEarthIcon(ctx, t, clamp((t - IN.launch + 1.2) / 0.8) * (1 - clamp((t - IN.zoom) / 0.6)));
   if (!inMap) return;
-  const mapA = clamp((t - IN.flat) / 0.4);
+  const mapA = 1;
+  if (rev < 1) { // reveal the flat map from the globe outwards
+    ctx.save(); const k = rev; const ery = (MH / 2) * zMap * (1 + 0.65 * k), erx = (MH / 2) * zMap * (1 + (MW / MH * 1.45 - 1) * k);
+    ctx.beginPath(); ctx.ellipse(960, 540, erx, ery, 0, 0, Math.PI * 2); ctx.clip();
+  }
   // ---------------- moon map ----------------
   ctx.save(); ctx.globalAlpha = mapA; ctx.setTransform(cam.s, 0, 0, cam.s, W / 2 - cam.cx * cam.s, H / 2 - cam.cy * cam.s);
   ctx.save(); ctx.shadowColor = 'rgba(190,205,255,0.5)'; ctx.shadowBlur = 40 * cam.s; ctx.fillStyle = '#c9c3b4'; ctx.fill(DOM); ctx.restore();
@@ -407,15 +441,27 @@ const drawAll = (ctx: CanvasRenderingContext2D, t: number) => {
   for (let i = 0; i < NCELL; i++) { const o = own[i]; if (o < 0) continue; if (!paths[o]) paths[o] = new Path2D(); paths[o]!.addPath(CP[i]); if (t - since[i] < 0.3) { fresh.addPath(CP[i]); nf++; }
     const b = BB[o], cb = CBX[i]; if (cb[0] < b[0]) b[0] = cb[0]; if (cb[1] < b[1]) b[1] = cb[1]; if (cb[2] > b[2]) b[2] = cb[2]; if (cb[3] > b[3]) b[3] = cb[3]; }
   for (let c = 0; c < NC; c++) {
-    const P = paths[c]; if (!P) continue; const tr = trackAt(c, t); const fb = tr ? [Math.min(tr[3], BB[c][0]), Math.min(tr[4], BB[c][1]), Math.max(tr[5], BB[c][2]), Math.max(tr[6], BB[c][3])] : BB[c]; const fl = FLAG(c);
-    ctx.save(); ctx.clip(P); ctx.fillStyle = COL[c]; ctx.fillRect(fb[0] + OX - 2, fb[1] + OY - 2, fb[2] - fb[0] + 4, fb[3] - fb[1] + 4);
+    const P = paths[c]; if (!P) continue; const fb = flagBox(c, t, BB[c]); const fl = FLAG(c);
+    ctx.save(); ctx.clip(P); ctx.fillStyle = COL[c]; ctx.fillRect(BB[c][0] + OX - 2, BB[c][1] + OY - 2, BB[c][2] - BB[c][0] + 4, BB[c][3] - BB[c][1] + 4);
     if (fl) { ctx.globalAlpha = 0.95 * mapA; drawFit(ctx, fl, fb[0] + OX - 1, fb[1] + OY - 1, fb[2] - fb[0] + 2, fb[3] - fb[1] + 2); }
     if (MAPIMG) { ctx.globalAlpha = 0.2 * mapA; ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(MAPIMG, OX, OY, MW, MH); }
     ctx.restore();
     // cover hairline gaps between the country's own cells
     ctx.save(); ctx.lineWidth = 0.6; ctx.strokeStyle = 'rgba(0,0,0,0)'; ctx.restore();
   }
-  if (nf) { ctx.fillStyle = 'rgba(255,255,255,0.42)'; ctx.fill(fresh); }
+  // progressive conquest: each newly taken cell fades from the old owner's flag to the new one
+  { const fp: (Path2D | null)[] = new Array(NC).fill(null); const fa: number[] = new Array(NC).fill(0);
+    for (let i = 0; i < NCELL; i++) { const age = t - since[i]; if (own[i] < 0 || prev[i] < 0 || age >= FADE) continue; const p = prev[i]; if (!fp[p]) fp[p] = new Path2D(); fp[p]!.addPath(CP[i]); fa[p] = Math.max(fa[p], 1 - age / FADE); }
+    for (let p = 0; p < NC; p++) { if (!fp[p]) continue;
+      for (const [lo, hi] of [[0.66, 1.01], [0.33, 0.66], [0, 0.33]]) {
+        const sub = new Path2D(); let any = false;
+        for (let i = 0; i < NCELL; i++) { if (prev[i] !== p || own[i] < 0) continue; const age = t - since[i]; if (age >= FADE) continue; const a = 1 - age / FADE; if (a >= lo && a < hi) { sub.addPath(CP[i]); any = true; } }
+        if (!any) continue; const fb = flagBox(p, t, null); const fl = FLAG(p);
+        ctx.save(); ctx.clip(sub); ctx.globalAlpha = (lo + hi) / 2 * mapA; ctx.fillStyle = COL[p]; ctx.fillRect(OX - 50, OY - 50, MW + 100, MH + 100);
+        if (fl && fb) drawFit(ctx, fl, fb[0] + OX, fb[1] + OY, fb[2] - fb[0], fb[3] - fb[1]);
+        ctx.restore();
+      } } }
+  if (nf) { ctx.globalAlpha = 0.25; ctx.fillStyle = '#fff'; ctx.fill(fresh); ctx.globalAlpha = 1; }
   // borders: thick dark line between countries, thinner one toward free land; the coast stays navy
   const bp = new Path2D();
   for (const e of EDGES) { const a = own[e[0]], b = own[e[1]]; if (a === b) continue;
@@ -427,6 +473,35 @@ const drawAll = (ctx: CanvasRenderingContext2D, t: number) => {
   ctx.lineWidth = 3.2 / cam.s; ctx.strokeStyle = 'rgba(240,244,255,0.85)'; ctx.stroke(DOM);
   ctx.lineWidth = 6.2 / cam.s; ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.stroke(bp);
   ctx.lineWidth = 4.2 / cam.s; ctx.strokeStyle = '#0d0d14'; ctx.stroke(bp);
+  // ---------- V5: border walls (built segment by segment, blown up in attacks) ----------
+  { const full = new Path2D(); let nfull = 0; const ww = Math.max(6.0 / cam.s, 3.4);
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const w of WALLS) {
+      const [tb, tx, u, side, war, h] = w; if (t < tb || t > tx + 0.8) continue;
+      const P = WUP[u];
+      if (t < tx) {
+        const g = clamp((t - tb) / 0.45);
+        if (g >= 1) { full.addPath(P.p); nfull++; continue; }
+        // partial wall + builder dust at the head
+        const L = P.len * g; let acc = 0; const pp = new Path2D(); let hx = 0, hy = 0;
+        for (const pl of P.pls) { for (let q = 0; q + 3 < pl.length; q += 2) { const dx = pl[q + 2] - pl[q], dy = pl[q + 3] - pl[q + 1]; const sl = Math.hypot(dx, dy); if (acc >= L) break; const f = Math.min(1, (L - acc) / (sl || 1)); pp.moveTo(pl[q] + OX, pl[q + 1] + OY); hx = pl[q] + OX + dx * f; hy = pl[q + 1] + OY + dy * f; pp.lineTo(hx, hy); acc += sl; } }
+        ctx.lineWidth = ww + 2.4 / cam.s; ctx.strokeStyle = '#22232b'; ctx.stroke(pp); ctx.lineWidth = ww; ctx.strokeStyle = '#a7adb6'; ctx.stroke(pp);
+        ctx.globalAlpha = 0.6 * (1 - g); ctx.fillStyle = '#e8e2d2'; ctx.beginPath(); ctx.arc(hx, hy, (3 + 5 * g) / Math.sqrt(cam.s) * 1.6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = COL[side]; ctx.globalAlpha = 1; ctx.fillRect(hx - 1.6 / cam.s * 2, hy - 1.6 / cam.s * 2, 6.4 / cam.s, 6.4 / cam.s);
+        continue;
+      }
+      // destroyed: broken pieces fly apart, fade out
+      const u2 = (t - tx) / 0.8; ctx.globalAlpha = 1 - u2;
+      ctx.setLineDash([2.2, 3.2]); ctx.lineDashOffset = u2 * 6; ctx.lineWidth = ww; ctx.strokeStyle = war ? '#5b5f66' : '#a7adb6'; ctx.stroke(P.p); ctx.setLineDash([]);
+      if (war && h % 3 === 0) { ctx.globalAlpha = 1; explosion(ctx, P.mx + OX, P.my + OY, u2, 16 / Math.sqrt(cam.s)); }
+      ctx.globalAlpha = 1;
+    }
+    if (nfull) {
+      ctx.lineWidth = ww + 2.4 / cam.s; ctx.strokeStyle = '#22232b'; ctx.stroke(full);
+      ctx.lineWidth = ww; ctx.strokeStyle = '#a7adb6'; ctx.stroke(full);
+      ctx.setLineDash([ww * 0.5, ww * 0.5]); ctx.lineWidth = ww * 0.45; ctx.strokeStyle = '#e4e7ec'; ctx.stroke(full); ctx.setLineDash([]);
+    }
+    ctx.restore(); }
   if (rankCard && paths[rankCard.c]) {
     const u = clamp((t - rankCard.t0) / 0.35) * (1 - clamp((t - rankCard.t1 + 0.3) / 0.3));
     const m = new Path2D(); m.rect(OX - 80, OY - 80, MW + 160, MH + 160); m.addPath(paths[rankCard.c]!);
@@ -461,9 +536,19 @@ const drawAll = (ctx: CanvasRenderingContext2D, t: number) => {
     const [X, Y] = toScr(cam, CEN[cell][0] + OX, CEN[cell][1] + OY); if (X < -60 || X > W + 60 || Y < -80 || Y > H + 60) continue;
     vis.push([Y, X, k]);
   }
+  // watchtowers on the walls
+  for (let k = 0; k < WALLS.length; k++) { const [tb, tx, u, side, war, h] = WALLS[k]; if (h % 5 !== 0 || t < tb + 0.2 || t > tx + 0.9) continue;
+    const P = WUP[u]; const [X, Y] = toScr(cam, P.mx + OX, P.my + OY); if (X < -60 || X > W + 60 || Y < -80 || Y > H + 60) continue; vis.push([Y, X, -(k + 1)]); }
   vis.sort((a, b) => a[0] - b[0]);
   ctx.save(); ctx.globalAlpha = 1;
   for (const [Y, X, k] of vis) {
+    if (k < 0) { const [tb, tx, u, side, war] = WALLS[-k - 1]; const ts = bs * 0.62;
+      if (t >= tx) { if (war) explosion(ctx, X, Y - ts, (t - tx) / 0.9, ts * 2.2); continue; }
+      const g = clamp((t - tb - 0.2) / 0.7); ctx.save(); ctx.translate(X, Y); ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(1, ts * 0.07); ctx.strokeStyle = '#1b1b22';
+      const hh = ts * 1.5 * eOut(g); isoBox(ctx, 0, 0, ts * 0.8, ts * 0.8, hh, '#c9ced6', '#8d939e', '#a9aeb7');
+      isoBox(ctx, 0, -hh, ts * 1.05, ts * 1.05, ts * 0.22 * g, shade(COL[side], 0.2), shade(COL[side], -0.3), COL[side]);
+      if (g > 0.6) { ctx.beginPath(); ctx.moveTo(0, -hh - ts * 0.3); ctx.lineTo(0, -hh - ts * 1.0); ctx.stroke(); const fl = FLAG(side); if (fl) { const wv = Math.sin(t * 3 + tb) * 0.06; ctx.save(); ctx.transform(1, wv, 0, 1, 0, 0); drawCover(ctx, fl, 0, -hh - ts * 1.0, ts * 0.6, ts * 0.38); ctx.restore(); } }
+      ctx.restore(); continue; }
     const [b0, b1, cell, ty] = BLD[k]; const o = own[cell];
     if (b1 >= 0 && t >= b1) { const u = (t - b1) / 0.9; explosion(ctx, X, Y - bs * 0.3, u, bs * 1.6); ctx.globalAlpha = 0.7 * (1 - u); ctx.fillStyle = '#3b3b42'; ctx.beginPath(); ctx.ellipse(X, Y, bs * 0.5, bs * 0.22, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; continue; }
     const grow = clamp((t - b0) / 0.9);
@@ -489,6 +574,34 @@ const drawAll = (ctx: CanvasRenderingContext2D, t: number) => {
       ctx.restore();
     } else explosion(ctx, B0, B1, (t - s1) / 0.7, clamp(26 * cam.s, 22, 60));
   }
+  // ---------- V5: troops / drones crossing the border on every capture ----------
+  { const us = clamp(Math.sqrt(cam.s) * 0.9, 0.75, 1.5);
+    for (const q of TROOP) {
+      const [ta, sx, sy, dx, dy, a, ty] = q; if (t < ta - 0.95 || t > ta + 0.45) continue;
+      const [A0, A1] = toScr(cam, sx + OX, sy + OY), [B0, B1] = toScr(cam, dx + OX, dy + OY);
+      if (Math.max(A0, B0) < -40 || Math.min(A0, B0) > W + 40 || Math.max(A1, B1) < -40 || Math.min(A1, B1) > H + 40) continue;
+      if (t >= ta) { explosion(ctx, B0, B1, (t - ta) / 0.45, 14 * us); continue; }
+      const u = ease(clamp((t - ta + 0.95) / 0.95)); const x = A0 + (B0 - A0) * u, y = A1 + (B1 - A1) * u; const ang = Math.atan2(B1 - A1, B0 - A0);
+      ctx.save(); ctx.globalAlpha = clamp((t - ta + 0.95) / 0.15); ctx.translate(x, y); ctx.scale(us, us); ctx.lineWidth = 1.6; ctx.strokeStyle = '#111';
+      if (ty === 1) { // drone
+        const bob = Math.sin(t * 9 + sx) * 2; ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(0, 9, 9, 3, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.translate(0, -6 + bob); ctx.rotate(ang);
+        ctx.beginPath(); ctx.moveTo(-8, -8); ctx.lineTo(8, 8); ctx.moveTo(-8, 8); ctx.lineTo(8, -8); ctx.lineWidth = 2.4; ctx.stroke();
+        for (const [px, py] of [[-8, -8], [8, 8], [-8, 8], [8, -8]]) { ctx.beginPath(); ctx.ellipse(px, py, 5, 5 * Math.abs(Math.sin(t * 40 + px)), 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(220,220,230,0.7)'; ctx.fill(); }
+        ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, Math.PI * 2); ctx.fillStyle = COL[a]; ctx.fill(); ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.beginPath(); ctx.arc(1.5, 0, 1.4, 0, Math.PI * 2); ctx.fillStyle = '#ff3b30'; ctx.fill();
+      } else if (ty === 2) { // squad of soldiers
+        for (let k = 0; k < 3; k++) { const ox = -k * 7 * Math.cos(ang) + (k - 1) * 4 * Math.sin(ang), oy = -k * 7 * Math.sin(ang) - (k - 1) * 4 * Math.cos(ang); const st = Math.abs(Math.sin(t * 14 + k)) * 2;
+          ctx.fillStyle = COL[a]; ctx.beginPath(); ctx.ellipse(ox, oy - st, 3.2, 4.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#4b5320'; ctx.beginPath(); ctx.arc(ox, oy - 5 - st, 2.6, Math.PI, 0); ctx.fill(); ctx.stroke(); }
+      } else { // tank
+        ctx.rotate(ang); for (let k = 1; k < 4; k++) { ctx.globalAlpha = 0.25 * (1 - k / 4); ctx.fillStyle = '#d8d2c4'; ctx.beginPath(); ctx.arc(-10 - k * 5, 0, 3 + k, 0, Math.PI * 2); ctx.fill(); } ctx.globalAlpha = 1;
+        ctx.fillStyle = '#2d2d33'; ctx.fillRect(-10, -7.5, 20, 15); ctx.strokeRect(-10, -7.5, 20, 15);
+        ctx.fillStyle = COL[a]; ctx.fillRect(-8, -5.5, 16, 11); ctx.strokeRect(-8, -5.5, 16, 11);
+        ctx.fillStyle = '#333'; ctx.fillRect(2, -1.3, 11, 2.6); ctx.beginPath(); ctx.arc(0, 0, 4, 0, Math.PI * 2); ctx.fillStyle = shade(COL[a], -0.25); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    } }
   // ---------- faces + names (screen space, no overlaps) ----------
   const ncell = new Int32Array(NC); for (let i = 0; i < NCELL; i++) if (own[i] >= 0) ncell[own[i]]++;
   const crownCard = (D.cards as any[]).find((q) => q.k === 'rank' && q.pos === 1);
@@ -559,6 +672,9 @@ const drawAll = (ctx: CanvasRenderingContext2D, t: number) => {
     if (fl) { const wv = Math.sin(t * 3 + c) * 1.5; drawCover(ctx, fl, 1, -34 + wv * 0.3, 24, 15); ctx.lineWidth = 1.5; ctx.strokeRect(1, -34 + wv * 0.3, 24, 15); }
     ctx.restore();
   }
+  if (rev < 1) ctx.restore();
+  // the globe dissolves on top of the opaque map (same size, same centre): one continuous morph
+  if (GL && rev < 1) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1 - rev; renderGlobe(ctx, GL[0], GL[1], GL[2], GL[3], 0, GL[4], 0); ctx.restore(); }
 };
 const MapCanvas: React.FC<{t: number}> = ({t}) => { const ref = useRef<HTMLCanvasElement>(null); useLayoutEffect(() => { const c = ref.current; if (c) drawAll(c.getContext('2d')!, t); }); return <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />; };
 
@@ -574,7 +690,7 @@ const yearAt = (t: number) => { const K = D.yk as number[][]; if (t <= K[0][0]) 
 const FlagI: React.FC<{c: number; w: number; h: number; b?: number}> = ({c, w, h, b = 3}) => <Img src={flagSrc(CT[c].c)} style={{width: w, height: h, objectFit: 'cover', border: `${b}px solid #111`, borderRadius: 5, flexShrink: 0}} />;
 const Hud: React.FC<{t: number}> = ({t}) => {
   if (t < T0 - 0.3) return null;
-  const o = clamp((t - T0 + 0.3) / 0.5);
+  const o = ease(clamp((t - T0 + 0.3) / 1.0));
   const ph = (D.phases as any[]).filter((p) => t >= p[0] - 0.05).pop();
   const inFinal = t > D.tFull - 0.2;
   const {own} = ownerAt(t); const {s, tot} = shareOf(own);
@@ -608,11 +724,12 @@ const Hud: React.FC<{t: number}> = ({t}) => {
 const Cards: React.FC<{t: number}> = ({t}) => {
   const out: React.ReactNode[] = [];
   const card = (key: string, t0: number, t1: number, el: (u: number, o: number) => React.ReactNode) => { if (t < t0 || t >= t1) return; const u = back(clamp((t - t0) / 0.32)); const o = 1 - clamp((t - t1 + 0.25) / 0.25); out.push(<React.Fragment key={key}>{el(u, o)}</React.Fragment>); };
-  card('title', IN.up + 0.7, IN.launch, (u, o) => <div style={{position: 'absolute', top: 26, width: '100%', textAlign: 'center', opacity: o, transform: `scale(${u})`}}>
+  const soft = (key: string, t0: number, t1: number, el: (u: number, o: number) => React.ReactNode) => { if (t < t0 || t >= t1) return; const a = ease(clamp((t - t0) / 0.9)); const o = a * (1 - ease(clamp((t - t1 + 0.7) / 0.7))); out.push(<React.Fragment key={key}>{el(0.96 + 0.04 * a, o)}</React.Fragment>); };
+  soft('title', IN.up + 1.4, IN.zoom - 0.2, (u, o) => <div style={{position: 'absolute', top: 26, width: '100%', textAlign: 'center', opacity: o, transform: `scale(${u})`}}>
     <div style={{...F, fontSize: 88, color: '#fff', ...stroke('#111', 12), lineHeight: 1}}>WHO WOULD RULE</div><div style={{...F, fontSize: 112, color: '#ffd23f', ...stroke('#111', 14), lineHeight: 1.05}}>THE MOON?</div></div>);
-  card('km', IN.up + 2.2, IN.launch, (u, o) => <div style={{position: 'absolute', bottom: 40, left: '50%', opacity: o, transform: `translateX(-50%) scale(${u})`, padding: '12px 36px', ...box, textAlign: 'center'}}>
+  soft('km', IN.up + 3.6, IN.launch + 0.6, (u, o) => <div style={{position: 'absolute', bottom: 40, left: '50%', opacity: o, transform: `translateX(-50%) scale(${u})`, padding: '12px 36px', ...box, textAlign: 'center'}}>
     <div style={{...F, fontSize: 52, color: '#111'}}>🌕 37,930,000 km² OF EMPTY LAND</div></div>);
-  card('go', IN.launch, IN.zoom + 0.3, (u, o) => <div style={{position: 'absolute', top: 30, width: '100%', textAlign: 'center', opacity: o, transform: `scale(${u})`}}>
+  soft('go', IN.launch + 0.9, IN.zoom + 0.5, (u, o) => <div style={{position: 'absolute', bottom: 40, width: '100%', textAlign: 'center', opacity: o, transform: `scale(${u})`}}>
     <div style={{...F, fontSize: 92, color: '#fff', ...stroke('#111', 12)}}>🚀 30 COUNTRIES</div><div style={{...F, fontSize: 72, color: '#ffd23f', ...stroke('#111', 10)}}>ONLY ONE CAN RULE IT</div></div>);
   for (const c of D.cards as any[]) {
     if (c.k === 'mapintro') card('mi', c.t0, c.t1, (u, o) => <div style={{position: 'absolute', bottom: 40, left: '50%', opacity: o, transform: `translateX(-50%) scale(${u})`, padding: '12px 30px', ...box, ...F, fontSize: 38, color: '#111', whiteSpace: 'nowrap'}}>🚀 LAND FIRST → CLAIM THE LAND AROUND YOU</div>);
@@ -638,8 +755,23 @@ const Cards: React.FC<{t: number}> = ({t}) => {
       <FlagI c={c.a} w={72} h={48} /></div>);
     if (c.k === 'union') card('un' + c.t0, c.t0, c.t1 + 0.6, (u, o) => <div style={{position: 'absolute', top: 24, left: '50%', opacity: o, transform: `translateX(-50%) scale(${u})`, display: 'flex', alignItems: 'center', gap: 12, padding: '10px 22px', ...box, background: '#e3ecff'}}>
       {(c.m as number[]).map((q, i) => <div key={q} style={{transform: `scale(${back(clamp((t - c.t0 - i * 0.25) / 0.3))})`}}><FlagI c={q} w={60} h={40} /></div>)}
-      <div style={{...F, fontSize: 38, color: '#1f3c9c', whiteSpace: 'nowrap'}}>🤝 JOIN = {nameOf(c.a)}</div>
+      <div style={{...F, fontSize: 38, color: '#1f3c9c', whiteSpace: 'nowrap'}}>{CT[c.a].c === 'MX' ? '🤝 JOIN MEXICO' : `🤝 JOIN = ${nameOf(c.a)}`}</div>
       <div style={{transform: `scale(${back(clamp((t - c.t0 - 0.25 * (c.m as number[]).length - 0.2) / 0.35))})`}}><FlagI c={c.a} w={84} h={56} /></div></div>);
+    if (c.k === 'refuse') card('rf' + c.t0, c.t0, c.t1, (u, o) => <div style={{position: 'absolute', top: 24, left: '50%', opacity: o, transform: `translateX(-50%) scale(${u})`, display: 'flex', alignItems: 'center', gap: 14, padding: '10px 24px', ...box, background: '#ffe3e0'}}>
+      <FlagI c={c.a} w={72} h={48} />
+      <div style={{...F, fontSize: 40, color: '#c62828', whiteSpace: 'nowrap'}}>🚫 BRAZIL ✕ ARGENTINA: NO UNION</div>
+      <FlagI c={c.d} w={72} h={48} /></div>);
+    if (c.k === 'three') card('th' + c.t0, c.t0, c.t1, (u, o) => <div style={{position: 'absolute', top: 24, left: '50%', opacity: o, transform: `translateX(-50%) scale(${u})`, padding: '10px 26px 14px', ...box, textAlign: 'center'}}>
+      <div style={{...F, fontSize: 40, color: '#111', whiteSpace: 'nowrap'}}>3 LATIN POWERS</div>
+      <div style={{display: 'flex', gap: 22, justifyContent: 'center', marginTop: 6}}>{(c.m as number[]).map((q, i) => <div key={q} style={{transform: `scale(${back(clamp((t - c.t0 - 0.2 - i * 0.3) / 0.35))})`, textAlign: 'center'}}><FlagI c={q} w={84} h={56} /><div style={{...F, fontSize: 24, color: '#111'}}>{CT[q].n.toUpperCase()}</div></div>)}</div></div>);
+    if (c.k === 'pact') card('pa' + c.t0, c.t0, c.t1, (u, o) => <div style={{position: 'absolute', top: 24, left: '50%', opacity: o, transform: `translateX(-50%) scale(${u})`, display: 'flex', alignItems: 'center', gap: 12, padding: '10px 24px', ...box, background: '#e3f5e1'}}>
+      {(c.m as number[]).map((q) => <FlagI key={q} c={q} w={66} h={44} />)}
+      <div style={{...F, fontSize: 38, color: '#1b7a2a', whiteSpace: 'nowrap'}}>🤝 TEAM UP AGAINST</div>
+      <FlagI c={c.d} w={66} h={44} /></div>);
+    if (c.k === 'war2') card('w2' + c.t0, c.t0, c.t1, (u, o) => <div style={{position: 'absolute', top: 24, left: '50%', opacity: o, transform: `translateX(-50%) scale(${u})`, display: 'flex', alignItems: 'center', gap: 12, padding: '10px 24px', ...box, background: '#ffe3e0'}}>
+      <FlagI c={c.a} w={66} h={44} /><FlagI c={c.b} w={66} h={44} />
+      <div style={{...F, fontSize: 40, color: '#c62828', whiteSpace: 'nowrap'}}>⚔️ BRAZIL + MEXICO ATTACK ARGENTINA</div>
+      <FlagI c={c.d} w={66} h={44} /></div>);
     if (c.k === 'ww') card('ww', c.t0, c.t1, (u, o) => <div style={{position: 'absolute', top: 400, width: '100%', textAlign: 'center', opacity: o, transform: `scale(${u})`}}>
       <div style={{...F, fontSize: 120, color: '#e53935', ...stroke('#111', 14)}}>MOON WORLD WAR</div>
       <div style={{...F, fontSize: 56, color: '#fff', ...stroke('#111', 8)}}>THE BATTLE FOR CHINA</div></div>);
@@ -674,5 +806,5 @@ const Cards: React.FC<{t: number}> = ({t}) => {
   return <AbsoluteFill>{out}</AbsoluteFill>;
 };
 
-export const Moon4: React.FC<{clean?: boolean}> = ({clean}) => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps; return (<AbsoluteFill style={{background: '#060915'}}><MapCanvas t={t} />{!clean && <Hud t={t} />}{!clean && <Cards t={t} />}</AbsoluteFill>); };
-export const moon4Frames = (fps: number) => Math.round(D.dur * fps);
+export const Moon5: React.FC<{clean?: boolean}> = ({clean}) => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps; return (<AbsoluteFill style={{background: '#060915'}}><MapCanvas t={t} />{!clean && <Hud t={t} />}{!clean && <Cards t={t} />}</AbsoluteFill>); };
+export const moon5Frames = (fps: number) => Math.round(D.dur * fps);

@@ -1,3 +1,3 @@
 import {registerRoot} from 'remotion';
-import {RootMoon4} from './RootMoon4';
-registerRoot(RootMoon4);
+import {RootMoon5} from './RootMoon5';
+registerRoot(RootMoon5);
