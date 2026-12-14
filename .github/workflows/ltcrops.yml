@@ -8,13 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install pillow
-      - run: |
-          B=https://eoimages.gsfc.nasa.gov/images/imagerecords
-          get() { for r in 73751 73776; do curl -sSfL --retry 3 -o "$2" "$B/73000/$r/$1" && file "$2" | grep -q JPEG && { echo "OK $1 ($r)"; return 0; }; done; echo "FAIL $1"; return 1; }
-          get world.topo.bathy.200407.3x21600x10800.jpg world.jpg || get world.topo.bathy.200408.3x21600x10800.jpg world.jpg
-          for t in A1 A2 B1 B2; do get world.topo.bathy.200407.3x21600x21600.$t.jpg tile.$t.jpg || get world.topo.bathy.200408.3x21600x21600.$t.jpg tile.$t.jpg; done
-          python3 mk.py
-          du -sh out
+      - run: python3 mk.py && du -sh out
       - run: |
           cd out && git init -q -b c && git add -A && git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm crops
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" c:refs/heads/ltcropsout-1214

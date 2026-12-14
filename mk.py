@@ -1,36 +1,33 @@
-import json, os
+import json, os, io, urllib.request, time
+from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
-TILES = [('A1', -180, 0), ('B1', -90, 0), ('A2', -180, -90), ('B2', -90, -90)]
-needs = [json.loads(l) for l in open('needs.jsonl')]
-canv = {}
-for d in needs:
-    W = round((d['lon1'] - d['lon0']) * d['res']); H = round((d['lat1'] - d['lat0']) * d['res'])
-    canv[d['name']] = (Image.new('RGB', (W, H), (8, 14, 24)), d)
-def paste(src, spp, L, B, name):
-    img, d = canv[name]; r = d['res']
-    for k in (-1, 0, 1):
-        LL = L + 360 * k; span = src.size[0] / spp
-        o0, o1 = max(d['lon0'], LL), min(d['lon1'], LL + span)
-        a0, a1 = max(d['lat0'], B), min(d['lat1'], B + src.size[1] / spp)
-        if o1 <= o0 or a1 <= a0: continue
-        box = (round((o0 - LL) * spp), round((B + src.size[1] / spp - a1) * spp), round((o1 - LL) * spp), round((B + src.size[1] / spp - a0) * spp))
-        piece = src.crop(box).resize((max(1, round((o1 - o0) * r)), max(1, round((a1 - a0) * r))), Image.LANCZOS)
-        img.paste(piece, (round((o0 - d['lon0']) * r), round((d['lat1'] - a1) * r)))
-w = Image.open('world.jpg').convert('RGB')
-for n in canv: paste(w, 60, -180, -90, n)
-del w
-hi = [n for n, (_, d) in canv.items() if d['res'] > 60]
-for t, L, B in TILES:
-    need = [n for n in hi if any(max(canv[n][1]['lon0'], L + 360 * k) < min(canv[n][1]['lon1'], L + 90 + 360 * k) for k in (-1, 0, 1)) and max(canv[n][1]['lat0'], B) < min(canv[n][1]['lat1'], B + 90)]
-    if not need: continue
-    p = f'tile.{t}.jpg'
-    if not os.path.exists(p): print('MISSING', t); continue
-    im = Image.open(p).convert('RGB')
-    for n in need: paste(im, 240, L, B, n)
-    print('tile', t, len(need), flush=True); del im
+LAYER = os.environ.get('LAYER', 'BlueMarble_NextGeneration')
+U = 'https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS={l}&STYLES=&CRS=EPSG:4326&BBOX={b}&WIDTH={w}&HEIGHT={h}&FORMAT=image/jpeg'
+def get(lon0, lat0, lon1, lat1, w, h, layer=LAYER):
+    # wrap longitudes beyond 180 are not needed for the Americas
+    url = U.format(l=layer, b=f'{lat0},{lon0},{lat1},{lon1}', w=w, h=h)
+    for t in range(6):
+        try:
+            d = urllib.request.urlopen(url, timeout=120).read(); return Image.open(io.BytesIO(d)).convert('RGB')
+        except Exception as e:
+            print('retry', e, flush=True); time.sleep(5 + 5 * t)
+    raise SystemExit('fail ' + url)
 os.makedirs('out', exist_ok=True)
-for n, (img, d) in canv.items():
-    img.save(f'out/{n}', quality=88)
-    json.dump(dict(lon0=d['lon0'], lon1=d['lon1'], lat0=d['lat0'], lat1=d['lat1']), open(f'out/{n}.json', 'w'))
-print('done', len(canv))
+get(-60, -35, -56, -33, 960, 480).save('out/_sample_bmng.jpg'); get(-60, -35, -56, -33, 960, 480, 'BlueMarble_ShadedRelief_Bathymetry').save('out/_sample_srb.jpg')
+needs = [json.loads(l) for l in open('needs.jsonl')]
+T = 4000
+def one(d):
+    r = d['res']; W = round((d['lon1'] - d['lon0']) * r); H = round((d['lat1'] - d['lat0']) * r)
+    img = Image.new('RGB', (W, H))
+    for y0 in range(0, H, T):
+        for x0 in range(0, W, T):
+            w = min(T, W - x0); h = min(T, H - y0)
+            lo0 = d['lon0'] + x0 / r; lo1 = d['lon0'] + (x0 + w) / r
+            la1 = d['lat1'] - y0 / r; la0 = d['lat1'] - (y0 + h) / r
+            img.paste(get(lo0, max(-90, la0), lo1, min(90, la1), w, h), (x0, y0))
+    img.save(f"out/{d['name']}", quality=88)
+    json.dump(dict(lon0=d['lon0'], lon1=d['lon1'], lat0=d['lat0'], lat1=d['lat1']), open(f"out/{d['name']}.json", 'w'))
+    print('ok', d['name'], W, H, flush=True)
+with ThreadPoolExecutor(6) as ex: list(ex.map(one, needs))
+print('done', len(needs))
