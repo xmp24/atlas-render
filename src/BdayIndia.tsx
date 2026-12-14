@@ -306,7 +306,7 @@ const PartyScene: React.FC<{s: any; f: number}> = ({s, f}) => {
   const cr = optAt(f, 'cricket', s0, s1);
   const pyr = optAt(f, 'pyr', s0, s1);
   const pot = optAt(f, 'pot', s0, s1).v || pyr.v;
-  const close = optAt(f, 'close', s0, s1).v;
+  const closeO = optAt(f, 'close', s0, s1); const close = closeO.v ? closeO.at : 0;
   const dance = optAt(f, 'dance', s0, s1);
   const hop = optAt(f, 'hop', s0, s1);
   const shake = optAt(f, 'shake', s0, s1);
@@ -398,7 +398,8 @@ const PartyScene: React.FC<{s: any; f: number}> = ({s, f}) => {
 
   // cricket gag
   let cricketEl: any = null;
-  if (cr.v !== undefined) {
+  const crEnd = (() => { if (cr.v === undefined) return 0; const i = LINES.findIndex((l) => l.start === cr.at); const nx = LINES.slice(i + 1).find((l) => l.o.cricket === undefined); return nx ? nx.start : 1e9; })();
+  if (cr.v !== undefined && f < crEnd) {
     const ck = f - cr.at, c = cr.v as number;
     const roles = ['GULLY CRICKET', 'BOWLER', 'BATTER', 'UMPIRE', 'THE BALL?!'];
     const ix = actors.findIndex((a) => a.c === 'IN');
