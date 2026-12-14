@@ -366,6 +366,10 @@ const Cards: React.FC<{t: number}> = ({t}) => {
       <Img src={flagSrc(CT[c.a].c)} style={{width: 72, height: 48, objectFit: 'cover', border: '3px solid #111', borderRadius: 5}} />
       <div style={{...F, fontSize: 40, color: '#c62828', whiteSpace: 'nowrap'}}>⚔️ {CT[c.a].n.toUpperCase()} ATTACKS {CT[c.d].n.toUpperCase()}</div>
       <Img src={flagSrc(CT[c.d].c)} style={{width: 72, height: 48, objectFit: 'cover', border: '3px solid #111', borderRadius: 5}} /></div>);
+    if (c.k === 'merge') card('m' + c.t0, c.t0, c.t1, (u, o) => <div style={{position: 'absolute', top: 24, left: '50%', opacity: o, transform: `translateX(-50%) scale(${u})`, display: 'flex', alignItems: 'center', gap: 14, padding: '10px 24px', ...box, background: '#e3f5e1'}}>
+      <Img src={flagSrc(CT[c.d].c)} style={{width: 72, height: 48, objectFit: 'cover', border: '3px solid #111', borderRadius: 5}} />
+      <div style={{...F, fontSize: 40, color: '#1b7a2a', whiteSpace: 'nowrap'}}>🤝 {CT[c.d].n.toUpperCase()} JOINS {CT[c.a].n.toUpperCase()}</div>
+      <Img src={flagSrc(CT[c.a].c)} style={{width: 72, height: 48, objectFit: 'cover', border: '3px solid #111', borderRadius: 5}} /></div>);
     if (c.k === 'ww') card('ww', c.t0, c.t1, (u, o) => <div style={{position: 'absolute', top: 380, width: '100%', textAlign: 'center', opacity: o, transform: `scale(${u})`}}>
       <div style={{...F, fontSize: 120, color: '#e53935', ...stroke('#111', 14)}}>MOON WORLD WAR</div></div>);
     if (c.k === 'update') card('u' + c.y, c.t0, c.t1, (u, o) => <div style={{position: 'absolute', top: 24, left: '50%', opacity: o, transform: `translateX(-50%) scale(${u})`, padding: '8px 30px', ...box, background: '#ffd23f', ...F, fontSize: 48, color: '#111'}}>📅 YEAR {c.y}</div>);
