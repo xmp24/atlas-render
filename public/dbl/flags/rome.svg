@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#8e1414"/>
+  <rect x="28" y="28" width="584" height="424" fill="none" stroke="#e8b93a" stroke-width="14"/>
+  <g fill="#e8b93a">
+    <path d="M320 92c-36 30-50 62-50 92 0 22 22 34 50 34s50-12 50-34c0-30-14-62-50-92z" opacity=".95"/>
+    <path d="M170 170c40 10 80 34 110 64-38-6-78-20-110-64zm300 0c-40 10-80 34-110 64 38-6 78-20 110-64z"/>
+  </g>
+  <text x="320" y="352" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="110" fill="#e8b93a" letter-spacing="10">SPQR</text>
+</svg>
