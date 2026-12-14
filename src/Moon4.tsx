@@ -1,14 +1,14 @@
-// Who Would Rule the Moon? V3 — flat cartoon Moon with a face that unwraps into an organic rectangular map,
+// Who Would Rule the Moon? V4 (V3 + Jordi's V4 fixes: no Earth intro, smoothed faces, full outlines, whole flags) — flat cartoon Moon with a face that unwraps into an organic rectangular map,
 // seas as dead zones, buildings that grow everywhere, rocket strikes, unions, top-5 count.
 import React, {useLayoutEffect, useRef} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig, delayRender, continueRender} from 'remotion';
 import {PIECES} from './PolyWorld';
 import {MAINCOL, CODE as CODE_AR} from './HexWorld';
 import {flagK, drawCover} from './flagfit';
-import DJ from './hw/moon3.json';
+import DJ from './hw/moon4.json';
 
 type Tex = {w: number; h: number; d: Uint8ClampedArray};
-const fh = delayRender('moon3-assets');
+const fh = delayRender('moon4-assets');
 const loadImg = (src: string) => new Promise<HTMLImageElement>((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(im); im.src = src; });
 const toTex = (im: HTMLImageElement): Tex | null => { if (!im.width) return null; const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d')!; x.drawImage(im, 0, 0); return {w: c.width, h: c.height, d: x.getImageData(0, 0, c.width, c.height).data}; };
 let MAPIMG: HTMLImageElement | null = null, EARTHIMG: HTMLImageElement | null = null, EQ: Tex | null = null;
@@ -16,6 +16,12 @@ const VFLAG: Record<string, HTMLCanvasElement> = {};
 const VURL: Record<string, string> = {};
 const fsvg = (c: string) => staticFile(`wflags/${c.toLowerCase()}.svg`);
 const coverOn = (x: CanvasRenderingContext2D, im: CanvasImageSource & {width: number; height: number}, X: number, Y: number, w: number, h: number) => { const iw = (im as any).naturalWidth || im.width, ih = (im as any).naturalHeight || im.height; const s = Math.max(w / iw, h / ih); x.drawImage(im, X + (w - iw * s) / 2, Y + (h - ih * s) / 2, iw * s, ih * s); };
+const drawFit = (ctx: CanvasRenderingContext2D, img: any, x: number, y: number, w: number, h: number) => {
+  if (!img) return; const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height; if (!iw || !ih || w <= 0 || h <= 0) return;
+  const A = w / h, F = iw / ih; const r = Math.max(1 / 1.8, Math.min(1.8, A / F)); const G = F * r;
+  let dw: number, dh: number; if (G > A) { dh = h; dw = h * G; } else { dw = w; dh = w / G; }
+  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+};
 const star = (x: CanvasRenderingContext2D, cx: number, cy: number, r: number) => { x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5; const rr = i % 2 ? r * 0.45 : r; x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } x.closePath(); };
 const makeUnionFlags = async () => {
   const L = await Promise.all(['br', 'mx', 'co', 'ar', 'cl', 'in', 'id', 'eu'].map((c) => loadImg(fsvg(c))));
@@ -41,8 +47,8 @@ const makeUnionFlags = async () => {
 Promise.all([
   new FontFace('Lilita', `url(${staticFile('lilita.woff2')})`).load().then((f) => document.fonts.add(f)),
   new FontFace('Fredoka', `url(${staticFile('fredoka700.woff2')})`, {weight: '700'}).load().then((f) => document.fonts.add(f)),
-  loadImg(staticFile('moon3/moon_map.jpg')).then((i) => { MAPIMG = i; }),
-  loadImg(staticFile('moon3/moon_eq.jpg')).then((i) => { EQ = toTex(i); }),
+  loadImg(staticFile('moon4/moon_map.jpg')).then((i) => { MAPIMG = i; }),
+  loadImg(staticFile('moon4/moon_eq.jpg')).then((i) => { EQ = toTex(i); }),
   loadImg(staticFile('earth2k.jpg')).then((i) => { EARTHIMG = i; }),
   makeUnionFlags(),
 ]).then(() => continueRender(fh)).catch(() => continueRender(fh));
@@ -65,6 +71,14 @@ const IN = D.intro; const T0 = D.T0;
 const ADJ: number[][] = Array.from({length: NCELL}, () => []);
 for (const e of EDGES) { if (!ADJ[e[0]].includes(e[1])) { ADJ[e[0]].push(e[1]); ADJ[e[1]].push(e[0]); } }
 const CST: number[] = D.cst;
+const CEDGES: number[][] = D.cedges; const FTR: Record<string, [number, number[]][]> = D.ftr; const OHZ: number = D.ohz;
+const trackAt = (c: number, t: number): number[] | null => {
+  const segs = FTR[String(c)]; if (!segs) return null;
+  for (const [s0, a] of segs) { const n = a.length / 7; const u = (t - s0) * OHZ; if (u < 0 || u > n - 1 + 0.6) continue;
+    const k = Math.min(n - 1, Math.floor(u)), k2 = Math.min(n - 1, k + 1), f = clamp(u - k); const o: number[] = [];
+    for (let q = 0; q < 7; q++) o.push(a[k * 7 + q] + (a[k2 * 7 + q] - a[k * 7 + q]) * f); return o; }
+  return null;
+};
 const CBX = POLYS.map((pl) => [Math.min(...pl.map((p) => p[0])), Math.min(...pl.map((p) => p[1])), Math.max(...pl.map((p) => p[0])), Math.max(...pl.map((p) => p[1]))]);
 const mkPath = (pts: number[][], close = true) => { const p = new Path2D(); pts.forEach(([x, y], i) => (i ? p.lineTo(x + OX, y + OY) : p.moveTo(x + OX, y + OY))); if (close) p.closePath(); return p; };
 const DOM = typeof Path2D !== 'undefined' ? mkPath(D.dom) : (null as any);
@@ -354,7 +368,6 @@ const drawAll = (ctx: CanvasRenderingContext2D, t: number) => {
   const cam = camAt(t);
   const zU = ease(clamp((t - IN.zoom) / (IN.flat - IN.zoom)));
   drawSpace(ctx, t, inMap ? (cam.cx - 960) * 0.25 : t * 6, inMap ? (cam.cy - 540) * 0.25 : 0, inMap ? 1 : 1 + 0.5 * zU);
-  if (t < IN.up + 2.0) drawEarthMap(ctx, t);
   if (t >= IN.up && t < IN.flat + 0.45) {
     const rise = eOut(clamp((t - IN.up) / 1.5));
     const R0 = 330; const cx0 = 960, cy0 = 560 + (1 - rise) * 900;
@@ -394,9 +407,9 @@ const drawAll = (ctx: CanvasRenderingContext2D, t: number) => {
   for (let i = 0; i < NCELL; i++) { const o = own[i]; if (o < 0) continue; if (!paths[o]) paths[o] = new Path2D(); paths[o]!.addPath(CP[i]); if (t - since[i] < 0.3) { fresh.addPath(CP[i]); nf++; }
     const b = BB[o], cb = CBX[i]; if (cb[0] < b[0]) b[0] = cb[0]; if (cb[1] < b[1]) b[1] = cb[1]; if (cb[2] > b[2]) b[2] = cb[2]; if (cb[3] > b[3]) b[3] = cb[3]; }
   for (let c = 0; c < NC; c++) {
-    const P = paths[c]; if (!P) continue; const fb = BB[c]; const fl = FLAG(c);
+    const P = paths[c]; if (!P) continue; const tr = trackAt(c, t); const fb = tr ? [Math.min(tr[3], BB[c][0]), Math.min(tr[4], BB[c][1]), Math.max(tr[5], BB[c][2]), Math.max(tr[6], BB[c][3])] : BB[c]; const fl = FLAG(c);
     ctx.save(); ctx.clip(P); ctx.fillStyle = COL[c]; ctx.fillRect(fb[0] + OX - 2, fb[1] + OY - 2, fb[2] - fb[0] + 4, fb[3] - fb[1] + 4);
-    if (fl) { ctx.globalAlpha = 0.95 * mapA; drawCover(ctx, fl, fb[0] + OX - 1, fb[1] + OY - 1, fb[2] - fb[0] + 2, fb[3] - fb[1] + 2); }
+    if (fl) { ctx.globalAlpha = 0.95 * mapA; drawFit(ctx, fl, fb[0] + OX - 1, fb[1] + OY - 1, fb[2] - fb[0] + 2, fb[3] - fb[1] + 2); }
     if (MAPIMG) { ctx.globalAlpha = 0.2 * mapA; ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(MAPIMG, OX, OY, MW, MH); }
     ctx.restore();
     // cover hairline gaps between the country's own cells
@@ -404,21 +417,22 @@ const drawAll = (ctx: CanvasRenderingContext2D, t: number) => {
   }
   if (nf) { ctx.fillStyle = 'rgba(255,255,255,0.42)'; ctx.fill(fresh); }
   // borders: thick dark line between countries, thinner one toward free land; the coast stays navy
-  const bp = new Path2D(); const wp = new Path2D();
-  for (const e of EDGES) { const a = own[e[0]], b = own[e[1]]; if (a === b) continue; const tgt = a >= 0 && b >= 0 ? bp : wp;
-    tgt.moveTo(e[2] + OX, e[3] + OY); for (let q = 4; q + 1 < e.length; q += 2) tgt.lineTo(e[q] + OX, e[q + 1] + OY); }
+  const bp = new Path2D();
+  for (const e of EDGES) { const a = own[e[0]], b = own[e[1]]; if (a === b) continue;
+    bp.moveTo(e[2] + OX, e[3] + OY); for (let q = 4; q + 1 < e.length; q += 2) bp.lineTo(e[q] + OX, e[q + 1] + OY); }
+  for (const e of CEDGES) { if (own[e[0]] < 0) continue;
+    bp.moveTo(e[1] + OX, e[2] + OY); for (let q = 3; q + 1 < e.length; q += 2) bp.lineTo(e[q] + OX, e[q + 1] + OY); }
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.lineWidth = 2.0 / cam.s; ctx.strokeStyle = 'rgba(30,28,24,0.6)'; ctx.stroke(wp);
+  ctx.lineWidth = 3.0 / cam.s; ctx.strokeStyle = '#1c3f73'; ctx.stroke(COAST);
+  ctx.lineWidth = 3.2 / cam.s; ctx.strokeStyle = 'rgba(240,244,255,0.85)'; ctx.stroke(DOM);
   ctx.lineWidth = 6.2 / cam.s; ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.stroke(bp);
   ctx.lineWidth = 4.2 / cam.s; ctx.strokeStyle = '#0d0d14'; ctx.stroke(bp);
-  ctx.lineWidth = 3.0 / cam.s; ctx.strokeStyle = '#1c3f73'; ctx.stroke(COAST);
-  ctx.lineWidth = 1.2 / cam.s; ctx.strokeStyle = 'rgba(230,245,255,0.9)'; ctx.setLineDash([]); ctx.save(); ctx.translate(0, 0); ctx.restore();
-  ctx.lineWidth = 3.2 / cam.s; ctx.strokeStyle = 'rgba(240,244,255,0.85)'; ctx.stroke(DOM);
   if (rankCard && paths[rankCard.c]) {
     const u = clamp((t - rankCard.t0) / 0.35) * (1 - clamp((t - rankCard.t1 + 0.3) / 0.3));
     const m = new Path2D(); m.rect(OX - 80, OY - 80, MW + 160, MH + 160); m.addPath(paths[rankCard.c]!);
     ctx.save(); ctx.clip(DOM); ctx.fillStyle = `rgba(5,8,20,${0.55 * u})`; ctx.fill(m, 'evenodd'); ctx.restore();
     const fp = new Path2D(); for (const e of EDGES) { const a = own[e[0]] === rankCard.c, b = own[e[1]] === rankCard.c; if (a !== b) { fp.moveTo(e[2] + OX, e[3] + OY); for (let q = 4; q + 1 < e.length; q += 2) fp.lineTo(e[q] + OX, e[q + 1] + OY); } }
+    for (const e of CEDGES) { if (own[e[0]] !== rankCard.c) continue; fp.moveTo(e[1] + OX, e[2] + OY); for (let q = 3; q + 1 < e.length; q += 2) fp.lineTo(e[q] + OX, e[q + 1] + OY); }
     ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = 5 / cam.s; ctx.strokeStyle = `rgba(255,215,64,${u})`; ctx.stroke(fp); ctx.restore();
   }
   const activeWar = new Set<number>();
@@ -476,17 +490,15 @@ const drawAll = (ctx: CanvasRenderingContext2D, t: number) => {
     } else explosion(ctx, B0, B1, (t - s1) / 0.7, clamp(26 * cam.s, 22, 60));
   }
   // ---------- faces + names (screen space, no overlaps) ----------
-  const {best: INT, dist: DST} = interior(own);
   const ncell = new Int32Array(NC); for (let i = 0; i < NCELL; i++) if (own[i] >= 0) ncell[own[i]]++;
   const crownCard = (D.cards as any[]).find((q) => q.k === 'rank' && q.pos === 1);
   const lead = crownCard && t >= crownCard.t0 ? crownCard.c : -1;
-  const order = Array.from({length: NC}, (_, c) => c).filter((c) => ncell[c] >= 3 && INT[c] >= 0).sort((a, b) => ncell[b] - ncell[a]);
+  const order = Array.from({length: NC}, (_, c) => c).filter((c) => ncell[c] >= 3 && trackAt(c, t)).sort((a, b) => ncell[b] - ncell[a]);
   const boxes: number[][] = [];
   const hit = (b: number[]) => boxes.some((q) => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]);
   for (const c of order) {
-    const bi = INT[c]; let [X, Y] = toScr(cam, CEN[bi][0] + OX, CEN[bi][1] + OY); if (X < -80 || X > W + 80 || Y < -80 || Y > H + 80) continue;
-    const depth = DST[bi] + 1; const avail = depth * 15 * cam.s;   // ~ radius in px of the inner part
-    let e = clamp(Math.min(Math.sqrt(ncell[c]) * 1.25 * cam.s, avail * 0.6), 7, 42);
+    const tr = trackAt(c, t)!; let [X, Y] = toScr(cam, tr[0] + OX, tr[1] + OY); if (X < -80 || X > W + 80 || Y < -80 || Y > H + 80) continue;
+    let e = clamp(tr[2] * cam.s, 7, 42);   // position and size are smoothed over time (no jumping eyes)
     const nm = CT[c].c === 'II' ? 'INDIA + INDONESIA' : CT[c].c === 'LU' ? 'LATIN AMERICAN UNION' : CT[c].n.toUpperCase();
     let fs = Math.round(clamp(e * 0.85, 13, 32));
     ctx.font = `${fs}px Lilita`; let tw = ctx.measureText(nm).width;
@@ -595,15 +607,6 @@ const Hud: React.FC<{t: number}> = ({t}) => {
 };
 const Cards: React.FC<{t: number}> = ({t}) => {
   const out: React.ReactNode[] = [];
-  if (t < IN.up + 0.5) {
-    const pop = 8e9 + 3e9 * eOut(clamp(t / 1.6)); const yr = 2025 + Math.round(35 * eOut(clamp(t / 1.6)));
-    const o = 1 - clamp((t - IN.up) / 0.4);
-    out.push(<div key="pop" style={{position: 'absolute', top: 34, left: '50%', transform: 'translateX(-50%)', opacity: o, padding: '10px 34px 14px', ...box, textAlign: 'center'}}>
-      <div style={{...F, fontSize: 30, color: '#1e63d6'}}>YEAR {yr}</div>
-      <div style={{...F, fontSize: 64, color: '#111', lineHeight: 1}}>{nf(pop)}</div>
-      <div style={{...F, fontSize: 24, color: '#555'}}>PEOPLE ON EARTH</div></div>);
-    if (t >= 1.5) { const u = back(clamp((t - 1.5) / 0.3)); out.push(<div key="full" style={{position: 'absolute', top: 470, width: '100%', textAlign: 'center', transform: `rotate(-6deg) scale(${u})`, ...F, fontSize: 150, color: '#e53935', ...stroke('#fff', 10), opacity: o}}>EARTH IS FULL</div>); }
-  }
   const card = (key: string, t0: number, t1: number, el: (u: number, o: number) => React.ReactNode) => { if (t < t0 || t >= t1) return; const u = back(clamp((t - t0) / 0.32)); const o = 1 - clamp((t - t1 + 0.25) / 0.25); out.push(<React.Fragment key={key}>{el(u, o)}</React.Fragment>); };
   card('title', IN.up + 0.7, IN.launch, (u, o) => <div style={{position: 'absolute', top: 26, width: '100%', textAlign: 'center', opacity: o, transform: `scale(${u})`}}>
     <div style={{...F, fontSize: 88, color: '#fff', ...stroke('#111', 12), lineHeight: 1}}>WHO WOULD RULE</div><div style={{...F, fontSize: 112, color: '#ffd23f', ...stroke('#111', 14), lineHeight: 1.05}}>THE MOON?</div></div>);
@@ -639,7 +642,12 @@ const Cards: React.FC<{t: number}> = ({t}) => {
       <div style={{transform: `scale(${back(clamp((t - c.t0 - 0.25 * (c.m as number[]).length - 0.2) / 0.35))})`}}><FlagI c={c.a} w={84} h={56} /></div></div>);
     if (c.k === 'ww') card('ww', c.t0, c.t1, (u, o) => <div style={{position: 'absolute', top: 400, width: '100%', textAlign: 'center', opacity: o, transform: `scale(${u})`}}>
       <div style={{...F, fontSize: 120, color: '#e53935', ...stroke('#111', 14)}}>MOON WORLD WAR</div>
-      <div style={{...F, fontSize: 56, color: '#fff', ...stroke('#111', 8)}}>EVERYONE VS CHINA</div></div>);
+      <div style={{...F, fontSize: 56, color: '#fff', ...stroke('#111', 8)}}>THE BATTLE FOR CHINA</div></div>);
+    if (c.k === 'elim') card('el' + c.c, c.t0, c.t1, (u, o) => <div style={{position: 'absolute', top: 24, left: '50%', opacity: o, transform: `translateX(-50%) scale(${u})`, display: 'flex', alignItems: 'center', gap: 16, padding: '10px 26px', ...box, background: '#2a0b0b', border: '4px solid #ff3b30'}}>
+      <div style={{position: 'relative'}}><div style={{filter: 'grayscale(1)'}}><FlagI c={c.c} w={84} h={56} /></div>
+        <div style={{position: 'absolute', inset: 0, ...F, fontSize: 64, lineHeight: '56px', textAlign: 'center', color: '#ff3b30', ...stroke('#111', 6)}}>✕</div></div>
+      <div><div style={{...F, fontSize: 46, color: '#fff', lineHeight: 1, whiteSpace: 'nowrap'}}>{nameOf(c.c)} HAS FALLEN</div>
+        <div style={{...F, fontSize: 26, color: '#ff6b5e', letterSpacing: 2}}>ELIMINATED FROM THE MOON</div></div></div>);
     if (c.k === 'update') card('u' + c.y, c.t0, c.t1, (u, o) => <div style={{position: 'absolute', top: 24, left: '50%', opacity: o, transform: `translateX(-50%) scale(${u})`, padding: '8px 30px', ...box, background: '#ffd23f', ...F, fontSize: 48, color: '#111'}}>📅 YEAR {c.y}</div>);
     if (c.k === 'count') card('cnt', c.t0, c.t1, (u, o) => {
       const rows = c.rows as number[][]; const mx = rows[0][1];
@@ -666,5 +674,5 @@ const Cards: React.FC<{t: number}> = ({t}) => {
   return <AbsoluteFill>{out}</AbsoluteFill>;
 };
 
-export const Moon3: React.FC = () => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps; return (<AbsoluteFill style={{background: '#060915'}}><MapCanvas t={t} /><Hud t={t} /><Cards t={t} /></AbsoluteFill>); };
-export const moon3Frames = (fps: number) => Math.round(D.dur * fps);
+export const Moon4: React.FC<{clean?: boolean}> = ({clean}) => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps; return (<AbsoluteFill style={{background: '#060915'}}><MapCanvas t={t} />{!clean && <Hud t={t} />}{!clean && <Cards t={t} />}</AbsoluteFill>); };
+export const moon4Frames = (fps: number) => Math.round(D.dur * fps);
