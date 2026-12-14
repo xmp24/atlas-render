@@ -1,3 +1,3 @@
 import {registerRoot} from 'remotion';
-import {RootCap} from './RootCap';
-registerRoot(RootCap);
+import {RootFitAq} from './RootFitAq';
+registerRoot(RootFitAq);
