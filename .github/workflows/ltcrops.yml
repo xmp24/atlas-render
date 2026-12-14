@@ -11,4 +11,4 @@ jobs:
       - run: python3 mk.py && du -sh out
       - run: |
           cd out && git init -q -b c && git add -A && git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm crops
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" c:refs/heads/ltcropsout-1214
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" c:refs/heads/ltcropsfix-1214

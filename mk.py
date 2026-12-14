@@ -14,8 +14,7 @@ def get(lon0, lat0, lon1, lat1, w, h, layer=LAYER):
             print('retry', e, flush=True); time.sleep(5 + 5 * t)
     raise SystemExit('fail ' + url)
 os.makedirs('out', exist_ok=True)
-get(-60, -35, -56, -33, 960, 480).save('out/_sample_bmng.jpg'); get(-60, -35, -56, -33, 960, 480, 'BlueMarble_ShadedRelief_Bathymetry').save('out/_sample_srb.jpg')
-needs = [json.loads(l) for l in open('needs.jsonl')]
+needs = [d for d in (json.loads(l) for l in open('needs.jsonl')) if d['name'] in ('lttv1_title.jpg', 'lttv2_title.jpg')]
 T = 4000
 def one(d):
     r = d['res']; W = round((d['lon1'] - d['lon0']) * r); H = round((d['lat1'] - d['lat0']) * r)
@@ -25,7 +24,12 @@ def one(d):
             w = min(T, W - x0); h = min(T, H - y0)
             lo0 = d['lon0'] + x0 / r; lo1 = d['lon0'] + (x0 + w) / r
             la1 = d['lat1'] - y0 / r; la0 = d['lat1'] - (y0 + h) / r
-            img.paste(get(lo0, max(-90, la0), lo1, min(90, la1), w, h), (x0, y0))
+            if lo0 >= 180: lo0 -= 360; lo1 -= 360
+            if lo1 > 180:  # split at the antimeridian
+                wa = max(1, round((180 - lo0) * r)); img.paste(get(lo0, max(-90, la0), 180, min(90, la1), wa, h), (x0, y0))
+                if w - wa > 0: img.paste(get(-180, max(-90, la0), lo1 - 360, min(90, la1), w - wa, h), (x0 + wa, y0))
+            else:
+                img.paste(get(lo0, max(-90, la0), lo1, min(90, la1), w, h), (x0, y0))
     img.save(f"out/{d['name']}", quality=88)
     json.dump(dict(lon0=d['lon0'], lon1=d['lon1'], lat0=d['lat0'], lat1=d['lat1']), open(f"out/{d['name']}.json", 'w'))
     print('ok', d['name'], W, H, flush=True)
