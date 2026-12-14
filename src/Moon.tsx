@@ -29,6 +29,18 @@ const COL = CT.map((c) => MAINCOL[c.k] || '#888');
 const POLYS: number[][][] = D.polys; const NCELL = POLYS.length; const WG: number[] = D.w;
 const TL: number[][][] = D.tl; const EDGES: number[][] = D.edges;
 const IN = D.intro; const T0 = D.T0;
+const ADJ: number[][] = Array.from({length: NCELL}, () => []);
+for (const e of EDGES) { ADJ[e[0]].push(e[1]); ADJ[e[1]].push(e[0]); }
+const CCX = POLYS.map((pl) => pl.reduce((a, p) => a + p[0], 0) / pl.length), CCY = POLYS.map((pl) => pl.reduce((a, p) => a + p[1], 0) / pl.length);
+// deepest cell of each country (farthest from its border), so faces sit inside
+const interior = (own: Int16Array) => {
+  const dist = new Int16Array(NCELL).fill(-1); const q: number[] = [];
+  for (let i = 0; i < NCELL; i++) { if (own[i] < 0) continue; let edge = ADJ[i].length < 3; for (const j of ADJ[i]) if (own[j] !== own[i]) { edge = true; break; } if (edge) { dist[i] = 0; q.push(i); } }
+  for (let h = 0; h < q.length; h++) { const i = q[h]; for (const j of ADJ[i]) if (own[j] === own[i] && dist[j] < 0) { dist[j] = dist[i] + 1; q.push(j); } }
+  const best = new Int32Array(NC).fill(-1);
+  for (let i = 0; i < NCELL; i++) { const o = own[i]; if (o < 0) continue; if (best[o] < 0 || dist[i] > dist[best[o]]) best[o] = i; }
+  return best;
+};
 
 // ---------- camera ----------
 const camAt = (t: number) => {
@@ -39,7 +51,11 @@ const camAt = (t: number) => {
     st = {x: st.x + (x - st.x) * u, y: st.y + (y - st.y) * u, s: Math.exp(Math.log(st.s) + (Math.log(s) - Math.log(st.s)) * u)};
   }
   // the map is shown at 0.98 so space is visible around it
-  return {cx: st.x, cy: st.y, s: st.s * 0.985};
+  const s = st.s * 0.985; let cx = st.x, cy = st.y;
+  if (s > 1.02) { const hw = W / 2 / s, hh = H / 2 / s; const m = 18;
+    cx = MW + 2 * m > 2 * hw ? clamp(cx, OX - m + hw, OX + MW + m - hw) : OX + MW / 2;
+    cy = MH + 2 * m > 2 * hh ? clamp(cy, OY - m + hh, OY + MH + m - hh) : OY + MH / 2; }
+  return {cx, cy, s};
 };
 const toScr = (cam: any, x: number, y: number) => [(x - cam.cx) * cam.s + W / 2, (y - cam.cy) * cam.s + H / 2];
 
@@ -198,7 +214,8 @@ const drawAll = (ctx: CanvasRenderingContext2D, t: number) => {
     const u = clamp((t - rankCard.t0) / 0.4) * (1 - clamp((t - rankCard.t1 + 0.3) / 0.3));
     const m = new Path2D(); m.rect(OX - 50, OY - 50, MW + 100, MH + 100); m.addPath(paths[rankCard.c]!);
     ctx.save(); ctx.fillStyle = `rgba(5,8,20,${0.55 * u})`; ctx.fill(m, 'evenodd'); ctx.restore();
-    ctx.save(); ctx.lineWidth = 5 / cam.s; ctx.strokeStyle = `rgba(255,215,64,${u})`; ctx.stroke(paths[rankCard.c]!); ctx.restore();
+    const fp = new Path2D(); for (const e of EDGES) { const a = own[e[0]] === rankCard.c, b = own[e[1]] === rankCard.c; if (a !== b) { fp.moveTo(e[2] + OX, e[3] + OY); fp.lineTo(e[4] + OX, e[5] + OY); } }
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = 5 / cam.s; ctx.strokeStyle = `rgba(255,215,64,${u})`; ctx.stroke(fp); ctx.restore();
   }
   // war effects
   const activeWar = new Set<number>();
@@ -223,10 +240,9 @@ const drawAll = (ctx: CanvasRenderingContext2D, t: number) => {
   const {s: sh} = shareOf(own);
   const acc = Array.from({length: NC}, () => [0, 0, 0]);
   for (let i = 0; i < NCELL; i++) { const o = own[i]; if (o < 0) continue; const pl = POLYS[i]; const w = 1; acc[o][0] += pl[0][0] * w; acc[o][1] += pl[0][1] * w; acc[o][2] += w; }
+  const INT = interior(own);
   for (let c = 0; c < NC; c++) {
-    const n = acc[c][2]; if (n < 6) continue; let x = acc[c][0] / n, y = acc[c][1] / n;
-    // snap to nearest own cell
-    let best = 1e9, bx = x, by = y; for (let i = 0; i < NCELL; i++) { if (own[i] !== c) continue; const p = POLYS[i][0]; const d = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (d < best) { best = d; bx = p[0]; by = p[1]; } }
+    const n = acc[c][2]; if (n < 6) continue; const bi = INT[c]; if (bi < 0) continue; const bx = CCX[bi], by = CCY[bi];
     const [X, Y] = toScr(cam, bx + OX, by + OY); if (X < -100 || X > W + 100 || Y < -100 || Y > H + 100) continue;
     const e = clamp(Math.sqrt(n) * 1.15 * cam.s, 7, 34);
     drawFace(ctx, X, Y, e, t, activeWar.has(c), c);
