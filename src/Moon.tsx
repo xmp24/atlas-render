@@ -135,7 +135,7 @@ const drawAll = (ctx: CanvasRenderingContext2D, t: number) => {
   if (t >= IN.moon - 0.2 && t < IN.flat + 1.7) {
     const u = back(clamp((t - IN.moon) / 1.0));
     const flatU = ease(clamp((t - IN.flat) / 1.6));
-    const R = 330 * u; const cx = 960, cy = 540;
+    const R = Math.max(1, 330 * u); const cx = 960, cy = 540;
     if (MOONIMG && flatU < 1) {
       ctx.save(); ctx.globalAlpha = 1 - flatU;
       // halo
@@ -277,7 +277,7 @@ const drawMoonTex = (ctx: CanvasRenderingContext2D, x: number, y: number, w: num
   ctx.drawImage(MOONIMG, 0, sy0, iw, sh, x, y, w, h);
 };
 const drawEarthIcon = (ctx: CanvasRenderingContext2D, t: number, a: number) => {
-  if (a <= 0) return; const [x, y] = EARTH_SCR; const R = 50 * back(a);
+  if (a <= 0) return; const [x, y] = EARTH_SCR; const R = Math.max(1, 50 * back(a));
   ctx.save(); ctx.globalAlpha = clamp(a * 2);
   const hg = ctx.createRadialGradient(x, y, R * 0.9, x, y, R * 1.35); hg.addColorStop(0, 'rgba(110,180,255,0.5)'); hg.addColorStop(1, 'rgba(110,180,255,0)'); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(x, y, R * 1.35, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2); ctx.save(); ctx.clip();
