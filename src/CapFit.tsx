@@ -333,8 +333,8 @@ const Cards: React.FC<{t: number; W: number; H: number}> = ({t, W, H}) => {
     const center = (y: number, extra: any = {}) => ({position: 'absolute', top: y, left: '50%', opacity: o, transform: `translateX(-50%) scale(${u})`, ...extra} as any);
     const S = c.seg !== undefined ? SEGS[c.seg] : null;
     if (c.k === 'title') out.push(<AbsoluteFill key={key} style={{opacity: o}}><AbsoluteFill style={{background: `rgba(255,255,255,${0.55 * (1 - clamp((t - c.t0) / 0.25))})`}} /><div style={{position: 'absolute', top: 30, width: '100%', textAlign: 'center', transform: `rotate(${-1.5 + 1.5 * clamp((t - c.t0) / 0.5)}deg)`}}>
-      <div style={{...F, fontSize: 92, color: '#fff', ...stroke('#111', 12), transform: `scale(${u})`, lineHeight: 1.05}}>HOW FULL IS</div>
-      <div style={{...F, fontSize: 130, color: '#ffd23f', ...stroke('#111', 14), transform: `scale(${back(clamp((t - c.t0 - 0.15) / 0.35))})`, lineHeight: 1.05}}>EVERY COUNTRY?</div></div></AbsoluteFill>);
+      <div style={{...F, fontSize: 80, color: '#fff', ...stroke('#111', 12), transform: `scale(${u})`, lineHeight: 1.05}}>HOW MANY PEOPLE COULD LIVE IN</div>
+      <div style={{...F, fontSize: 130, color: '#ffd23f', ...stroke('#111', 14), transform: `scale(${back(clamp((t - c.t0 - 0.15) / 0.35))})`, lineHeight: 1.05}}>YOUR COUNTRY?</div></div></AbsoluteFill>);
     if (c.k === 'round') out.push(<AbsoluteFill key={key}><div style={center(380, {padding: '14px 44px 20px', ...box, border: '6px solid #111', boxShadow: '0 9px 0 #111', borderRadius: 20, textAlign: 'center', minWidth: 620})}>
       <div style={{...F, fontSize: 40, color: '#1e63d6'}}>{c.a}</div>
       <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18}}>{S && <Img src={flagSrc(S.h)} style={{width: 96, height: 64, objectFit: 'cover', border: '4px solid #111', borderRadius: 6}} />}<div style={{...F, fontSize: c.b.length > 18 ? 62 : 78, color: '#111', lineHeight: 1}}>{c.b}</div></div></div></AbsoluteFill>);
