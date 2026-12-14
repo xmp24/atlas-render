@@ -2,7 +2,7 @@ import json, os, io, urllib.request, time
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
-LAYER = os.environ.get('LAYER', 'BlueMarble_NextGeneration')
+LAYER = os.environ.get('LAYER', 'BlueMarble_ShadedRelief_Bathymetry')
 U = 'https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS={l}&STYLES=&CRS=EPSG:4326&BBOX={b}&WIDTH={w}&HEIGHT={h}&FORMAT=image/jpeg'
 def get(lon0, lat0, lon1, lat1, w, h, layer=LAYER):
     # wrap longitudes beyond 180 are not needed for the Americas
