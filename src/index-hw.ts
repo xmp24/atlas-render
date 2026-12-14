@@ -1,3 +1,3 @@
 import {registerRoot} from 'remotion';
-import {RootLatAm} from './RootLatAm';
-registerRoot(RootLatAm);
+import {RootAtl} from './RootAtl';
+registerRoot(RootAtl);
